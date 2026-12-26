@@ -135,7 +135,7 @@ const T={
  dragF:.26,dragF2:.115,dragS:2.6,  // hull drag: along (linear, squared), sideways
  spinDrag:2.9,lineSpin:.72,               // how hard the water resists rotation, and how much an eddy line spins you
  half:1.05,                  // hull half-length sampled for current
- tipAt:1.4,tipRate:.75,     // sideways water speed that starts tipping, and how fast
+ surf:4.5,broach:1.7,tipAt:1.4,tipRate:.75,     // sideways water speed that starts tipping, and how fast
  brace:.3,                   // tipping left while a blade is in on the downstream side
  recover:.22,
  camH:9,camBack:9.6,pitch:33,fov:42,follow:26,shake:1,carry:.4   // camera: metres up, metres behind, degrees down, lens, degrees the bow may wander before the camera swings behind it
@@ -156,7 +156,7 @@ const LV=[
  {name:'Boulder Alley',dif:1,cls:'Class II–III',U:2.8,rev:4,len:212,w:3.4,med:[50,59,75],gates:[[18,-.35],[37,.35],[57,-.3],[73,-.35],[91,0],[106,.1],[123,-.2],[139,.3],[156,.05],[178,.05],[204,-.3]],seed:11,mx:.8,bends:[[6,36,-58],[46,44,100],[92,40,-92],[134,44,100],[182,42,-70]],
   rocks:[[30,1,2.6,1],[44,-.25,1.5,1],[52,.82,1.1],[64,-1,2.7,1],[74,.3,1.7,1],[92,1,2.6,1],[102,-.5,1.5,1],[108,.2,1],[115,.62,1.6,1],[134,-1,2.8,1],[143,-.42,.9],[150,.8,1.4,1],[178,1,2.7,1],[187,-.62,1]],
   waves:[[36,.1,3,4],[112,-.2,2.8,5],[166,.3,3,5]],tongues:[[102,-.1,1.9,6.2],[121,-.5,1.7,7.4],[155,.15,2,6.8]],holes:[[128,.1,1.5]],
-  tips:[[1,'Faster water. Look one gate ahead'],[112,'That white pile is a hole. Go around it']]},
+  tips:[[1,'Faster water. Look one gate ahead'],[29,'Waves are fast if you hit them bow first. Sideways, they stop you'],[112,'That white pile is a hole. Go around it']]},
  {name:'Three Ledges',dif:2,cls:'Class III–IV',U:2.95,rev:3,len:236,w:3.2,med:[53,64,80],gates:[[20,.35],[45,-.5],[63,-.25],[81,.4],[96,.35],[112,.5],[130,.05],[149,-.25],[172,.4],[192,.1],[208,.3],[224,-.3]],seed:29,mx:.8,bends:[[8,38,62],[50,46,-108],[100,42,100],[146,44,-105],[194,46,95]],
   rocks:[[32,-1,2.8,1],[37,.3,1.5,1],[62,1,2.8,1],[76,-.35,1.6,1],[85,-.12,.9],[96,-1,2.8,1],[100,-.25,1.6,1],[124,1,2.9,1],[134,-.4,1.2],[142,.25,1.6,1],[156,-1,2.9,1],[165,-.32,1.5,1],[174,-.15,.9],[194,1,2.9,1],[205,-.62,1.4,1]],
   waves:[[56,0,3.2,4],[118,0,3,5],[184,.1,3.2,6],[212,.2,3,5]],tongues:[[44,-.55,1.8,8.7],[106,.56,1.7,8.7],[173,.56,1.7,8.7],[205,.3,1.8,5]],holes:[[52,.35,2.6],[114,-.35,2.7],[181,-.35,2.8]],
@@ -166,7 +166,7 @@ const LV=[
   h:x=>6.4+.35*sin(x*.11),prof:x=>.55*ss(46,72,x)+.45*ss(132,152,x),
   gates:[[53,0],[78,.3],[98,-.3],[120,.25],[140,-.2],[168,.15],[196,-.1]],bends:[[68,34,28],[106,34,-44],[144,40,46]],
   rocks:[[108,.35,1.4,1],[154,-1,2.4,1],[182,1,2.4,1]],waves:[[156,.1,3,4],[184,-.15,3,4]],tongues:[[145,.1,2.1,6.8]],holes:[],
-  tips:[[60,'Now the river carries you. Aim for where you want to be, early'],[82,'The arrow on each gate points to the next one'],[100,'Calm green water behind a rock is slow. Go around it'],[128,'Class I ahead. Meet the waves bow first'],[142,'That smooth, dark V is a tongue: the fastest line. Ride it'],[170,'On a bend, the current pushes you to the outside. Turn in early']]},
+  tips:[[60,'Now the river carries you. Aim for where you want to be, early'],[82,'The arrow on each gate points to the next one'],[100,'Calm green water behind a rock is slow. Go around it'],[128,'Class I ahead. Waves are fast bow first, slow sideways'],[142,'That smooth, dark V is a tongue: the fastest line. Ride it'],[170,'On a bend, the current pushes you to the outside. Turn in early']]},
  // the test pond: still or moving, for playing with the handling
  {name:'Test pond',cls:'',pond:true,U:1,Uref:2.2,len:128,w:4,seed:8,mx:0,med:[1,1,1],h:x=>8.6,prof:x=>1,
   gates:[[22,.25],[40,-.25],[84,.3],[104,-.3]],bends:[],rocks:[[60,0,1.7,1],[72,-1,2.4,1]],waves:[],tongues:[[86,.3,1.9,7.4]],holes:[],tips:[]},
@@ -240,7 +240,7 @@ function build(L){
    for(const o of r.holes){const dx=x-o.x,a=ss(o.w+.4,o.w-.4,abs(y-o.y));if(!a)continue;
     if(dx<0&&dx>-3)u*=1+.45*a*(1+dx/3);
     const b=ss(0,.35,dx)*ss(2.1,1.4,dx);u=lerp(u,-.38*U,a*b);v*=1-a*b*.7;f+=a*(b*1.1+.4*ss(5,2,dx)*ss(1.4,2.1,dx));}
-   for(const w of r.waves){const dx=x-w.x;f+=.2*ss(-1,1.5,dx)*ss(w.k*2.2+1,w.k*2.2-2,dx)*ss(w.w+.8,w.w*.3,abs(y-w.y-w.s*dx));}
+   for(const w of r.waves){const dx=x-w.x;u*=1+.15*ss(-1,2,dx)*ss(w.k*2.2+2,w.k*2.2-1,dx)*ss(w.w+.4,w.w*.4,abs(y-w.y-w.s*dx));f+=.2*ss(-1,1.5,dx)*ss(w.k*2.2+1,w.k*2.2-2,dx)*ss(w.w+.8,w.w*.3,abs(y-w.y-w.s*dx));}
    const id=j*r.w+i;r.u[id]=u;r.v[id]=v;r.f[id]=clamp(f,0,1);}}
 
  relief(r);
@@ -504,6 +504,9 @@ function step(dt){
  const u=air?0:(W1.u+W2.u+W3.u)/3-B.vx,v=air?0:(W1.v+W2.v+W3.v)/3-B.vy,al=u*c+v*s,la=-u*s+v*c;
  const af=al*(T.dragF+T.dragF2*abs(al)+T.rudDrag*rud)+thrust,as=la*T.dragS;
  B.vx+=(af*c-as*s)*dt;B.vy+=(af*s+as*c)*dt;
+ // wave trains: the fastest water runs through them. The boat surges down each face and slows up the next; sideways, the crests stop it
+ const wt=!air&&B.up&&R.waves.find(o=>B.x>o.x&&B.x<o.x+o.k*2.2&&abs(B.y-o.y-o.s*(B.x-o.x))<o.w);
+ if(wt){const sf=clamp((rise(B.x+c*1.05/m,B.y+s*1.05)-rise(B.x-c*1.05/m,B.y-s*1.05))/2.1,-.35,.35)*T.surf,q=exp(-T.broach*max(0,abs(s)-.35)*dt);B.vx=(B.vx-c*sf*dt)*q;B.vy=(B.vy-s*sf*dt)*q}
  // bow and stern in different water: this is what spins you at an eddy line
  const lb=-W1.u*s+W1.v*c,ls=-W3.u*s+W3.v*c,wf=air?B.w:(lb-ls)/(2*T.half);
  B.w+=((wf*T.lineSpin-B.w)*T.spinDrag+turn)*dt;B.a+=B.w*dt;B.x+=B.vx*dt/m;B.y+=B.vy*dt;
@@ -554,7 +557,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=29;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
+const VER=30;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;$('rd').hidden=!rec};
 const ev=(k,v='')=>{if(rec&&S.mode==='run')rec.ev.push([f2(S.t),k,f2(B.x),f2(B.y),v===''?'':f2(v)])};
