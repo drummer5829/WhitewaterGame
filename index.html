@@ -49,7 +49,7 @@ button:focus-visible{outline:3px solid var(--boat);outline-offset:2px}
 #bar .m{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--ink);border-radius:4px}
 .panel{position:absolute;inset:0;display:flex;padding:var(--t) var(--r) var(--b) var(--l)}
 #circ{background:#2a160ce6;align-items:center;gap:18px}#mL{flex:none;width:min(300px,36%)}#mR{flex:1;height:100%;display:flex;align-items:center;justify-content:center}
-.side{background:linear-gradient(90deg,#2a160cf5 0,#2a160ce8 38%,#2a160c00 60%);align-items:center}.side>div{width:min(400px,52%)}#menu>div{width:min(300px,42%)}
+.side{background:linear-gradient(90deg,#2a160cf5 0,#2a160ce8 38%,#2a160c00 60%);align-items:center}.side>div{width:min(400px,52%)}#ld{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#2a160c;color:#fff3d9;font-weight:800;font-size:22px}#ld[hidden]{display:none}#exs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#exs .lv{margin:0}.ep{margin:4px 0 0}#menu .big{min-height:46px;margin-top:7px}#menu>div{width:min(300px,42%)}
 .big{display:block;width:100%;min-height:50px;margin-top:9px;border-radius:14px;background:#0b6f72;font-weight:800;font-size:19px}.big.new{background:#19c3c0;color:var(--deep)}#opts .lv{min-height:44px;margin-top:6px}#opts .two{margin-top:6px}#opts .two button{min-height:44px}.lv em{font-style:normal}
 #hpL{position:absolute;inset:0;opacity:0;touch-action:none}#hpL input{position:absolute;left:50%;top:50%;pointer-events:none}
 #vv{position:absolute;right:calc(var(--r) - 8px);bottom:3px;font-size:12px;font-weight:600;line-height:1;color:#fff3d9;opacity:.75;pointer-events:none;text-shadow:0 0 3px #1a0c05,0 0 3px #1a0c05}
@@ -58,7 +58,7 @@ h3{margin:2px 0 0;font-size:24px;font-weight:800;line-height:1.1;color:#5ff0ea}#
 .pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;background:none;display:grid;place-items:center}.pin b{width:32px;height:32px;border-radius:50%;background:#2a160c;border:2.500px solid #b99b78;color:#e5cfae;display:grid;place-items:center;font-size:17px;font-weight:800;line-height:1}
 .pin.open b{background:#19c3c0;border-color:#fff3d9;color:#1a0c05;width:38px;height:38px;font-size:20px}.pin.done b{background:#ffc93a}
 .pin span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;line-height:1;text-shadow:0 0 3px #2a160c,0 0 3px #2a160c,0 1px 4px #2a160c}.pin.t span{bottom:43px}.pin.b span{top:43px}.pin.open span{font-size:16px;font-weight:800}
-#river{background:linear-gradient(90deg,#2a160cf5 0,#2a160ce8 42%,#2a160c00 64%);align-items:center}#river>div{width:min(420px,56%)}
+#river,#expl{background:linear-gradient(90deg,#2a160cf5 0,#2a160ce8 42%,#2a160c00 64%);align-items:center;justify-content:flex-start}#river>div,#expl>div{width:min(420px,56%)}
 .rh{display:flex;gap:12px;align-items:center}.rh button{flex:none;width:46px;height:46px;border-radius:50%;background:#0b6f72;display:grid;place-items:center;padding:0}.rh b{display:block;font-size:30px;font-weight:800;line-height:1}.rh small{font-size:15px;font-weight:600}
 .lv.fin{background:#ffe08a}.lv:disabled{background:#c9b28c;cursor:default}
 #log{background:#2a160cf7;flex-direction:column;gap:10px}#lgs{flex:1;min-height:0;display:flex;gap:14px;overflow:auto;touch-action:pan-x pan-y;align-items:flex-start}
@@ -108,17 +108,19 @@ h2{font-size:34px;font-weight:800;line-height:1.05;margin:0 0 4px}
 
   <div id="roll" hidden><b>You flipped!</b><span id="rt">Tap when the marker is in the blue</span><div id="bar"><div class="z"></div><div class="m"></div></div></div>
  </div>
- <div class="panel side" id="menu"><div><h1>Eddy Out</h1><p id="fsn" hidden>For full screen, use Share, then Add to Home Screen</p><button class="big" id="hC">The Circuit</button><button class="big" id="hL">Learn to play</button><button class="big" id="hO">Options</button></div></div>
+ <div class="panel side" id="menu"><div><h1>Eddy Out</h1><p id="fsn" hidden>For full screen, use Share, then Add to Home Screen</p><button class="big" id="hC">The Circuit</button><button class="big" id="hE">Explore</button><button class="big" id="hL">Learn to play</button><button class="big" id="hO">Options</button></div></div>
  <div class="panel" id="circ" hidden><div id="mL"><div class="rh"><button class="home" aria-label="Back to the main menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>The Circuit</b></div></div><p id="mn"></p><button class="big" id="lvL">Logbook</button></div><div id="mR"><div id="map"></div></div></div>
  <div class="panel side" id="learn" hidden><div><div class="rh"><button class="home" aria-label="Back to the main menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>Learn to play</b></div></div><button class="lv" id="lvT"><span>Tutorial<small>Strokes, turns, rolling, then Class I</small></span></button><button class="lv" id="lvP"><span>Test pond<small>Practice, and tune how the boat handles</small></span></button></div></div>
  <div class="panel side" id="opts" hidden><div><div class="rh"><button class="home" aria-label="Back to the main menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>Options</b></div></div><button class="lv" id="oS"><span>Sound</span><em></em></button><button class="lv" id="bR" hidden><span>Record runs for tuning</span><em></em></button><button class="lv" id="oH"><span>Haptics</span><em></em></button><div class="two"><button id="lgM">Move progress</button><button id="lgC" hidden>Run code</button></div><div class="two"><button id="lgS" hidden></button></div></div></div>
+ <div class="panel" id="expl" hidden><div><div class="rh"><button class="home" aria-label="Back to the main menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>Explore</b></div></div><p class="ep">Paddle a whole river, all four rapids. No gates and no clock.</p><div id="exs"></div></div></div>
  <div class="panel" id="river" hidden><div><div class="rh"><button id="rB" aria-label="Back to the map"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gw"><b id="rn"></b><small id="rp"></small></div><button class="lb" id="rH" hidden></button></div><div id="lvs"></div></div></div>
  <div class="panel" id="log" hidden><div class="rh"><button id="lgX" aria-label="Close the logbook"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gw"><b>Logbook</b></div></div><div id="lgs"></div></div>
  <div class="panel" id="mov" hidden><div><h2 id="mvh">Move progress</h2><p id="mvp">Copy this code, then paste it into the other copy of the game. Or paste a code here and load it.</p><textarea id="mvt" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Progress code"></textarea><div class="row"><button class="q" id="mvX">Close</button><button class="q" id="mvC">Copy</button><button id="mvL">Load</button></div></div></div>
  <div class="panel" id="tune" hidden><div><div class="th"><b>Tune the boat</b><button id="tA"></button><button id="tR">Reset all</button><button id="tC">Try it</button></div><div id="tg"></div></div></div>
  <div class="panel" id="end" hidden><div><h2 id="eh"></h2><div id="es"></div><div id="ew" hidden></div><div id="stars"></div><div class="row"><button class="q" id="eM">Rapids</button><button id="eR">Run it again</button><button class="q" id="eN">Next rapid</button></div><div id="fb" hidden></div><div id="sv" role="status"></div></div></div>
+ <div id="ld" hidden role="status"></div>
  <div id="vv"></div>
- <div class="panel" id="pause" hidden><div><h2>Paused</h2><p>Touch a pole: the gate counts, plus 2 seconds. Miss it: plus 10.</p><div class="row"><button class="q" id="bS" aria-label="Sound"></button><button class="q" id="pM">Rapids</button><button class="q" id="pR">Restart</button><button id="pG">Keep paddling</button></div></div></div>
+ <div class="panel" id="pause" hidden><div><h2>Paused</h2><p id="pp">Touch a pole: the gate counts, plus 2 seconds. Miss it: plus 10.</p><div class="row"><button class="q" id="bS" aria-label="Sound"></button><button class="q" id="pM">Rapids</button><button class="q" id="pR">Restart</button><button class="q" id="pN">Next rapid</button><button id="pG">Keep paddling</button></div></div></div>
 </div>
 <script>
 {
@@ -228,27 +230,102 @@ LV.push(HW(LV[0],{amp:.5,cover:[2],med:[36,43,54],waves:[[92,.1,3,5]],tips:[[1,'
  HW(LV[1],{amp:.62,cover:[1,7],med:[46,56,72],waves:[[82,-.1,3,4],[186,-.1,3,5]],tips:[[1,'High water. Start your turns sooner'],[30,'Covered rock ahead, left of center']]}),
  HW(LV[2],{amp:.74,cover:[4,12],med:[50,62,80],waves:[[30,0,3.2,5],[146,0,3.2,5]],tips:[[1,'High water. The ledges hit harder, so take the clean tongues'],[36,'Ledge ahead. Stay left'],[98,'Next ledge. Stay right'],[162,'Last one. Stay right']]}));
 const tutI=3,pondI=4;LV.forEach(l=>{if(l.wd)l.rev=(l.rev||1)+1});/* v36: every river got its real width, so old best times no longer compare */
-/* The circuit, in order. A river with no runs yet is still to be built */
+/* ---- the Arkansas: Browns Canyon, rounded pink granite and long wave trains ---- */
+const NEWR=[
+ {name:'Canyon Doors',th:'ark',wd:[6.3,1.0,1.1,1.0],dif:.9,amp:.52,cls:'Class II–III',U:2.75,len:204,w:3.5,seed:141,mx:.7,med:[43,51,65],
+  bends:[[8,38,55],[74,42,-90],[116,40,80],[164,34,-45]],gates:[[18,.2],[38,-.2],[58,0],[78,0],[100,.25],[122,-.2],[142,0],[163,0],[186,-.2]],
+  rocks:[[29,1,2.5,1],[48,-1,2.6,1],[89,-.35,1.6,1],[111,.4,1.6,1],[132,1,2.6,1],[175,.4,1.5,1]],
+  waves:[[50,0,3.2,10],[137,0,3.2,11]],tongues:[],holes:[],
+  tips:[[1,'The Arkansas is known for long wave trains'],[42,'Keep the bow straight and the waves carry you'],[128,'Another long one. Straight down the middle']]},
+ {name:'Pinball',th:'ark',wd:[6.6,1.6,1.0,.8],dif:1.2,amp:.52,cls:'Class III',U:2.8,len:212,w:3.4,seed:157,mx:.7,med:[54,64,81],
+  bends:[[8,36,-55],[52,42,90],[100,42,-85],[170,34,50]],gates:[[18,-.3],[37,.3],[56,-.3],[75,.3],[94,-.25],[113,.25],[132,-.2],[153,0],[174,.1],[196,-.2]],
+  rocks:[[28,-.35,1.5,1],[46,.35,1.6,1],[65,-.35,1.6,1],[84,.35,1.6,1],[103,-.35,1.5,1],[122,.35,1.6,1],[145,-1,2.6,1],[185,.3,1.4,1]],
+  waves:[[141,0,3.2,10]],tongues:[],holes:[],
+  tips:[[1,'Boulders, left and right and left again. Look one ahead'],[136,'Out of the boulders. Ride the waves']]},
+ {name:'Seidel’s Suckhole',th:'ark',wd:[6.3,1.2,1.2,1.0],dif:1.6,amp:.58,cls:'Class III–IV',U:2.85,len:222,w:3.4,seed:163,mx:.7,med:[48,57,72],
+  bends:[[8,36,50],[72,42,-90],[134,42,90],[186,28,-45]],gates:[[18,.2],[38,-.2],[58,0],[80,0],[102,.25],[124,.4],[146,-.2],[168,.2],[188,0],[208,-.2]],
+  rocks:[[28,.35,1.5,1],[48,-1,2.6,1],[92,-.35,1.6,1],[112,-1,2.7,1],[135,.4,1.5,1],[157,-.35,1.5,1],[178,1,2.6,1],[199,.4,1.4,1]],
+  waves:[[50,0,3.2,12],[174,0,3,6]],tongues:[[121,.45,1.9,7]],holes:[[130,-.3,2.6]],
+  tips:[[1,'Waves, then the Suckhole'],[108,'Big hole ahead. Go right']]},
+ {name:'Zoom Flume',th:'ark',final:true,wd:[6.2,1.2,1.3,2.0],dif:1.7,amp:.62,cls:'Class III+',U:2.95,len:226,w:3.4,seed:179,mx:.7,med:[46,55,69],
+  bends:[[8,38,-55],[56,40,90],[166,44,-60]],gates:[[18,-.2],[38,.25],[59,-.2],[79,.2],[99,-.1],[118,0],[140,0],[162,0],[186,.2],[208,-.15]],
+  rocks:[[28,-.35,1.5,1],[49,.35,1.6,1],[69,-.35,1.6,1],[90,1,2.6,1],[176,-.4,1.5,1],[196,1,2.6,1]],
+  waves:[[111,0,3.2,24]],tongues:[[103,0,2.2,8]],holes:[],
+  tips:[[1,'Boulders first, then the Flume'],[95,'Zoom Flume. Down the tongue, then straight through every wave']]},
+ /* ---- the Colorado: a big desert river. Wide and deep, squeezed at each side canyon, with huge waves and diagonals ---- */
+ {name:'Hermit',th:'colo',wall:5,wd:[9.3,.6,2.6,1.2],dif:1.6,amp:.80,cls:'Class IV',U:3.9,len:218,w:3.8,seed:191,mx:.8,med:[41,49,62],
+  bends:[[6,38,45],[120,46,-80],[172,40,45]],gates:[[20,.2],[43,0],[66,0],[90,0],[114,0],[138,.05],[163,.25],[188,-.2]],
+  rocks:[[30,-1,3.2,1],[150,1,3.2,1],[176,.35,1.8,1]],
+  waves:[[48,0,4.4,20,1.6],[176,-.25,3.6,5,1.4]],tongues:[[39,0,2.8,9]],holes:[],diag:[[143,-1,.15,13]],
+  tips:[[1,'Big water. The Colorado is twice as wide and pushes harder'],[34,'Hermit: the biggest waves in the canyon. Bow straight'],[126,'A diagonal wave comes off the left wall. Point your bow into it']]},
+ {name:'Granite',th:'colo',wall:5,wd:[9.0,.7,2.6,1.2],dif:1.8,amp:.76,cls:'Class IV',U:3.9,len:220,w:3.8,seed:199,mx:.8,med:[43,51,64],
+  bends:[[8,40,-50],[66,44,85],[140,44,-70]],gates:[[20,.2],[41,.3],[64,0],[84,-.3],[108,0],[130,.25],[152,0],[176,-.2],[200,.1]],
+  rocks:[[32,-1,3.2,1],[98,1,3.2,1],[166,1,3.2,1],[188,.35,1.8,1]],
+  waves:[[62,0,4,5,1.4],[106,0,4,5,1.4],[152,0,4,7,1.4]],tongues:[],holes:[],diag:[[45,1,-.05,15],[88,-1,.05,15],[133,1,-.05,15]],
+  tips:[[1,'Granite: diagonals off both walls'],[36,'Diagonal from the right. Turn into it and punch through'],[79,'Now from the left'],[124,'And the right again']]},
+ {name:'Crystal',th:'colo',wall:5,wd:[9.2,.7,2.6,1.4],dif:2,amp:.80,cls:'Class IV+',U:4.0,len:224,w:3.8,seed:211,mx:.8,med:[45,54,69],
+  bends:[[6,36,50],[76,46,-90],[142,44,75]],gates:[[20,.1],[44,-.2],[68,.2],[90,.35],[112,.52],[138,.3],[162,-.2],[184,.1],[206,-.1]],
+  rocks:[[32,1,3.2,1],[56,-1,3.2,1],[150,1,3.2,1],[173,.35,2.0,1]],
+  waves:[[40,-.1,3.8,6,1.4],[138,.2,4.2,8,1.6]],tongues:[[106,.55,2.3,8]],holes:[[118,-.22,4.0]],diag:[[84,-1,0,14]],
+  tips:[[1,'One enormous hole. Everything here is about missing it'],[74,'Work right early. The river pushes you left'],[98,'Crystal. Stay right']]},
+ {name:'Lava Falls',th:'colo',wall:5,final:true,wd:[9.3,.6,2.8,2.0],dif:2.1,amp:.86,cls:'Class V',U:4.0,len:228,w:3.8,seed:223,mx:.8,med:[43,51,64],
+  bends:[[8,38,-45],[128,44,75],[182,34,-45]],gates:[[20,0],[42,.2],[64,.45],[88,.3],[112,.1],[138,.1],[166,-.25],[190,0],[212,.1]],
+  rocks:[[31,-1,3.2,1],[156,1,3.6,1,1],[202,-1,3.2,1]],
+  waves:[[98,.12,4.2,14,1.6],[174,-.05,4,6,1.4]],tongues:[[62,.45,2.4,8]],holes:[[72,-.18,3.4]],diag:[[79,1,.32,10],[79,-1,.22,10]],
+  tips:[[1,'Lava Falls. Line up on the right'],[52,'Ledge hole in the middle. Stay right'],[72,'V wave. Straight into the point'],[144,'Big rock on the right wall. Move left']]},
+ /* ---- the Gauley: everything at once ---- */
+ {name:'Insignificant',th:'gau',wd:[6.4,1.3,1.2,1.2],dif:2,amp:.60,cls:'Class IV+',U:3.0,len:230,w:3.3,seed:227,mx:.7,med:[51,61,77],
+  bends:[[8,36,55],[50,40,-85],[96,42,85],[176,38,-55]],gates:[[18,.2],[38,-.3],[58,.25],[78,0],[99,-.3],[120,.3],[141,-.1],[162,-.2],[184,.3],[208,-.1]],
+  rocks:[[28,.35,1.6,1],[48,-.35,1.7,1],[88,.35,1.8,1,1],[109,-.35,1.8,1,1],[130,1,2.7,1],[173,-.35,1.6,1],[196,.4,1.5,1]],
+  waves:[[124,0,3.2,6],[158,-.15,3.2,5]],tongues:[],holes:[[150,.4,2.2]],ledges:[[69,1.1]],
+  tips:[[1,'The Gauley has a bit of everything'],[56,'Ledge ahead. Straight, and boof it'],[136,'Hole on the right']]},
+ {name:'Pillow Rock',th:'gau',wd:[6.4,1.2,1.2,1.2],dif:2.1,amp:.66,cls:'Class IV+',U:3.05,len:216,w:3.3,seed:229,mx:.7,med:[46,55,69],
+  bends:[[8,36,-55],[50,40,80],[108,38,75],[160,40,-90]],gates:[[18,-.2],[38,.25],[58,-.15],[79,.1],[100,0],[122,.25],[145,.3],[166,-.3],[190,.1]],
+  rocks:[[28,-.35,1.7,1],[48,.35,1.7,1],[69,1,2.7,1],[134,-1,4.0,1,1],[156,.4,2.0,1,1],[178,-.4,1.6,1]],
+  waves:[[82,0,3.3,8],[108,0,3.2,6],[190,.1,3,5]],tongues:[],holes:[],diag:[[104,-1,.05,9]],
+  tips:[[1,'Two boulders, then a run of waves'],[112,'Pillow Rock, on the left wall. The whole river aims at it. Go right'],[146,'Volkswagen Rock. Go left']]},
+ {name:'Lost Paddle',th:'gau',wd:[6.3,1.3,1.1,1.2],dif:2.2,amp:.62,cls:'Class V',U:3.05,len:240,w:3.3,seed:233,mx:.7,med:[49,58,73],
+  bends:[[6,34,55],[52,40,-85],[98,34,80],[144,40,-75],[196,34,45]],gates:[[18,.2],[35,0],[57,-.3],[79,.25],[108,0],[126,0],[148,.3],[173,-.25],[198,.1],[222,-.2]],
+  rocks:[[27,.4,1.5,1],[49,.35,1.6,1],[68,-.4,1.6,1],[116,.5,1.5,1],[159,.4,1.7,1,1],[192,1,2.7,1],[211,.4,1.5,1]],
+  waves:[[93,0,3.2,8],[186,-.1,3,5]],tongues:[[82,.25,2,6],[176,-.25,2,6]],holes:[],ledges:[[42,1.1],[88,1.2,.25,2],[134,1.1],[182,1.2,-.25,2]],
+  tips:[[1,'Four drops, back to back'],[30,'First drop. Boof it'],[72,'Second. Right side'],[120,'Third. Boof'],[164,'Last one. Left side']]},
+ {name:'Sweet’s Falls',th:'gau',final:true,wd:[6.4,1.3,1.1,2.2],dif:2.3,amp:.62,cls:'Class V',U:3.0,len:234,w:3.3,seed:239,mx:.7,med:[48,57,72],
+  bends:[[8,36,-50],[52,40,85],[108,42,-85],[156,30,45]],gates:[[18,-.2],[38,.25],[58,0],[80,-.2],[101,0],[122,.3],[143,-.2],[164,.1],[187,.22]],
+  rocks:[[28,-.35,1.7,1,1],[48,.4,1.6,1],[90,1,2.7,1],[111,-.35,1.8,1,1],[132,.4,1.6,1],[153,-1,2.7,1],[213,-.45,1.9,1,1]],
+  waves:[[72,0,3.2,5],[168,.1,3,5]],tongues:[[188,.25,2.1,6]],holes:[],ledges:[[66,1],[194,2.3,.25,2.1]],diag:[[98,1,0,9]],
+  tips:[[1,'A drop, boulders, then the falls'],[54,'Ledge. Boof it'],[176,'Sweet’s Falls. Right of center, straight, and hold that stroke']]}];
+NEWR.forEach(l=>l.nr=LV.push(l)-1);const nr=n=>NEWR[n].nr;
+/* The circuit, in order */
 const CIRC=[{"name": "Wolf", "town": "White Lake, Wisconsin", "place": "Wisconsin", "runs": [0, 1, 2], "fin": 5, "hw": [14, 15, 16], "hwEarly": true, "pin": [616, 157], "lab": "t"},
  {"name": "Nantahala", "town": "Bryson City, North Carolina", "place": "North Carolina", "runs": [10, 11, 12], "fin": 13, "early": true, "pin": [711, 371], "lab": "b"},
- {"name": "Arkansas", "town": "Buena Vista, Colorado", "place": "Colorado", "pin": [321, 293], "lab": "b"},
+ {"name": "Arkansas", "town": "Buena Vista, Colorado", "place": "Colorado", "runs": [nr(0),nr(1),nr(2)], "fin": nr(3), "early": true, "pin": [321, 293], "lab": "b"},
  {"name": "White Salmon", "town": "Husum, Washington", "place": "Washington", "runs": [6, 7, 8], "fin": 9, "early": true, "pin": [99, 89], "lab": "b"},
- {"name": "Colorado", "town": "Marble Canyon, Arizona", "place": "Arizona", "pin": [190, 355], "lab": "b"},
- {"name": "Gauley", "town": "Summersville, West Virginia", "place": "West Virginia", "pin": [775, 281], "lab": "t"}];
+ {"name": "Colorado", "town": "Marble Canyon, Arizona", "place": "Arizona", "runs": [nr(4),nr(5),nr(6)], "fin": nr(7), "early": true, "pin": [190, 355], "lab": "b"},
+ {"name": "Gauley", "town": "Summersville, West Virginia", "place": "West Virginia", "runs": [nr(8),nr(9),nr(10)], "fin": nr(11), "early": true, "pin": [775, 281], "lab": "t"}];
+/* Explore: a river's four rapids joined end to end with a calm pool between, and no gates or clock. Each rapid starts facing the same way,
+   so the pools bend back whatever turn the rapid above left behind */
+const GAP=36;
+for(const c of CIRC){const segs=[],J={name:c.name+' River',free:true,segs,th:LV[c.runs[0]].th,wall:LV[c.runs[0]].wall,seed:LV[c.runs[0]].seed,mx:.65,w:4,dif:1,U:1,med:[1,1,1],cls:'',gates:[],tips:[],bends:[],rocks:[],waves:[],tongues:[],holes:[],ledges:[],diag:[]};let x=0;
+ for(const i of c.runs.concat(c.fin)){const l=LV[i],o=x;segs.push({x0:o,x1:o+l.len,l});for(const k of['bends','rocks','waves','tongues','holes','ledges','diag'])for(const q of l[k]||[])J[k].push([q[0]+o,...q.slice(1)]);
+  const turn=l.bends.reduce((q,b)=>q+b[2],0);if(turn&&i!==c.fin)J.bends.push([o+l.len-6,GAP+8,-turn]);J.tips.push([o+1,l.name+', '+l.cls]);x+=l.len+GAP}
+ J.len=x-GAP;c.free=LV.push(J)-1}
 const USA=["M780,466L787,486L795,500L806,514L807,522L820,544L823,554L824,575L820,586L807,590L801,578L792,575L785,563L778,557L766,543L771,533L762,533L764,517L759,505L746,498L740,491L727,487L714,501L707,500L706,494L696,488L681,486L664,490L656,488L653,482L652,490L646,489L636,490L625,495L619,499L627,507L626,513L632,514L634,522L620,515L613,521L608,515L601,523L590,517L584,508L579,506L571,513L554,508L541,510L522,517L524,509L518,511L520,519L510,530L492,539L480,548L477,547L469,564L468,576L471,592L474,595L452,592L434,584L428,570L428,559L420,552L412,541L405,522L390,506L366,505L357,522L337,511L330,504L328,492L323,480L316,475L296,452L264,448L263,458L247,456L208,450L142,412L145,407L99,402L97,382L86,370L82,369L82,362L70,357L65,349L49,344L46,340L50,328L42,313L35,296L40,286L31,274L33,261L38,270L36,257L29,255L27,243L20,229L24,209L18,197L31,173L33,160L33,140L45,121L57,92L65,71L71,70L64,65L67,51L66,23L70,20L77,27L90,33L97,39L92,52L96,52L98,42L102,38L102,21L100,14L140,25L184,36L198,39L233,46L265,52L303,57L340,62L377,66L404,68L445,70L479,71L511,71L511,62L516,64L520,77L540,78L563,87L566,91L577,86L578,89L588,88L596,91L582,98L559,119L560,121L576,115L585,123L601,116L619,101L624,100L615,112L628,114L633,121L644,121L652,115L670,111L670,118L683,115L684,121L694,128L674,131L663,127L638,140L632,153L629,157L628,166L642,148L635,165L635,174L631,195L634,212L634,217L640,230L652,228L659,216L659,198L652,184L652,175L655,168L655,160L664,148L664,156L668,153L667,146L674,142L670,138L675,133L687,138L697,140L701,147L702,162L694,177L699,180L705,171L710,168L715,172L722,191L721,200L716,199L715,207L708,222L726,227L738,223L748,213L756,209L768,200L780,186L775,176L784,172L800,172L809,169L819,161L815,146L820,141L832,124L858,118L886,111L891,102L900,86L898,83L899,67L906,48L912,52L923,46L930,50L939,80L945,80L946,87L952,88L957,95L950,106L936,118L931,110L930,123L918,131L913,138L910,150L909,155L914,158L909,166L922,178L931,177L920,183L918,179L913,186L911,183L910,182L907,181L908,191L902,193L885,198L874,208L891,204L895,200L900,202L886,213L872,219L869,216L869,217L867,221L871,222L873,237L865,257L849,246L849,246L850,244L849,249L855,258L861,263L864,270L863,280L858,288L857,301L853,301L855,284L852,285L846,271L839,266L842,252L837,254L836,269L844,284L835,282L827,274L825,279L846,287L849,305L846,310L855,308L859,316L859,323L847,333L863,329L866,335L860,344L843,343L854,347L850,356L859,354L856,361L844,365L834,377L833,384L823,386L816,392L814,404L801,419L792,424L793,427L786,435L783,442L781,454L778,460ZM826,267L828,270L826,267ZM616,351L615,352L616,351Z", "M646,489L642,455L644,386L642,384L689,380L702,427L710,440L706,450L711,469L661,474L666,486L664,490M145,407L149,407L148,392L152,389L154,380L163,374L157,356L160,331L173,331L176,313L239,324L265,328L247,456M711,469L714,475L766,471L770,476L769,466L780,466M689,380L713,377L735,374L732,382L741,385L748,396L771,414L774,423L786,435M652,228L686,224L686,225L693,284L694,292L683,295L684,298L677,305L674,313L669,309L666,314L661,313L655,319L647,315L639,320L638,317L647,298L643,288L645,284L640,230M394,272L465,275L510,275L516,278L514,286L522,295L523,344L489,344L433,343L390,341M910,150L905,145L891,102M910,182L905,176L899,178L871,184L871,168L884,165L903,161L909,155M560,121L556,122L556,136L551,139L548,147L551,150L549,166L564,175L572,182L576,193L549,194L491,195L491,154L484,147L489,140L486,123L485,102L481,89L481,78L479,71M850,244L851,241L861,231L850,221L850,214L855,204L870,209L869,216M713,377L713,371L721,363L726,362L738,350L751,346L756,334L780,331L812,326L859,316M823,386L798,368L778,371L772,365L749,367L735,374M489,140L460,139L412,137L371,134L377,66M523,344L523,355L527,381L526,421L512,413L499,415L492,420L481,414L476,419L467,413L454,409L452,411L438,404L429,403L424,398L426,354L372,351L372,339M768,200L769,206L800,201L841,192L850,202L855,204M851,241L845,245L782,257L765,260L761,239L756,209M491,195L491,204L488,212L491,218L476,210L466,212L457,206L404,204L365,201L369,156L371,134M526,421L535,423L535,435L535,458L545,476L542,490L543,502L541,510M296,452L295,447L363,453L371,351L372,351M365,201L361,247M277,237L333,244L361,247L395,249L394,272L390,341L372,339L315,334L265,328L277,237L244,232L247,210L256,154L258,142L298,148L339,153L369,156M899,178L902,193M874,208L871,184M510,275L502,262L545,261L571,260L576,265L578,280L590,290L591,297L601,298L598,313L614,326L614,333L621,340L620,349L617,351L616,351M615,352L612,363L600,364L605,357L604,352L550,355L523,355M782,257L784,269L794,257L800,258L805,253L814,260L813,265L803,259L803,266L797,277L794,275L790,286L784,283L777,309L761,318L750,319L747,313L741,311L734,302L733,295L738,293L741,280L744,283L746,273L754,269L758,263L761,239M576,265L581,258L584,248L582,241L593,236L596,224L587,215L634,212M639,320L639,327L632,330L632,337L624,334L621,340M612,363L613,367L605,378L607,383L603,387L598,393L592,415L588,420L589,433L535,435M33,160L100,179L83,246L157,356M864,270L853,273L845,245M576,193L580,211L587,215M502,262L497,234L491,218M693,284L699,283L704,290L721,292L727,288L733,295M747,313L735,325L729,334L720,339L704,341L672,343L645,346L641,350L617,351M863,280L855,284M827,274L828,270M826,267L814,260M708,222L686,225M632,153L627,147L628,140L623,135L590,128L585,123M603,387L642,384M625,495L618,485L619,477L583,479L584,467L595,448L591,445L589,433M256,154L253,148L250,151L237,148L225,149L224,142L219,139L215,118L208,123L205,120L213,96L209,96L201,80L195,74L197,69L193,62L198,39M884,165L882,163L881,146L883,133L882,128L888,122L886,111M858,118L862,134L864,149L867,150L871,168M71,70L80,80L79,87L86,91L98,91L103,95L112,94L139,95L171,102L176,112L157,137L162,143L158,150L149,191L100,179M720,339L756,334M176,313L198,201L247,210M184,36L171,92L171,102M198,201L149,191"];
 
 /* ---------- RIVER: a current field sampled everywhere ---------- */
 /* Half the river's width along a run, from wd: [usual, extra among boulders, squeeze at waves and drops, extra in the pool at the end].
    Boulders sit where a river spreads out; waves and drops form where it is squeezed. Narrow water runs faster, wide water slower */
-function width(L){const mid=L.rocks.filter(k=>abs(k[1])<1).map(k=>k[0]),pin=L.waves.map(w=>w[0]+w[3]*.9).concat((L.ledges||[]).map(l=>l[0]),(L.tongues||[]).map(t=>t[0]+t[3]*.6)),[b,wi,sq,pool]=L.wd,near=(A,x,g)=>1-A.reduce((q,a)=>q*(1-exp(-(((x-a)/g)**2))),1);
- return x=>{const p=near(pin,x,9),m=near(mid,x,9)*(1-p);return clamp(b+wi*m-sq*p+pool*ss(L.len-16,L.len+6,x)*(1-p)+.32*sin(x*.115+L.seed)+.16*sin(x*.27+L.seed*2),4.1,8.9)}}
-const G=.25,YH=11.5,GH=YH*2/G|0;let R=null;
+/* a value of the rapid at x; on a joined river it slides from one rapid's value to the next across the pool */
+const AMP={0:.34,.7:.46,1:.46,1.3:.5,1.8:.54,2:.58},CHOP={'Class I–II':.24,'Class II+':.52,'Class II–III':.66,'Class III':.76,'Class III+':.84,'Class III–IV':.90},ampOf=l=>l.amp??AMP[l.dif]??.32,chopOf=l=>l.pond?0:l.tut?.15:min(1,(CHOP[l.cls]??(l.dif>=1.5?1:.3))+(l.hw?.14:0));
+const along=(L,f)=>{if(!L.segs){const v=f(L);return()=>v}const V=L.segs.map(q=>f(q.l));return x=>{for(let i=0;i<V.length;i++){const q=L.segs[i];if(x<q.x1||i===V.length-1)return V[i];const n=L.segs[i+1];if(x<n.x0)return lerp(V[i],V[i+1],ss(q.x1,n.x0,x))}}};
+function width(L){const mid=L.rocks.filter(k=>abs(k[1])<1).map(k=>k[0]),pin=L.waves.map(w=>w[0]+min(w[3],9)*.9).concat((L.ledges||[]).map(l=>l[0]),(L.tongues||[]).map(t=>t[0]+t[3]*.6),(L.diag||[]).map(d=>d[0])),W4=[0,1,2,3].map(i=>along(L,l=>l.wd[i])),near=(A,x,g)=>1-A.reduce((q,a)=>q*(1-exp(-(((x-a)/g)**2))),1);
+ return x=>{const p=near(pin,x,9),m=near(mid,x,9)*(1-p);const[b,wi,sq,pool]=W4.map(f=>f(x)),pl=L.segs?L.segs.reduce((q,g)=>max(q,exp(-(((x-g.x1-GAP/2)/15)**2))),0):ss(L.len-16,L.len+6,x);return clamp(b+wi*m-sq*p+pool*pl*(1-p)+.32*sin(x*.115+L.seed)+.16*sin(x*.27+L.seed*2),4.1,10.6)}}
+const G=.25,YH=13.5,GH=YH*2/G|0;let R=null;
 function build(L){
  const r={L,len:L.len,w:(L.len+50)/G|0,x0:-14};
  r.c=x=>L.mx*(sin(x*.045+L.seed)*.7+sin(x*.021+L.seed*2)*.5);
- r.h=L.wd?width(L):L.h||(x=>5.9+.55*sin(x*.06+L.seed*1.3)+.35*sin(x*.13+1));r.fl=L.pond?pondFl:1;r.th=L.th||'wolf';
+ r.h=L.wd||L.segs?width(L):L.h||(x=>5.9+.55*sin(x*.06+L.seed*1.3)+.35*sin(x*.13+1));r.fl=L.pond?pondFl:1;r.th=L.th||'wolf';
  r.dc=x=>(r.c(x+.2)-r.c(x-.2))/.4;r.dh=x=>(r.h(x+.2)-r.h(x-.2))/.4;
- r.U=x=>L.prof?L.U*L.prof(x):L.U*(5.9/r.h(x))**(L.wd?.75:1);
+ r.U=(u=>x=>L.prof?L.U*L.prof(x):u(x)*(5.9/r.h(x))**(L.wd||L.segs?.75:1))(along(L,l=>l.U));
  r.k=x=>{let k=0;for(const[a,l,d]of L.bends){const t=(x-a)/l;if(t>0&&t<1)k+=d*PI/180/l*(1-cos(2*PI*t))}return k};
  // the centreline laid out in the world: X, Y and heading every quarter metre
  r.sx=-45;const nc=(L.len+150)/G|0;r.CX=new Float32Array(nc);r.CY=new Float32Array(nc);r.CA=new Float32Array(nc);r.ZB=new Float32Array(nc);{let X=r.sx,Y=0,A=0;for(let i=0;i<nc;i++){r.CX[i]=X;r.CY[i]=Y;r.CA[i]=A;r.ZB[i]=-(L.ledges||[]).reduce((q,l)=>q+l[1]*(.2*ss(-4,-.2,r.sx+i*G-l[0])+.8*ss(-.25,.75,r.sx+i*G-l[0])),0);const A2=A+r.k(r.sx+(i+.5)*G)*G;X+=cos((A+A2)/2)*G;Y+=sin((A+A2)/2)*G;A=A2}}
@@ -256,28 +333,32 @@ function build(L){
  r.holes=L.holes.map(([x,n,w])=>({x,y:r.c(x)+n*r.h(x),w}));
  r.ledges=(L.ledges||[]).map(([x,d,n,w])=>({x,d,w:w||0,y:r.c(x)+(n||0)*r.h(x)}));for(const l of r.ledges){const a=r.c(l.x)-r.h(l.x)-.4,b=r.c(l.x)+r.h(l.x)+.4;(l.w?[[a,l.y-l.w],[l.y+l.w,b]]:[[a,b]]).forEach(([p,q],i)=>r.holes.push({x:l.x+.35,y:(p+q)/2,w:(q-p)/2,led:l,first:!i}))}r.wall=L.wall||0;
  r.tongues=(L.tongues||[]).map(([x,n,w,l])=>({x,y:r.c(x)+n*r.h(x),w,l,s:r.dc(x+l/2)}));
- r.waves=L.waves.map(([x,n,w,k])=>({x,y:r.c(x)+n*r.h(x),w,k,s:r.dc(x+4)}));
+ r.waves=L.waves.map(([x,n,w,k,sp=1])=>({sp,L:k*2.2*sp,x,y:r.c(x)+n*r.h(x),w,k,s:r.dc(x+4)}));
+ r.diag=(L.diag||[]).map(([x,sd,n,l])=>{const y0=r.c(x)+sd*(r.h(x)+.3),y1=r.c(x+l)+n*r.h(x+l),q=hypot(l,y1-y0),tx=l/q,ty=(y1-y0)/q;return{x,y0,l,len:q,tx,ty,nx:abs(ty),ny:-Math.sign(ty)*tx,sd}});
  r.eddies=r.rocks.filter(k=>k.e);r.pil=r.rocks.filter(k=>k.pl);
  const N=r.w*GH;r.u=new Float32Array(N);r.v=new Float32Array(N);r.f=new Float32Array(N);
- for(let i=0;i<r.w;i++){const x=r.x0+i*G,c=r.c(x),h=r.h(x),dc=r.dc(x),dh=r.dh(x),U=r.U(x),kp=r.k(x);
+ const All=[r.rocks,r.tongues,r.holes,r.waves];
+ for(let i=0;i<r.w;i++){const x=r.x0+i*G,rocks=All[0].filter(k=>abs(x-k.x)<31),tongues=All[1].filter(t=>abs(x-t.x)<24),holes=All[2].filter(o=>abs(x-o.x)<9),waves=All[3].filter(w=>x>w.x-4&&x<w.x+w.L+5),diag=r.diag.filter(d=>x>d.x-3&&x<d.x+d.l+4),c=r.c(x),h=r.h(x),dc=r.dc(x),dh=r.dh(x),U=r.U(x),kp=r.k(x);
   for(let j=0;j<GH;j++){const y=-YH+j*G,n=clamp((y-c)/h,-1.3,1.3);
    let u=U*max(.12,1-.72*n**4)*clamp(1-kp*n*h*.9,.6,1.4),v=u*(dc+n*dh)-U*kp*1.2*max(0,1-n*n),f=.05+.12*ss(.8,1,abs(n));const u0=u;
-   for(const k of r.rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d2=dx*dx+dy*dy;if(d2>900)continue;
+   for(const k of rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d2=dx*dx+dy*dy;if(d2>900)continue;
     const q=k.R*k.R/max(d2,k.R*k.R*.8),fade=dx>0?exp(-dx/k.R):1;
     {const e=(dx*dx-dy*dy)/max(d2,.1);u-=u0*q*e*(e>0?.88:.26)*fade;v-=u0*q*2*dx*dy/max(d2,.1)*.8*fade}
     if(dx<0&&d2<(k.R+.7)**2)f+=.55*ss(k.R+.7,k.R,Math.sqrt(d2));}
-   for(const k of r.rocks){const z=wake(k,x,y);if(z.m>0){const rel=z.n,L1=z.l,U1=U*(k.R<1.2?.7:1);
+   for(const k of rocks){const z=wake(k,x,y);if(z.m>0){const rel=z.n,L1=z.l,U1=U*(k.R<1.2?.7:1);
      const ue=-.42*U1*cos(PI*min(abs(rel),1)*.8),ve=.24*U1*sin(PI*clamp(rel,-1,1))*cos(PI*L1);
      u=lerp(u,ue,z.m);v=lerp(v,ve+u*k.s,z.m);f=lerp(f,.05,z.m);}
     if(z.edge>0)f+=z.edge*.75;}
-   for(const t of r.tongues){const q=vee(t,x,y);if(q.m>0&&u>0){v-=.13*U*q.n*q.m;u*=1+.42*q.m;f*=1-.9*q.m}}
-   for(const o of r.holes){const dx=x-o.x,a=ss(o.w+.4,o.w-.4,abs(y-o.y));if(!a)continue;
+   for(const t of tongues){const q=vee(t,x,y);if(q.m>0&&u>0){v-=.13*U*q.n*q.m;u*=1+.42*q.m;f*=1-.9*q.m}}
+   for(const o of holes){const dx=x-o.x,a=ss(o.w+.4,o.w-.4,abs(y-o.y));if(!a)continue;
     if(dx<0&&dx>-3)u*=1+.45*a*(1+dx/3);
     const b=ss(0,.35,dx)*ss(2.1,1.4,dx);u=lerp(u,-.38*U,a*b);v*=1-a*b*.7;f+=a*(b*1.1+.4*ss(5,2,dx)*ss(1.4,2.1,dx));}
-   for(const w of r.waves){const dx=x-w.x;u*=1+.15*ss(-1,2,dx)*ss(w.k*2.2+2,w.k*2.2-1,dx)*ss(w.w+.4,w.w*.4,abs(y-w.y-w.s*dx));f+=.2*ss(-1,1.5,dx)*ss(w.k*2.2+1,w.k*2.2-2,dx)*ss(w.w+.8,w.w*.3,abs(y-w.y-w.s*dx));}
+   for(const w of waves){const dx=x-w.x;u*=1+.15*ss(-1,2,dx)*ss(w.L+2,w.L-1,dx)*ss(w.w+.4,w.w*.4,abs(y-w.y-w.s*dx));f+=.2*ss(-1,1.5,dx)*ss(w.L+1,w.L-2,dx)*ss(w.w+.8,w.w*.3,abs(y-w.y-w.s*dx));}
+   // a diagonal: a breaking wave set at an angle. Water stacks against it and runs off along it toward midriver
+   for(const d of diag){const z=slant(d,x,y),a=z.e*ss(1.3,0,abs(z.q));if(!a)continue;const vn=u*d.nx+v*d.ny;u+=(-.55*vn*d.nx+.42*U*d.tx)*a;v+=(-.55*vn*d.ny+.42*U*d.ty)*a;f+=.9*z.e*ss(-.7,.1,z.q)*ss(1.7,.4,z.q)}
    const id=j*r.w+i;r.u[id]=u;r.v[id]=v;r.f[id]=clamp(f,0,1);}}
 
- r.chop=L.pond?0:L.tut?.15:min(1,({'Class I–II':.24,'Class II+':.52,'Class II–III':.66,'Class III':.76,'Class III–IV':.90,'Class IV':1}[L.cls]??.3)+(L.hw?.14:0));relief(r);
+ r.chopF=along(L,chopOf);r.ampF=along(L,ampOf);r.chop=r.chopF(0);relief(r);
  R=r;r.gates=L.gates.map(([x,n],i)=>{const c=r.c(x),h=r.h(x),lim=h-L.w/2-.8;let b=0,bs=1e9;for(let y=c-lim;y<=c+lim;y+=.1){let q=abs(y-c-n*h);
    for(const k of r.rocks){const dx=(x-k.x)*k.m,gap=hypot(dx,y-k.y)-k.R-L.w/2-.5;if(gap<0&&dx>-k.R-3)q+=20-gap*9;const z=wake(k,x,y);q+=z.m*5+z.edge*3}
    for(const o of r.holes)if(abs(x-o.x)<4&&abs(y-o.y)<o.w+.8)q+=20;if(q<bs){bs=q;b=y}}return{x,y:b,w:L.w,i,st:'',tc:false,t:0}});
@@ -287,27 +368,28 @@ function build(L){
    Physics reads only u, v and f. */
 const hs=(a,b)=>{const q=sin(a*12.9898+b*78.233)*43758.5453;return q-floor(q)};
 const CR={x:0,h:0};/* one crest of a wave train at y: where it stands and how tall it is there (0 = none) */
-function crest(w,i,y){const s=w.x,cx=w.x+1+i*2.1+(hs(s,i)-.5)*1.3,wd=w.w*(.52+.55*hs(s,i+20)),n=(y-w.y-w.s*(cx-w.x)-(hs(s,i+9)-.5)*w.w*.9)/wd;CR.h=0;if(abs(n)>=1)return CR;const e=1-n*n;
+function crest(w,i,y){const s=w.x,cx=w.x+1+i*2.1*w.sp+(hs(s,i)-.5)*1.3,wd=w.w*(.52+.55*hs(s,i+20)),n=(y-w.y-w.s*(cx-w.x)-(hs(s,i+9)-.5)*w.w*.9)/wd;CR.h=0;if(abs(n)>=1)return CR;const e=1-n*n;
  CR.x=cx+.5*e+(hs(s,i+31)-.5)*1.5*n+.2*sin(y*1.9+i*4+s)+.1*sin(y*4.3+i*2.7);CR.h=e**.7*(.55+.5*hs(s,i+44))*(1-.06*i)*(.72+.38*sin(y*1.55+i*2.3+s*.7)+.16*sin(y*3.7+i*5.1));CR.h=max(0,CR.h);return CR}
 /* a drop's edge is ragged, not ruled */
 const lipOff=(x0,y)=>.34*sin(y*.85+x0)+.16*sin(y*2.1+x0*1.7)+.07*sin(y*4.9+x0*.6);
 function relief(r){const N=r.w*GH;r.z=new Float32Array(N);r.fx=new Float32Array(N);r.sh=new Float32Array(N);r.sl=new Float32Array(N);
- const am=r.L.amp??({0:.34,.7:.46,1:.46,1.3:.5,1.8:.54,2:.58}[r.L.dif]??.32);for(let i=0;i<r.w;i++){const x=r.x0+i*G;for(let j=0;j<GH;j++){const y=-YH+j*G;let z=0,f=0,sh=0,sl=0;for(const t of r.tongues){const q=vee(t,x,y);sl=max(sl,q.m*ss(-1.2,t.l*.4,x-t.x));z+=.05*q.e-.05*q.m;f+=q.e*(.36+.26*sin(x*2.9+y))}
-  for(const w of r.waves){const dx=x-w.x;if(dx<-2||dx>w.k*2.1+3)continue;const sd=abs(y-w.y-w.s*dx)/w.w,env=ss(-1.8,1.2,dx)*ss(w.k*2.1+2.8,w.k*2.1-1.5,dx)*ss(1.45,.55,sd);
+ for(let i=0;i<r.w;i++){const x=r.x0+i*G,am=r.ampF(x),chop=r.chopF(x),rocks=r.rocks.filter(k=>abs(x-k.x)<24),pil=r.pil.filter(k=>abs(x-k.x)<9),tongues=r.tongues.filter(t=>abs(x-t.x)<24),holes=r.holes.filter(o=>abs(x-o.x)<14),waves=r.waves.filter(w=>x>w.x-3&&x<w.x+w.L+5),diag=r.diag.filter(d=>x>d.x-4&&x<d.x+d.l+5);for(let j=0;j<GH;j++){const y=-YH+j*G;let z=0,f=0,sh=0,sl=0;for(const t of tongues){const q=vee(t,x,y);sl=max(sl,q.m*ss(-1.2,t.l*.4,x-t.x));z+=.05*q.e-.05*q.m;f+=q.e*(.36+.26*sin(x*2.9+y))}
+  for(const w of waves){const dx=x-w.x;if(dx<-2||dx>w.L+3)continue;const sd=abs(y-w.y-w.s*dx)/w.w,env=ss(-1.8,1.2,dx)*ss(w.L+2.8,w.L-1.5,dx)*ss(1.45,.55,sd);
    if(env>0){const ch=sin(x*2.3+y*1.1+w.x)*sin(y*1.9-x*.8)+.55*sin(x*3.9-y*2.7+w.x);z+=.12*am*1.4*env*ch;f+=.30*env*ss(.55,1.1,ch)}
-   for(let i=0;i<w.k;i++){const c=crest(w,i,y);if(!c.h)continue;const d=x-c.x;if(abs(d)>2.4)continue;z+=.72*am*c.h*(exp(-((d/(d<0?.42:.62))**2))-.40*exp(-(((d+1)/.6)**2)));f+=ss(.34,.88,c.h)*exp(-(((d+.10)/.30)**2))*(.75+.35*sin(y*5.3+i*3));f+=ss(.6,1,c.h)*.22*ss(0,.4,d)*ss(1.5,.5,d)}}
+   for(let i=0;i<w.k;i++){const c=crest(w,i,y);if(!c.h)continue;const d=(x-c.x)/w.sp;if(abs(d)>2.4)continue;z+=.72*am*c.h*(exp(-((d/(d<0?.42:.62))**2))-.40*exp(-(((d+1)/.6)**2)));f+=ss(.34,.88,c.h)*exp(-(((d+.10)/.30)**2))*(.75+.35*sin(y*5.3+i*3));f+=ss(.6,1,c.h)*.22*ss(0,.4,d)*ss(1.5,.5,d)}}
+  for(const d of diag){const q=slant(d,x,y);if(!q.e||abs(q.q)>3)continue;z+=.78*am*q.e*(exp(-((q.q/(q.q<0?.55:.75))**2))-.42*exp(-(((q.q+1.3)/.8)**2)));f+=q.e*(ss(.5,.05,abs(q.q+.1))*.75+ss(0,.5,q.q)*ss(2.3,.7,q.q)*(.35+.4*sin(x*3.1+y*2.3)))}
   // a pour-over: the water tips in smoothly over three metres, folds into a low, uneven pile, then trails foam away downstream
-  for(const o of r.holes){const u=(y-o.y)/o.w,dx=x-o.x-(o.led?lipOff(o.led.x,y):1.25*u*u+.28*sin(y*1.3+o.x)+.14*sin(y*3.1)),a=o.led?ss(o.w+.5,o.w-1,abs(y-o.y)+.18*sin(x*2.3+y)):ss(1.18,.38,abs(u)+.10*sin(x*1.9+y*1.3)+.06*sin(x*4.1));if(!a||dx<-7||dx>10)continue;const b=(m,q)=>exp(-(((dx-m)/q)**2)),v=.62+.26*sin(y*1.7+o.x)+.20*sin(y*3.6+o.x*.7);
+  for(const o of holes){const u=(y-o.y)/o.w,dx=x-o.x-(o.led?lipOff(o.led.x,y):1.25*u*u+.28*sin(y*1.3+o.x)+.14*sin(y*3.1)),a=o.led?ss(o.w+.5,o.w-1,abs(y-o.y)+.18*sin(x*2.3+y)):ss(1.18,.38,abs(u)+.10*sin(x*1.9+y*1.3)+.06*sin(x*4.1));if(!a||dx<-7||dx>10)continue;const b=(m,q)=>exp(-(((dx-m)/q)**2)),v=.62+.26*sin(y*1.7+o.x)+.20*sin(y*3.6+o.x*.7);
    z+=a*(.35+am*.6)*(-.30*ss(-3.4,.1,dx)*ss(1.2,.4,dx)-.12*b(.35,.4)+.50*v*b(1.25,.62)+.24*(1.2-v)*b(2.7,.6)+.13*v*b(4.1,.65));sl=max(sl,.7*a*ss(-3.4,-1.6,dx)*ss(.15,-.35,dx));
    if(!o.led){const q=ss(-7,-3,dx)*ss(-.4,-2,dx)*ss(1.5,.7,abs(u)),c=sin(x*2.6+.8*sin(y*1.4))*(.6+.4*sin(y*2.2+o.x));z+=.11*am*1.4*q*c;f+=.34*q*ss(.45,.95,c)}
    const st=.5+.5*sin(y*4.1+o.x+.6*sin(x*.9));f+=a*(.30*st*ss(-1.8,-.1,dx)+ss(.15,1.35,dx+.32*sin(y*5.7+o.x)+.18*sin(y*11))*(ss(2.5,1.1,dx)*(.55+.45*v)+.62*ss(9.5,1.5,dx)*(.35+.65*(.5+.5*sin(y*2.3+x*.7+o.x)))))}
-  for(const k of r.rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>2.5)continue;const up=ss(.3,-.8,dx/k.R);z+=.14*up*exp(-((q/.4)**2));f+=ss(.42,.06,abs(q-.05))*(.38+.5*up);sh=max(sh,ss(1.1,0,q-(dx*.1+dy*.35)/k.R))}
-  for(const k of r.pil){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>1.9||dx>k.R*.7)continue;const up=ss(k.R*.7,-k.R*.5,dx),b=exp(-(((q-.35)/.55)**2));z+=.42*b*up;f*=1-.75*b*up;f+=up*ss(.5,.05,q)*.75+up*exp(-(((q-1.05)/.16)**2))*(.35+.3*sin(y*6+x*3))}
+  for(const k of rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>2.5)continue;const up=ss(.3,-.8,dx/k.R);z+=.14*up*exp(-((q/.4)**2));f+=ss(.42,.06,abs(q-.05))*(.38+.5*up);sh=max(sh,ss(1.1,0,q-(dx*.1+dy*.35)/k.R))}
+  for(const k of pil){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>1.9||dx>k.R*.7)continue;const up=ss(k.R*.7,-k.R*.5,dx),b=exp(-(((q-.35)/.55)**2));z+=.42*b*up;f*=1-.75*b*up;f+=up*ss(.5,.05,q)*.75+up*exp(-(((q-1.05)/.16)**2))*(.35+.3*sin(y*6+x*3))}
   for(const k of r.eddies||[]){const t=wake(k,x,y);z-=.15*t.m}
   // riffles: short, broken standing waves lying across the current, in patches, higher in harder water. The boat rides these too
-  if(r.chop){const e=abs(y-r.c(x))/r.h(x);if(e<1){let ed=0;for(const k of r.rocks){if(abs(x-k.x)<14)ed=max(ed,wake(k,x,y).m)}
-   const wx=x+.55*sin(y*1.25+x*.31)+.30*sin(y*2.7-x*.5+1.7),pt=ss(-.55,.75,sin(x*.37+y*.55+1.3*sin(y*.4+x*.13))+.45*sin(x*.83-y*.9)),c1=sin(wx*2.75),c2=sin(wx*4.3+y*.8+2),h2=(c1>0?c1**1.6:c1*.65)*.72+c2*.28,g=r.chop*(1-ed*.9)*ss(1,.72,e)*(1-sl*.75)*(.35+.65*pt);
-   z+=.165*g*h2;f+=g*ss(.62-.30*r.chop,1.02-.22*r.chop,h2*(.6+.4*pt))*(.20+.75*r.chop)}}
+  if(chop){const e=abs(y-r.c(x))/r.h(x);if(e<1){let ed=0;for(const k of rocks){if(abs(x-k.x)<14)ed=max(ed,wake(k,x,y).m)}
+   const wx=x+.55*sin(y*1.25+x*.31)+.30*sin(y*2.7-x*.5+1.7),pt=ss(-.55,.75,sin(x*.37+y*.55+1.3*sin(y*.4+x*.13))+.45*sin(x*.83-y*.9)),c1=sin(wx*2.75),c2=sin(wx*4.3+y*.8+2),h2=(c1>0?c1**1.6:c1*.65)*.72+c2*.28,g=chop*(1-ed*.9)*ss(1,.72,e)*(1-sl*.75)*(.35+.65*pt);
+   z+=.165*g*h2;f+=g*ss(.62-.30*chop,1.02-.22*chop,h2*(.6+.4*pt))*(.20+.75*chop)}}
   const q=j*r.w+i;r.z[q]=clamp(z,-.48,.98);r.fx[q]=clamp(f,0,1);r.sh[q]=sh;r.sl[q]=sl;if(sl)r.fx[q]*=1-.85*sl*(1-min(1,f))}}}
 function rise(x,y){const a=clamp((x-R.x0)/G,0,R.w-2),b=clamp((y+YH)/G,0,GH-2),i=a|0,j=b|0,s=a-i,t=b-j,p=j*R.w+i,q=p+R.w;return((R.z[p]*(1-s)+R.z[p+1]*s)*(1-t)+(R.z[q]*(1-s)+R.z[q+1]*s)*t)*(1+.14*sin(clock*2.4+x*3))*min(1,R.fl)}
 /* a tongue at a point: m = how far inside the smooth V, e = the breaking edge, n = across it */
@@ -315,6 +397,8 @@ function vee(t,x,y){const dx=x-t.x,o={m:0,e:0,n:0};if(dx<-1.5||dx>t.l+1.5)return
  o.m=ss(.25,-.45,q)*ss(-1.5,1,dx)*ss(t.l+1,t.l-2.5,dx);o.e=ss(.50,.12,abs(q-.12))*ss(.3,2.5,dx)*ss(t.l+1.2,t.l-.5,dx);return o}
 /* height of the river at x: zero at the put-in, lower after every ledge */
 function lvl(x,r=R){const f=clamp((x-r.sx)/G,0,r.ZB.length-2),i=f|0;return r.ZB[i]+(r.ZB[i+1]-r.ZB[i])*(f-i)}
+/* where a point sits against a diagonal: q across it (downstream is positive), e how strong it is there */
+function slant(d,x,y){const dx=x-d.x,dy=y-d.y0,t=(dx*d.tx+dy*d.ty)/d.len,b=.35*sin(t*7+d.x)+.12*sin(t*19+d.x);return{q:dx*d.nx+dy*d.ny+b*.6,e:ss(-.04,.10,t)*ss(1.08,.80,t)*(.82+.18*sin(t*23+d.x))}}
 /* wake of a rock: m = how much we are in the eddy, edge = the eddy line, n = across, l = along */
 const met=(x,y)=>clamp(1-R.k(x)*y,.3,2);
 function wake(k,x,y){const dx=(x-k.x)*k.m,o={m:0,edge:0,n:0,l:0};if(dx<0||dx>k.len+1)return o;
@@ -438,6 +522,10 @@ const WOODS={};/* per river: tall(t) gives [tree, size], low is the growth by th
 const WMAKE={wolf(){const A=(k,n,o)=>Array.from({length:n},(_,i)=>treeArt(k,k*131+i*17+o)),S=A(0,3,5),B2=A(1,2,5),M=A(2,2,5),O=A(3,1,5);return{tall:t=>t<.46?[S[t*97%3|0],1]:t<.68?[B2[t*89%2|0],1]:t<.87?[M[t*83%2|0],1]:[O[0],1],low:[treeArt(4,529),treeArt(4,546),treeArt(4,563)]}},
  nanta(){const h='204,222,214',P=[treeArt(3,610,LEAF,h),treeArt(2,633,LEAF,h),treeArt(3,655,LEAF2,h)],M=[treeArt(0,701,HEM,h),treeArt(0,722,HEM,h)];return{tall:t=>t<.68?[P[t*97%3|0],1.22]:[M[t*89%2|0],1.2],low:[treeArt(4,802,RHO,h),treeArt(4,825,RHO,h),treeArt(5,840,FERN,h)]}},
  white(){const h='190,214,208',F=[0,1,2].map(i=>treeArt(0,i*19+300,FIR,h)),M=treeArt(2,400,GOLD,h);return{tall:t=>t<.90?[F[t*97%3|0],1.55]:[M,.92],low:[treeArt(5,500,FERN,h),treeArt(4,511,DRY,h),treeArt(4,523,DRY,h),treeArt(4,537,GOLD,h)]}}};
+const PONDO=[[30,34,16],[52,58,26],[80,86,38],[112,116,54],[150,150,78]],ASPEN=[[84,62,16],[140,104,26],[192,148,40],[226,186,70],[242,214,122]],SAGE=[[44,50,38],[76,84,64],[112,120,92],[146,152,120],[182,186,154]],MESQ=[[40,44,18],[66,72,28],[98,104,44],[130,134,64],[164,164,94]],RUST=[[60,22,12],[106,40,18],[156,66,26],[196,98,40],[222,138,72]];
+WMAKE.ark=()=>{const h='224,218,202',P=[0,1,2].map(i=>treeArt(0,i*23+900,PONDO,h)),A=treeArt(1,951,ASPEN,h);return{sp:.62,tall:t=>t<.78?[P[t*97%3|0],1.25]:[A,1],low:[treeArt(4,961,SAGE,h),treeArt(4,972,SAGE,h),treeArt(4,983,PONDO,h)]}};
+WMAKE.colo=()=>{const h='240,206,170',L4=[treeArt(4,1001,SAGE,h),treeArt(4,1012,MESQ,h),treeArt(4,1023,SAGE,h),treeArt(4,1034,DRY,h)];return{sp:.30,tall:t=>[L4[t*97%4|0],1.25],low:L4}};
+WMAKE.gau=()=>{const h='214,204,178',M=[treeArt(2,1101,RUST,h),treeArt(2,1120,GOLD,h),treeArt(3,1131,LEAF2,h)],E=[treeArt(0,1140,HEM,h),treeArt(0,1161,HEM,h)];return{tall:t=>t<.70?[M[t*97%3|0],1.15]:[E[t*89%2|0],1.2],low:[treeArt(4,1172,RHO,h),treeArt(4,1183,RHO,h),treeArt(4,1194,GOLD,h)]}};
 function woods(th){const k=WMAKE[th]?th:'wolf';if(WOODS[k])return WOODS[k];const o=Object.keys(WOODS);if(o.length>1)delete WOODS[o[0]];return WOODS[k]=WMAKE[k]()}
 function ledL(x,y,r){const l=r.ledges.find(l=>abs(x-l.x)<5);return l?lvl(x-lipOff(l.x,y)*ss(5,1.5,abs(x-l.x)),r):lvl(x,r)}
 function paint(r){
@@ -446,11 +534,11 @@ function paint(r){
  if(gl){const d2=new Uint8Array(r.w*GH*4);for(let q=0;q<r.w*GH;q++){d2[q*4]=clamp((r.z[q]+.5)/1.5*255,0,255);d2[q*4+1]=r.fx[q]*255;d2[q*4+2]=r.sh[q]*255;d2[q*4+3]=255-r.sl[q]*255}
   gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,r.w,GH,0,gl.RGBA,gl.UNSIGNED_BYTE,d2);gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,r.w,GH,0,gl.RGBA,gl.UNSIGNED_BYTE,d);
   const vb=[],ix=[],E=400;for(const[X,Y]of[[-E,-E],[E+400,-E],[E+400,E],[-E,E]])vb.push(X,Y,0,99,10+r.wall,1,0,-999);ix.push(0,1,2,0,2,3);
-  r.m0=-40;const n=(r.len+120)*2|0,M=r.wall?40:26,q=[0,0,0],R0=R,c0=clock;R=r;clock=0;for(let i=0;i<=n;i++)for(let j=0;j<=M;j++){const x=r.m0+i*.5,y=-10.8+j*21.6/M;at(x,y,r,q);{const o=abs(y-r.c(x))-r.h(x);vb.push(q[0],q[1],x,y,r.wall&&o>.35?10+r.wall*ss(.45,1.75,o+.25*sin(x*1.9)+.15*sin(x*4.3)):rise(x,y)/(1+.14*sin(x*3)),cos(q[2]),sin(q[2]),ledL(x,y,r))}if(i<n&&j<M){const v=4+i*(M+1)+j;ix.push(v,v+1,v+M+1,v+1,v+M+2,v+M+1)}}R=R0;clock=c0;r.mi=M*6;
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vb),gl.STATIC_DRAW);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);r.mn=n}
+  r.m0=-40;const n=(r.len+120)*2|0,M=r.wall?46:32,q=[0,0,0],R0=R,c0=clock;R=r;clock=0;for(let i=0;i<=n;i++)for(let j=0;j<=M;j++){const x=r.m0+i*.5,y=-13+j*26/M;at(x,y,r,q);{const o=abs(y-r.c(x))-r.h(x);vb.push(q[0],q[1],x,y,r.wall&&o>.35?10+r.wall*ss(.45,1.75,o+.25*sin(x*1.9)+.15*sin(x*4.3)):rise(x,y)/(1+.14*sin(x*3)),cos(q[2]),sin(q[2]),ledL(x,y,r))}if(i<n&&j<M){const v=4+i*(M+1)+j;ix.push(v,v+1,v+M+1,v+1,v+M+2,v+M+1)}}R=R0;clock=c0;r.mi=M*6;
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vb),gl.STATIC_DRAW);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new(U32?Uint32Array:Uint16Array)(ix),gl.STATIC_DRAW);r.mn=n}
  r.rocks.forEach(k=>k.art=rockArt(k));
- const q=rng(r.L.seed*77);r.trees=[];const w=[0,0,0];for(let x=-22;x<r.len+80;x+=1.5)for(const s of[-1,1])for(let k=0;k<4;k++){const X=x+q()*1.35,o=2.9+k*4.4*(.55+q()*.7),t=q(),S=.68+q()*.42+k*.05,wd=woods(r.th),[A2,zz]=wd.tall(t),S2=S*zz;at(X,r.c(X)+s*(r.h(X)+o),r,w);
-  let ok=true;for(let i=0;i<r.CX.length&&ok;i+=6){const z=r.sx+i*G,dx=w[0]-r.CX[i]+sin(r.CA[i])*r.c(z),dy=w[1]-r.CY[i]-cos(r.CA[i])*r.c(z);if(dx*dx+dy*dy<(r.h(z)+2.5)**2)ok=false}
+ const q=rng(r.L.seed*77);r.trees=[];const w=[0,0,0];for(let x=-22;x<r.len+80;x+=1.5)for(const s of[-1,1])for(let k=0;k<4;k++){const X=x+q()*1.35,o=2.9+k*4.4*(.55+q()*.7),t=q(),S=.68+q()*.42+k*.05,wd=woods(r.th),[A2,zz]=wd.tall(t),bare=wd.sp&&hs(X,s*k+7)>wd.sp,S2=S*zz;at(X,r.c(X)+s*(r.h(X)+o),r,w);
+  let ok=!bare;for(let i=0;i<r.CX.length&&ok;i+=6){const z=r.sx+i*G,dx=w[0]-r.CX[i]+sin(r.CA[i])*r.c(z),dy=w[1]-r.CY[i]-cos(r.CA[i])*r.c(z);if(dx*dx+dy*dy<(r.h(z)+2.5)**2)ok=false}
   if(ok)r.trees.push({x:X,X:w[0],Y:w[1],z:lvl(X,r)+r.wall,s:S2,a:A2,ro:q()*7});if(k===0&&t<.55){const X2=X+.7,o2=1.75+q()*.9;at(X2,r.c(X2)+s*(r.h(X2)+o2),r,w);r.trees.push({x:X2,X:w[0],Y:w[1],z:lvl(X2,r)+r.wall,s:.5+q()*.45,a:wd.low[q()*wd.low.length|0],ro:q()*7})}}
  r.trees.sort((a,b)=>a.x-b.x);
 }
@@ -462,16 +550,19 @@ const TH={
  wolf:{c:[.085,.185,.135, .035,.115,.145, .58,.42,.27, .86,.68,.46, .25,.195,.16, .70,.63,.56, .25,.245,.085, .60,.50,.17, .80,.36,.10, .93,.66,.20, .78,.34,.08, .90,.62,.18, .95,.77,.54, 1.9,2.6,3.6],rock:[1,1,1,1],hz:[.95,.77,.54]},
  wolfhi:{c:[.200,.160,.095, .150,.125,.085, .46,.36,.23, .60,.48,.32, .25,.195,.16, .70,.63,.56, .25,.245,.085, .60,.50,.17, .80,.36,.10, .93,.66,.20, .72,.36,.12, .84,.58,.20, .86,.76,.60, 3.8,4.2,5.0],rock:[.92,.88,.84,1],hz:[.86,.76,.60]},
  white:{c:[.045,.285,.255, .020,.205,.250, .30,.36,.34, .62,.70,.64, .095,.10,.105, .33,.35,.35, .155,.150,.085, .40,.37,.20, .34,.24,.12, .50,.42,.20, .12,.26,.09, .30,.42,.14, .74,.84,.82, 3.0,1.7,1.6],rock:[.50,.55,.58,.35],hz:[.74,.84,.82]},
- nanta:{c:[.050,.215,.165, .025,.150,.155, .40,.41,.34, .74,.75,.63, .155,.155,.140, .50,.50,.45, .095,.165,.050, .27,.37,.12, .40,.37,.15, .30,.42,.15, .10,.25,.08, .28,.45,.15, .80,.87,.84, 2.3,1.6,1.9],rock:[.80,.87,.88,.5],hz:[.80,.87,.84]}};
+ nanta:{c:[.050,.215,.165, .025,.150,.155, .40,.41,.34, .74,.75,.63, .155,.155,.140, .50,.50,.45, .095,.165,.050, .27,.37,.12, .40,.37,.15, .30,.42,.15, .10,.25,.08, .28,.45,.15, .80,.87,.84, 2.3,1.6,1.9],rock:[.80,.87,.88,.5],hz:[.80,.87,.84]},
+ ark:{c:[.055,.185,.215, .035,.135,.185, .46,.38,.30, .80,.68,.56, .34,.27,.225, .82,.70,.61, .29,.275,.13, .66,.58,.32, .42,.34,.18, .74,.62,.34, .24,.32,.14, .46,.50,.24, .88,.86,.80, 2.4,1.8,1.9],rock:[1.12,.97,.88,1],hz:[.88,.86,.80]},
+ colo:{c:[.075,.205,.120, .050,.155,.105, .42,.30,.20, .72,.52,.36, .36,.20,.13, .78,.50,.35, .46,.27,.16, .80,.53,.33, .50,.32,.18, .84,.60,.36, .34,.32,.17, .56,.50,.28, .94,.80,.66, 3.2,2.4,3.2],rock:[1.06,.74,.58,1],wall:[.66,.35,.22,1],hz:[.94,.80,.66]},
+ gau:{c:[.045,.150,.095, .025,.095,.090, .44,.38,.26, .74,.64,.44, .22,.19,.155, .62,.56,.46, .16,.165,.060, .42,.36,.13, .62,.26,.10, .84,.52,.18, .26,.28,.08, .52,.46,.15, .84,.80,.70, 2.8,2.0,2.8],rock:[1.0,.93,.82,1],hz:[.84,.80,.70]}};
 /* ---------- WATER AND BANKS: one shader, driven by the same current field the boat feels ---------- */
-const gl=$('gl').getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});let un={};
+const gl=$('gl').getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});let un={};const U32=!!gl&&!!gl.getExtension('OES_element_index_uint'),IDX=U32?0x1405:0x1403;
 let WP=null;function waterBind(){gl.useProgram(WP.P);gl.bindBuffer(gl.ARRAY_BUFFER,WP.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,WP.ib);for(let i=0;i<4;i++)i===WP.a||i===WP.b?gl.enableVertexAttribArray(i):gl.disableVertexAttribArray(i);gl.vertexAttribPointer(WP.a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(WP.b,4,gl.FLOAT,false,32,16)}
 function glInit(){if(!gl)return;const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,t===gl.FRAGMENT_SHADER?AA()+c:c);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
  gl.attachShader(P,sh(gl.VERTEX_SHADER,`precision highp float;attribute vec4 a,b;uniform vec4 cam,lens;uniform vec2 res;uniform float yaw,time,fl;varying vec2 wp,sp,rot;varying vec3 eye;varying float wl;
 void main(){vec2 d=a.xy-cam.xy;float c=cos(yaw),s=sin(yaw),fx=d.x*c+d.y*s,ry=-d.x*s+d.y*c,z=(b.x>5.?b.x-10.:b.x*min(fl,1.)*(1.+.14*sin(time*2.4+a.z*3.)))+(b.w<-500.?cam.w:b.w),cs=cos(lens.z),sn=sin(lens.z),dz=z-cam.z,w=fx*cs-dz*sn,h=fx*sn+dz*cs;
  wl=b.x>5.?b.x-10.:0.;wp=a.xy;sp=a.zw;rot=vec2(b.y*c+b.z*s,b.z*c-b.y*s);eye=vec3(fx,ry,-dz);gl_Position=vec4((2.*lens.y-1.)*w+2.*lens.x/res.x*ry,2.*lens.x/res.y*h,w-3.,w);}`));
  gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;
-uniform vec2 org,dim;uniform float time,U,fl;uniform vec3 th[14];uniform float wall,sty,chop;uniform sampler2D fld,sur;varying vec2 wp,sp,rot;varying vec3 eye;varying float wl;
+uniform vec2 org,dim;uniform float time,U,fl;uniform vec3 th[14];uniform float wall,sty,chop;uniform vec4 wc;uniform sampler2D fld,sur;varying vec2 wp,sp,rot;varying vec3 eye;varying float wl;
 float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13+p.y*3.7);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return ns(p)*.6+ns(p*2.3+7.)*.4;}
@@ -528,12 +619,12 @@ void main(){
    }else{
     // each wavelet is a short arc across the current, riding along with it: lit on the upstream face, dark behind the crest
     float lv=(.30+.70*smoothstep(.10,.75,s))*mix(1.,.35,calm)*(1.-.7*slk)*min(1.,fl),ch=mix(.30,1.,chop)*lv;
-    vec2 q0=pa+vec2(.45*sin(pa.y*1.7+pa.x*.4),0.),q9=pb+vec2(.45*sin(pb.y*1.7+pb.x*.4+2.),0.),kw=vec2(2.05,.80);
+    vec2 q0=pa+vec2(.45*sin(pa.y*1.7+pa.x*.4),0.),q9=pb+vec2(.45*sin(pb.y*1.7+pb.x*.4+2.),0.),kw=vec2(2.7,.52);
     float w1=mix(ns(q0*kw+3.),ns(q9*kw+31.),w),w2=mix(ns((q0-vec2(.20,0.))*kw+3.),ns((q9-vec2(.20,0.))*kw+31.),w),sm=ns(vec2(p.x*.34-time*.30*s,p.y*.60)+23.);
     float ds=(w1-w2)*1.9*(.55+.65*sm)*(.55+.45*fade)+clamp(sl.x*1.5,-.9,.9)*.62,hh=(w1-.5)*.55*ch+up*.95+(sm-.5)*.42;
     vec3 lo=mix(th[0],th[1],.5)*1.35+vec3(.01,.035,.05),hi=lo*1.42+vec3(.05,.10,.12);
-    c=mix(lo*.80,lo*1.12,AA(-.10,hh));c=mix(c,hi,AA(.11,hh));c=mix(c,mix(th[2],th[3],.35)*.9,AA(.42,shl)*.50);
-    float t9=mix(.46,.17,ch);c=mix(c,lo*.62,AA(t9,-ds)*(.30+.55*ch));c=mix(c,hi*1.22+vec3(.04,.07,.07),AA(t9*.95,ds)*(.35+.60*ch));
+    c=mix(lo*.80,lo*1.16,smoothstep(-.42,.42,hh+(dep-.8)*-.10));c=mix(c,hi,smoothstep(.16,.62,up)*.55);c=mix(c,mix(th[2],th[3],.35)*.9,AA(.42,shl)*.50);
+    float t9=mix(.56,.36,ch),dq=(w1-.5)*2.;c=mix(c,lo*.66,smoothstep(t9*.55,t9*1.15,-ds)*(.12+.38*ch));c=mix(c,hi*1.18+vec3(.05,.08,.08),AA(t9,ds)*AA(-.10,dq)*(.30+.50*ch));
     // broken water: crests tip over into foam, more of it the harder the rapid
     float br9=chop*chop*lv,cap=(w1-.60)*1.5+(sm-.5)*.9+up*.55;
     float fw=ns(p*vec2(1.5,2.6)+vec2(ns(p*1.3+3.),ns(p*1.7+19.))*2.4),fe=fm*1.10+.10*(fi-.5)+.20*(fw-.5)+max(0.,cap+.10)*br9*.95,ew=.05+.004*dist;
@@ -563,13 +654,16 @@ void main(){
    float t=wl/wall,x=sp.x*2.6+ns(sp*vec2(.7,1.3))*1.2,id=floor(x),fx=abs(fract(x)-.5)*2.,b1=h2(vec2(id,3.)),cut=ns(vec2(id*3.1,wl*2.4+b1*5.));
    vec3 ba=mix(vec3(.105,.105,.108),vec3(.315,.30,.285),b1*.55+cut*.45)*(1.-.62*smoothstep(.72,1.,fx))*(.55+.6*t);ba=mix(ba,th[7]*(.42+.5*gs),smoothstep(.62,.86,gn+t*.26)*smoothstep(.45,.95,t)*.8);
    ba*=mix(.55,1.,smoothstep(.0,.22,t));if(sty>.5){float bv=floor(clamp(b1*.45+cut*.55,0.,.999)*4.)/3.;ba=mix(vec3(.12,.12,.13),vec3(.40,.38,.36),bv)*(.55+.6*t);ba=mix(ba,sty>1.5?vec3(.03):ba*.55,step(.80,fx));ba=mix(ba,th[7]*.85,smoothstep(.66,.84,gn+t*.26)*smoothstep(.5,.8,t)*.8);ba*=mix(.55,1.,smoothstep(.0,.22,t));}
+   if(wc.a>.5){// layered desert rock: level beds of different red, broken by a few upright cracks
+    float bl=wl*1.55+ns(sp*vec2(.10,.16))*1.6,bi=floor(bl),bf=fract(bl),bt=h2(vec2(bi,9.)),ck=ns(vec2(sp.x*1.9+bi*7.,bi*3.));
+    ba=wc.rgb*(.62+.62*floor(bt*4.)/3.)*(ck>.62?.80:1.);ba=mix(ba,vec3(.10,.05,.035),AA(.90,bf)*.85+(1.-AA(.035,abs(ck-.62)))*.55);ba*=mix(.55,1.,smoothstep(.0,.16,t));}
    c=mix(c,ba,smoothstep(.01,.05,t)*(1.-smoothstep(.90,.99,t)));}
  }
  if(sty>1.5&&wl<.05){float lw=.045+.0035*dist;c=mix(c,vec3(.05,.07,.08),smoothstep(lw,lw*.45,abs(e-.03))*(.4+.6*fade));}
  c=mix(c,sty>.5?mix(th[12],vec3(.80,.88,.88),.45):th[12],far*.72);gl_FragColor=vec4(c,1.);}`));
  gl.linkProgram(P);WP={P,vb:gl.createBuffer(),ib:gl.createBuffer(),a:gl.getAttribLocation(P,'a'),b:gl.getAttribLocation(P,'b')};waterBind();
  for(const[i,n]of['fld','sur'].entries()){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.uniform1i(gl.getUniformLocation(P,n),i);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)}gl.depthFunc(gl.LEQUAL);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
- for(const n of['res','org','dim','cam','lens','time','U','yaw','fl','th','wall','sty','chop'])un[n]=gl.getUniformLocation(P,n);rockInit()}
+ for(const n of['res','org','dim','cam','lens','time','U','yaw','fl','th','wall','sty','chop','wc'])un[n]=gl.getUniformLocation(P,n);rockInit()}
 glInit();
 $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();pause(1)});$('gl').addEventListener('webglcontextrestored',()=>{glInit();paint(R)});
 
@@ -595,7 +689,7 @@ function overLedge(l){const p=inp.find(p=>p.on&&!p.back&&(p.st==='pull'||p.st===
 function land(){B.fly=0;const c=cos(B.a),n=sin(B.a);for(let i=0;i<(B.bf?12:24);i++)drop(B.x+c*random()*1.2,B.y+n*random(),B.bf?1.7:2.4);for(let i=0;i<(B.bf?2:4);i++)puff(B.x+random(),B.y+(random()-.5)*1.4,.2,.4,.7);
  if(B.bf){B.hit=.2;B.gr=max(B.gr||0,.8);snd('stroke')}else{B.vx*=.42;B.vy*=.5;B.sink=1;B.hit=.9;snd('flip');if(B.up)B.bal=max(0,B.bal-.24-.12*B.led.d-.35*abs(n))}}
 function step(dt){
- S.t+=dt;const px0=B.x,py0=B.y;if(S.t>=S.gp.length*.1)S.gp.push([+B.x.toFixed(2),+B.y.toFixed(2),+B.a.toFixed(2)]);const c=cos(B.a),s=sin(B.a);
+ S.t+=dt;const px0=B.x,py0=B.y;if(!R.L.free&&S.t>=S.gp.length*.1)S.gp.push([+B.x.toFixed(2),+B.y.toFixed(2),+B.a.toFixed(2)]);const c=cos(B.a),s=sin(B.a);
  // blades: pull while the stroke lasts, then a held blade becomes a stern draw
  let thrust=0,turn=0,rud=0;const both=inp[0].st==='back'&&inp[1].st==='back';
  for(let i=0;i<2;i++){const p=inp[i],sd=i?1:-1;p.t+=dt;p.pull=0;if(!B.up){p.st='';continue}
@@ -609,8 +703,8 @@ function step(dt){
  const af=al*(T.dragF+T.dragF2*abs(al)+T.rudDrag*rud)+thrust,as=la*T.dragS;
  B.vx+=(af*c-as*s)*dt;B.vy+=(af*s+as*c)*dt;
  // wave trains: the fastest water runs through them. The boat surges down each face and slows up the next; sideways, the crests stop it
- const wt=!air&&B.up&&R.waves.find(o=>B.x>o.x&&B.x<o.x+o.k*2.2&&abs(B.y-o.y-o.s*(B.x-o.x))<o.w);
- if(wt){const cr=(B.x-wt.x)/2.1|0;if(cr!==B.cr){B.cr=cr;if(hypot(B.vx,B.vy)>2.2)hap('wave')}const sf=clamp((rise(B.x+c*1.05/m,B.y+s*1.05)-rise(B.x-c*1.05/m,B.y-s*1.05))/2.1,-.35,.35)*T.surf,q=exp(-T.broach*max(0,abs(s)-.35)*dt);B.vx=(B.vx-c*sf*dt)*q;B.vy=(B.vy-s*sf*dt)*q}
+ const wt=!air&&B.up&&R.waves.find(o=>B.x>o.x&&B.x<o.x+o.L&&abs(B.y-o.y-o.s*(B.x-o.x))<o.w);
+ if(wt){const cr=(B.x-wt.x)/(2.1*wt.sp)|0;if(cr!==B.cr){B.cr=cr;if(hypot(B.vx,B.vy)>2.2)hap('wave')}const sf=clamp((rise(B.x+c*1.05/m,B.y+s*1.05)-rise(B.x-c*1.05/m,B.y-s*1.05))/2.1,-.35,.35)*T.surf,q=exp(-T.broach*max(0,abs(s)-.35)*dt);B.vx=(B.vx-c*sf*dt)*q;B.vy=(B.vy-s*sf*dt)*q}
  // bow and stern in different water: this is what spins you at an eddy line
  const lb=-W1.u*s+W1.v*c,ls=-W3.u*s+W3.v*c,wf=air?B.w:(lb-ls)/(2*T.half);
  B.w+=((wf*T.lineSpin-B.w)*T.spinDrag+turn)*dt;B.a+=B.w*dt;B.x+=B.vx*dt/m;B.y+=B.vy*dt;
@@ -618,8 +712,10 @@ function step(dt){
  {const da=-R.k(B.x)*B.vx*dt/m,q=B.vx;B.a+=da;B.vx=q-B.vy*da*T.carry;B.vy+=q*da*T.carry}
  // balance
  const br=inp[la>0?1:0].st?T.brace:rud?.6:1;let drain=max(0,abs(la)-T.tipAt)*T.tipRate*br;
- const hole=!air&&R.holes.find(o=>B.x>o.x-.6&&B.x<o.x+2.2&&abs(B.y-o.y)<o.w);if(hole!==B.ho){B.ho=hole;if(hole&&!hole.led)hap('hole')}if(hole)drain+=(.12+.85*abs(s))*br;
- const wv=R.waves.find(o=>B.x>o.x&&B.x<o.x+o.k*2.2&&abs(B.y-o.y)<o.w);if(wv)drain+=.32*max(0,abs(s)-.35)*br;
+ const hole=!air&&R.holes.find(o=>B.x>o.x-.6&&B.x<o.x+2.2&&abs(B.y-o.y)<o.w);if(hole!==B.ho){B.ho=hole;if(hole&&!hole.led)hap('hole')}B.hh=hole?(B.hh||0)+dt:0;if(hole&&!hole.led&&(!B.up||B.hh>1.8))B.vx+=(B.up?4:6)*dt;/* no hole keeps a boat for good: upside down, or after a short surf, it flushes out */if(hole)drain+=(.12+.85*abs(s))*br;
+ const wv=R.waves.find(o=>B.x>o.x&&B.x<o.x+o.L&&abs(B.y-o.y)<o.w);if(wv)drain+=.32*max(0,abs(s)-.35)*br;
+ // a diagonal hit square is a splash; hit along its length it tips the boat
+ if(!air){const d=R.diag.find(d=>{if(B.x<d.x-2||B.x>d.x+d.l+2)return false;const z=slant(d,B.x,B.y);return z.e>.3&&abs(z.q)<1});if(d!==B.dg){B.dg=d;if(d){hap('hole');ev('diag');snd('stroke');for(let i=0;i<8;i++)drop(B.x+c,B.y+s,2)}}if(d)drain+=1.5*abs(-s*d.nx+c*d.ny)*br}
  B.load=lerp(B.load,drain,min(1,dt*8));B.lean=lerp(B.lean,clamp(la*.35,-1,1),min(1,dt*6));B.bob=lerp(B.bob,hole?1:wv?.6:W2.f*.5,min(1,dt*5));
  B.gr=max(0,(B.gr||0)-dt);if(B.gr)drain=0;
  if(B.up)B.bal=clamp(B.bal+(drain>.02?-drain:T.recover*(B.in?3:1))*dt,0,1);
@@ -644,6 +740,9 @@ function step(dt){
    if(q.i===S.next){S.next++;q.st=ok?'ok':'miss';if(ok)S.n++;else{S.pen+=10;ev('miss',q.i+1);snd('hit',.8);delta('Missed gate '+(q.i+1)+' +10',1)}if(ok){ev('gate',q.i+1);snd('catch');S.save=q}
     const tt=S.t+S.pen,bs=best[S.lv]?.sp?.[q.i];S.sp[q.i]=f2(tt);if(ok&&bs!==undefined){const d=tt-bs;delta((q.tc?'Touch +2, now ':'')+(abs(d)<.05?'even':(d<0?'−':'+')+abs(d).toFixed(1)),d>=.05)}}
    else if(ok&&q.st==='miss'&&q.i===S.next-1){q.st='ok';S.n++;S.pen-=10;S.save=q;S.sp[q.i]=f2(S.t+S.pen);ev('gate',q.i+1);snd('catch');delta('Gate '+(q.i+1)+' made good',0)}}}
+ // exploring: a swim puts you back near where you flipped, not at the top
+ if(R.L.free&&B.up&&!air&&W2.f<.22&&abs(B.x-(S.save?.x??-99))>10)S.save={x:B.x,y:B.y};
+ if(R.L.free&&B.x<-5){B.x=-5;B.vx=max(0,B.vx)}
  const tp=R.L.tips[S.tip];if(tp&&B.x>=tp[0]){S.tip++;say(tp[1],4)}
  if(B.x>R.len&&B.up)finish();if(B.x>R.len+18)finish();
 }
@@ -659,13 +758,13 @@ function tapRoll(){if(B.rt<.3)return;if(abs(mark()-.5)<.125){B.up=true;B.bal=.65
  else{B.miss++;snd('stroke');if(B.miss>2&&!S.rope)swim();else $('rt').textContent=B.miss===1?'Missed. Wait for the blue':'Last breath'}}
 const mark=()=>.5-.5*cos(B.rt*(2.3+.35*max(0,R.L.dif||0)));
 function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){put(k.x+1,k.y,0);B.vx=0}else put(0,R.c(0),R.dc(0));
- S.cx=null;say(k?'Back to gate '+(k.i+1):'Back to the put-in',2.2)}
+ S.cx=null;say(R.L.free&&k?'Back in the boat':k?'Back to gate '+(k.i+1):'Back to the put-in',2.2)}
 
 /* ---------- RUN RECORDER ----------
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=36;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
+const VER=37;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;$('rd').hidden=!rec};
 /* ---------- HAPTICS ----------
@@ -772,7 +871,7 @@ function draw(dt){clock+=dt;
   cam.sp=k*(sin(c*31)+.6*sin(c*47.3+1));cam.yaw+=k*.8*(sin(c*27.1+2)+.6*sin(c*41.7));CY=cos(cam.yaw);SY=sin(cam.yaw)}
  const th=T.pitch*PI/180+cam.sp;CS=cos(th);SN=sin(th);FL=H/2/Math.tan(T.fov*PI/360);
  {const f=(1+cos(cam.off))/2;V.x0=B.x-6-27*(1-f);V.x1=V.x0+39}
- if(gl){const c=$('gl'),q=c.width/W;gl.viewport(0,0,c.width,c.height);gl.uniform2f(un.res,c.width,c.height);gl.uniform2f(un.org,R.x0-G/2,-YH-G/2);gl.uniform2f(un.dim,R.w*G,GH*G);gl.uniform4f(un.cam,cam.x,cam.wy,cam.H,cam.g);gl.uniform3fv(un.th,TH[R.th].c);gl.uniform1f(un.wall,R.wall);gl.uniform1f(un.sty,sty);gl.uniform1f(un.chop,R.chop||0);gl.uniform4f(un.lens,FL*q,cam.o,th,0);gl.uniform1f(un.yaw,cam.yaw);gl.uniform1f(un.time,clock%1000);gl.uniform1f(un.U,R.L.Uref||R.L.U);gl.uniform1f(un.fl,R.fl);gl.disable(gl.DEPTH_TEST);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);const i0=clamp((B.x-58-R.m0)*2|0,0,R.mn-1),i1=min(R.mn,i0+236);gl.drawElements(gl.TRIANGLES,(i1-i0)*R.mi,gl.UNSIGNED_SHORT,(6+i0*R.mi)*2);drawRocks(th,q,c.width,c.height)}
+ if(gl){const c=$('gl'),q=c.width/W;gl.viewport(0,0,c.width,c.height);gl.uniform2f(un.res,c.width,c.height);gl.uniform2f(un.org,R.x0-G/2,-YH-G/2);gl.uniform2f(un.dim,R.w*G,GH*G);gl.uniform4f(un.cam,cam.x,cam.wy,cam.H,cam.g);gl.uniform3fv(un.th,TH[R.th].c);gl.uniform1f(un.wall,R.wall);gl.uniform1f(un.sty,sty);gl.uniform1f(un.chop,R.chopF(B.x));const wc=TH[R.th].wall||[0,0,0,0];gl.uniform4f(un.wc,...wc);gl.uniform4f(un.lens,FL*q,cam.o,th,0);gl.uniform1f(un.yaw,cam.yaw);gl.uniform1f(un.time,clock%1000);gl.uniform1f(un.U,R.L.Uref||R.L.U);gl.uniform1f(un.fl,R.fl);gl.disable(gl.DEPTH_TEST);gl.drawElements(gl.TRIANGLES,6,IDX,0);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);const i0=clamp((B.x-58-R.m0)*2|0,0,R.mn-1),i1=min(R.mn,i0+236);gl.drawElements(gl.TRIANGLES,(i1-i0)*R.mi,IDX,(6+i0*R.mi)*(U32?4:2));drawRocks(th,q,c.width,c.height)}
  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
  drawSurface();
  if(ring){g.beginPath();for(let a=0;a<=24;a++){const A=a/24*PI*2,r=1+ring.t*2.6;ln(ring.x+cos(A)*r,ring.y+sin(A)*r)}g.strokeStyle=`rgba(25,195,192,${1-ring.t})`;g.lineWidth=5;g.stroke()}
@@ -781,7 +880,7 @@ function draw(dt){clock+=dt;
  // everything that stands up, far to near
  L.length=0;LN=0;const far=B.x+58,near=B.x-56;
  for(const t of R.trees){if(t.x>far+6)break;if(t.x<near-5)continue;PW(t.X,t.Y,t.z);const d=FL/Q[2];if(d>4&&Q[0]>-110*H/390&&Q[0]<W+110*H/390)ent(d,0,t)}for(const k of R.rocks)if(k.x<far&&k.x>near)ent(k.x,1,k);
- for(const w of R.waves)for(let i=0;i<w.k;i++){const x=w.x+1+i*2.1;if(x<far&&x>near)ent(x,2,w,i)}
+ for(const w of R.waves)for(let i=0;i<w.k;i++){const x=w.x+1+i*2.1*w.sp;if(x<far&&x>near)ent(x,2,w,i)}
  for(const o of R.holes)if(o.x<far&&o.x>near)ent(o.x+.6,3,o);ent(B.x,4);if(R.len<far&&R.len>near&&!R.L.pond)ent(R.len,5);for(const q of R.gates)if(q.x<far&&q.x>near)ent(q.x,6,q);
  const gb=S.mode==='run'&&S.go?best[S.lv]?.gp:null;let gh=null;if(gb){const f=S.t*10,i=f|0;if(i+1<gb.length){const a=gb[i],b=gb[i+1],t=f-i;gh={x:lerp(a[0],b[0],t),y:lerp(a[1],b[1],t),a:lerp(a[2],b[2],t)};if(gh.x<far&&gh.x>near)ent(gh.x,7,gh)}}
  for(const l of L)if(l[1]){const x=l[0];P(x,l[1]===4?B.y:l[1]===5?R.c(x):l[2].y);l[4]=x;l[0]=FL/Q[2];if(l[1]<5&&l[0]<3)l[0]=-1}
@@ -943,28 +1042,36 @@ const riverOf=i=>CIRC.findIndex(c=>c.runs&&(c.runs.includes(i)||c.fin===i||c.hw?
 const logRun=()=>{if(riverOf(S.lv)<0||tunAll||S.logged)return;S.logged=true;if(S.flips)log.f[S.lv]=(log.f[S.lv]||0)+S.flips;logSave()};
 const fmt=t=>{t=floor(t*10+.001);return floor(t/600)+':'+String(floor(t%600/10)).padStart(2,'0')+'.'+t%10};
 /* short coloured callout under the clock: splits and penalties */
-let dT=0;function delta(t,bad){const e=$('dl');e.textContent=R.L.tut||R.L.pond?t.replace(/ \+\d+.*/,''):t;e.className='on'+(bad?' bad':'');dT=1.5}
+let dT=0;function delta(t,bad){const e=$('dl');e.textContent=R.L.tut||R.L.pond||R.L.free?t.replace(/ \+\d+.*/,''):t;e.className='on'+(bad?' bad':'');dT=1.5}
 let sayT=0;function say(t,s){$('msg').textContent=t;$('msg').classList.add('on');sayT=s}
 let page=0,atR=-1,smooth=false;/* page: a river, or HOME, MAP, LEARN, OPTS */
-const HOME=-2,MAP=-1,LEARN=-3,OPTS=-4;
+const HOME=-2,MAP=-1,LEARN=-3,OPTS=-4,EXPL=-5;
 function menu(to=HOME){if(S.mode==='pause'){recSave('quit');logRun()}rec=null;recUI();applyTune(false);page=to;const lv=to>=0&&CIRC[to].runs?CIRC[to].runs[1]:1;if(atR!==lv||S.mode!=='menu'){S={mode:'menu',lv:0,t:0,n:0,tip:99,cx:null};R=build(LV[lv]);atR=lv;/* the paddler waits in the eddy behind a rock on the left bank */const k=R.eddies.find(k=>k.bank&&k.y<R.c(k.x)&&k.x>20)||R.eddies[0],x=k.x+k.R+2.3;S.ey=k;put(x,k.y+k.s*(x-k.x)+k.R*.38,PI+.25);foam=[]}
- for(const p of['hud','end','pause','log'])$(p).hidden=true;$('menu').hidden=to!==HOME;$('circ').hidden=to!==MAP;$('learn').hidden=to!==LEARN;$('opts').hidden=to!==OPTS;$('river').hidden=to<0;to===HOME?homeUI():to===MAP?mapUI():to===OPTS?optUI():to===LEARN?0:riverUI()}
+ for(const p of['hud','end','pause','log'])$(p).hidden=true;$('menu').hidden=to!==HOME;$('circ').hidden=to!==MAP;$('learn').hidden=to!==LEARN;$('expl').hidden=to!==EXPL;if(to===EXPL)explUI();$('opts').hidden=to!==OPTS;$('river').hidden=to<0;to===HOME?homeUI():to===MAP?mapUI():to===OPTS?optUI():to===LEARN||to===EXPL?0:riverUI()}
 function homeUI(){let seen=false;try{seen=localStorage.eddyTut==='1'}catch(e){}$('hL').classList.toggle('new',!seen);$('hC').classList.toggle('new',seen);$('fsn').hidden=!(ownDb&&!navigator.standalone&&!matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&matchMedia('(pointer:coarse)').matches)}
 function optUI(){$('oH').lastChild.textContent=HPN[hpOn];$('oS').lastChild.textContent=mute?'Off':'On';recUI();$('lgC').hidden=!ownDb||!FB;$('lgS').hidden=!ownDb||!keptN()||(FB&&!waiting().length);$('lgS').textContent='Send runs ('+(FB?waiting().length:keptN())+')'}
+function explUI(){$('exs').innerHTML=CIRC.map((c,i)=>`<button class="lv" data-i="${c.free}"><span>${c.name}<small>${c.place}</small></span></button>`).join('')}
+$('exs').onclick=e=>{const b=e.target.closest('.lv');if(b)load(+b.dataset.i)};
+/* Explore: put in at the top of rapid j */
+const segAt=x=>{const q=R.L.segs;let j=0;while(j<q.length-1&&x>=q[j+1].x0-GAP*.4)j++;return j};
+function toSeg(j){const x=R.L.segs[j].x0;[0,1].forEach(letgo);put(x,R.c(x),0);S.cx=null;S.save=null;S.tip=j;$('roll').hidden=true;trail=[];rings=[];drops=[];foam=[];say(R.L.segs[j].l.name+', '+R.L.segs[j].l.cls,3)}
 function mapUI(){const q=c=>c.pin,line=CIRC.map((c,i)=>{const b=q(c);if(!i)return'M'+b;const a=q(CIRC[i-1]),dx=b[0]-a[0],dy=b[1]-a[1],k=i===5?.17:dx>0?-.20:.20;return`Q${((a[0]+b[0])/2-dy*k|0)} ${((a[1]+b[1])/2+dx*k|0)} ${b}`}).join('');
  $('map').innerHTML=`<svg viewBox="20 0 930 596" aria-hidden="true"><path d="${USA[0]}" fill="#6b3f1e" stroke="#f6e6c4" stroke-width="4" stroke-linejoin="round"/><path d="${USA[1]}" fill="none" stroke="#2a160c" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/><path d="${line}" fill="none" stroke="#19c3c0" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/></svg>`+
   CIRC.map((c,i)=>{const o=c.runs&&riverOpen(i),d=c.fin&&won(c.fin);return`<button class="pin ${c.lab}${o?' open':''}${d?' done':''}" data-i="${i}" style="left:${(c.pin[0]-20)/9.3}%;top:${c.pin[1]/5.96}%" aria-label="${c.name}, ${c.place}"><b>${i+1}</b><span>${c.name}</span></button>`}).join('');
  $('mn').textContent='Six rivers. Medal your way down each one to reach the next.'}
-$('map').onclick=e=>{const b=e.target.closest('.pin');if(!b)return;const i=+b.dataset.i,c=CIRC[i];if(c.runs&&riverOpen(i)){hwOn=false;menu(i)}else $('mn').textContent=c.runs?`${c.name}, ${c.place}. Opens with a medal in the ${CIRC[i-1].name} final.`:`${c.name}, ${c.place}. Not built yet.`};
+$('map').onclick=e=>{const b=e.target.closest('.pin');if(!b)return;const i=+b.dataset.i,c=CIRC[i];if(c.runs&&riverOpen(i)){hwOn=false;menu(i)}else $('mn').textContent=`${c.name}, ${c.place}. Opens with a medal in the ${CIRC[i-1].name} final.`};
 function riverUI(){const c=CIRC[page],lock='<svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 12V9a5 5 0 0 1 10 0v3" fill="none" stroke="#2a160c" stroke-width="2.500"/><rect x="5.500" y="11.500" width="15" height="11" rx="2.500" fill="#2a160c"/></svg>';
  $('rn').textContent=c.name+' River';$('rp').textContent=c.town+' – Stop '+(page+1)+(c.early&&!won(CIRC[page-1].fin??-1)?' (open early)':'');
  const hi=hwOn&&hwOpen(c);$('rH').hidden=!c.hw;$('rH').disabled=!hwOpen(c);$('rH').textContent=!hwOpen(c)?'High water: gold on all 3 runs':hi?'Normal water':'High water';if(hi)$('rp').textContent='High water'+(c.runs.every(i=>log.k[i]===0)?'':' (open early)');
  $('lvs').innerHTML=(hi?c.hw:c.runs.concat(c.fin)).map(i=>{const l=LV[i],b=best[i],o=!l.final||finOpen(c),left=c.runs.filter(j=>!won(j)).length;return`<button class="lv${l.final?' fin':''}" data-i="${i}"${o?'':' disabled'}><span>${l.final?'Final: ':''}${l.base||l.name}<small>${o?l.cls:`Medal in ${left===3?'all 3 runs':left===1?'1 more run':left+' more runs'} to open`}</small></span><span class="tb">${b?fmt(b.t)+'<small>best</small>':o?fmt(l.med[2])+'<small>for bronze</small>':''}</span>${o?coin(log.k[i]??-1,30):lock}</button>`}).join('')}
-$('lvs').onclick=e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)start(+b.dataset.i)};
+$('lvs').onclick=e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)load(+b.dataset.i)};
 function logUI(){$('lgs').innerHTML=CIRC.filter((c,i)=>c.runs&&riverOpen(i)).map(c=>{const a=c.runs.concat(c.fin),all=a.concat(c.hw||[]),fl=all.reduce((q,i)=>q+(log.f[i]||0),0),n=all.reduce((q,i)=>q+(log.n[i]||0),0),d=log.d[c.fin];
   return`<div class="pg"><div class="ph"><b>${c.name}</b><small>${c.place}</small></div>${a.map(i=>`<div class="pl">${coin(log.k[i]??-1,22)}<span>${LV[i].name}</span><em>${best[i]?fmt(best[i].t):'–'}</em></div>`).join('')}${c.hw?`<div class="pl"><span>High water</span>${c.hw.map(i=>coin(log.k[i]??-1,22)).join('')}</div>`:''}<div class="pf">${n} ${n===1?'run':'runs'} finished, ${fl} ${fl===1?'flip':'flips'}</div>${d?`<div class="stamp">Finished<b>${new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</b></div>`:''}</div>`}).join('');$('log').hidden=false}
-function start(i){if(S.mode==='pause'||S.mode==='run'){recSave('restarted');logRun()}if(ql&&smooth){ql--;tried=0;fit()}smooth=false;atR=-1;audio();applyTune(LV[i].pond||tunAll);R=build(LV[i]);look=false;$('bL').classList.remove('on');S={mode:'run',go:false,lv:i,t:0,pen:0,next:0,sp:[],gp:[],flips:0,swims:0,n:0,tip:0,save:null,cx:null};put(0,R.c(0),R.dc(0));foam=[];drops=[];mist=[];trail=[];rings=[];ring=null;inp=[side(),side()];for(const p of['menu','circ','learn','opts','river','log','mov','end','pause','roll'])$(p).hidden=true;$('hud').hidden=false;$('msg').classList.remove('on');$('dl').className='';recNew(i);const L=R.L,sp=L.tut||L.pond;S.go=!!sp;$('tm').hidden=$('pn').hidden=!!sp;$('bT').hidden=!L.pond;S.c={alt:0,full:0,bk:0};S.rope=L.rope||0;S.ls=-1;$('les').hidden=true;if(sp)B.vx=0;if(L.tut)lesson(0);else say(L.pond?'Play here. Tap Tune to change how the boat handles':'Tap left or right to start the clock',L.pond?5:99)}
+/* drawing a river's trees takes a moment the first time, so say so first */
+function load(i){audio();const e=$('ld');e.textContent='Loading '+(LV[i].free?'the '+LV[i].name:LV[i].name);e.hidden=false;requestAnimationFrame(()=>setTimeout(()=>{try{start(i)}finally{e.hidden=true}},30))}
+function start(i){if(S.mode==='pause'||S.mode==='run'){recSave('restarted');logRun()}if(ql&&smooth){ql--;tried=0;fit()}smooth=false;atR=-1;audio();applyTune(LV[i].pond||tunAll);R=build(LV[i]);look=false;$('bL').classList.remove('on');S={mode:'run',go:false,lv:i,t:0,pen:0,next:0,sp:[],gp:[],flips:0,swims:0,n:0,tip:0,save:null,cx:null};put(0,R.c(0),R.dc(0));foam=[];drops=[];mist=[];trail=[];rings=[];ring=null;inp=[side(),side()];for(const p of['menu','circ','learn','expl','opts','river','log','mov','end','pause','roll'])$(p).hidden=true;$('hud').hidden=false;$('msg').classList.remove('on');$('dl').className='';recNew(i);const L=R.L,sp=L.tut||L.pond||L.free;S.go=!!sp;$('tm').hidden=$('pn').hidden=!!sp;$('bT').hidden=!L.pond;S.c={alt:0,full:0,bk:0};S.rope=L.rope||0;S.ls=-1;$('les').hidden=true;if(sp)B.vx=0;if(L.tut)lesson(0);else if(L.free){S.cp=[0,0];say('No gates, no clock. Go where you like',4)}else say(L.pond?'Play here. Tap Tune to change how the boat handles':'Tap left or right to start the clock',L.pond?5:99)}
 function finish(){if(S.mode!=='run')return;hap('finish');$('hpL').hidden=true;if(R.L.pond){const y=clamp(B.y,-6,6);B.x-=R.len+4;B.y=y;B.in=null;S.next=0;S.cx=null;for(const q of R.gates){q.st='';q.tc=false;q.hit=0}return}smooth=rec?rec.s22/max(1,rec.fr)<.06:false;$('stars').hidden=!!R.L.tut;[0,1].forEach(recLift);S.mode='end';$('sv').textContent=rec?'Saving run…':'';$('fb').hidden=!rec;for(const b of $('fb').querySelectorAll('.on'))b.classList.remove('on');recSave('finished');$('roll').hidden=true;$('hud').hidden=true;$('end').hidden=false;[0,1].forEach(letgo);snd('catch');
+ if(R.L.free){const n=S.boofs||0,q=(k,w)=>k+' '+w+(k===1?'':'s');$('stars').hidden=$('fb').hidden=$('ew').hidden=$('eN').hidden=true;$('eh').textContent='Take-out';$('es').textContent=`${(R.len/1609).toFixed(1)} miles down the ${R.L.name}, with ${q(n,'boof')} and ${q(S.flips,'flip')}`;$('eR').textContent='Paddle it again';$('eR').className='';return}
  const L=R.L,b=best[S.lv],tt=f2(S.t+S.pen),pb=!b||tt<b.t,k=medal(L,tt);for(const q of R.gates)if(!q.st)q.st='miss';
  if(R.L.tut){try{localStorage.eddyTut='1'}catch(e){}$('eh').textContent='You’re ready';$('es').textContent='Root Beer Riffle is next. Same strokes, faster water.';$('ew').hidden=true;$('eR').textContent='Do it again';$('eN').textContent='Root Beer Riffle';$('eN').hidden=false;$('fb').hidden=true;return}$('eR').textContent='Run it again';$('eR').className='';$('eN').className='q';
  if(!tunAll){const c=CIRC[riverOf(S.lv)],was=finOpen(c),had=won(S.lv);log.n[S.lv]=(log.n[S.lv]||0)+1;if(k>=0)log.k[S.lv]=min(log.k[S.lv]??9,k);S.news='';if(L.final&&k>=0&&!had){log.d[S.lv]=new Date().toISOString();S.news=`${c.name} finished. It’s stamped in your logbook`}else if(!was&&finOpen(c))S.news='The final is open: '+LV[c.fin].name;logRun()}
@@ -994,14 +1101,14 @@ function saveTun(){try{localStorage.eddyTune=JSON.stringify({tun,all:tunAll,fl:p
 function tuneUI(){$('tg').innerHTML=TUN.map(([k,l])=>[k,l,(tun[k]??100)+'%',(tun[k]??100)!==100]).concat([['fl','Pond current',pondFl.toFixed(2)+' m/s',pondFl!==0]]).map(([k,l,v,c])=>`<div class="tr${c?' ch':''}"><span>${l}</span><button data-k="${k}" data-d="-1" aria-label="Less ${l}">−</button><b>${v}</b><button data-k="${k}" data-d="1" aria-label="More ${l}">+</button></div>`).join('');$('tA').textContent=tunAll?'Used on rapids: on':'Used on rapids: off';$('tA').classList.toggle('on',tunAll)}
 function tuneOpen(v){tunOpen=v;$('tune').hidden=!v;if(v){[0,1].forEach(letgo);tuneUI()}else{applyTune(true);R.fl=pondFl;recSave('tuned');say('Settings on. Try them',1.8)}}
 let spd=0,trn=0;function pondRead(){flow(B.x,B.y);spd=lerp(spd,hypot(B.vx-F.u,B.vy-F.v),.12);trn=lerp(trn,abs(B.w)*57.3,.12);return`${spd.toFixed(1)} m/s through the water, turning ${Math.round(trn/5)*5}°/s`}
-function pause(p){if(p&&S.mode==='run'){S.mode='pause';$('pause').hidden=false;recSave('paused');[0,1].forEach(letgo)}else if(!p&&S.mode==='pause'){S.mode='run';$('pause').hidden=true;audio()}}
+function pause(p){if(p&&S.mode==='run'){S.mode='pause';$('pause').hidden=false;$('pN').hidden=!R.L.free;$('pR').textContent=R.L.free?'Start over':'Restart';$('pM').textContent=$('eM').textContent=R.L.free?'Rivers':'Rapids';$('pp').textContent=R.L.free?'The round arrow puts you back at the top of this rapid.':'Touch a pole: the gate counts, plus 2 seconds. Miss it: plus 10.';recSave('paused');[0,1].forEach(letgo)}else if(!p&&S.mode==='pause'){S.mode='run';$('pause').hidden=true;audio()}}
 {const b=$('bL'),f=v=>e=>{if(look!==v)ev('look',v?1:0);look=v;b.classList.toggle('on',v)};b.addEventListener('pointerdown',f(true));for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,f(false))}
 $('bP').onclick=()=>pause(1);$('bT').onclick=()=>tuneOpen(true);$('tC').onclick=()=>tuneOpen(false);
 $('tR').onclick=()=>{tun={};pondFl=0;saveTun();tuneUI()};$('tA').onclick=()=>{tunAll=!tunAll;saveTun();tuneUI()};
-$('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;if(k==='fl')pondFl=clamp(+(pondFl+d*.25).toFixed(2),0,3);else{const v=clamp((tun[k]??100)+d*10,k==='shake'?0:30,300);if(v===100)delete tun[k];else tun[k]=v}saveTun();tuneUI()};$('pG').onclick=()=>pause(0);$('pR').onclick=()=>start(S.lv);$('rH').onclick=()=>{hwOn=!hwOn;riverUI()};$('pM').onclick=$('eM').onclick=()=>{hwOn=!!R.L.hw;menu(R.L.tut||R.L.pond?LEARN:riverOf(S.lv))};$('hC').onclick=()=>menu(MAP);$('hL').onclick=()=>menu(LEARN);$('hO').onclick=()=>menu(OPTS);for(const b of document.querySelectorAll('.home'))b.onclick=()=>menu();$('oH').onclick=()=>{hpOn=(hpOn+1)%(canVib?2:3);try{localStorage.eddyHaptic=hpOn}catch(e){}optUI();hpT=0;if(hpOn===1)setTimeout(()=>hap('roll'),350)};$('oS').onclick=()=>{$('bS').onclick();optUI()};$('lvT').onclick=()=>start(tutI);$('lvP').onclick=()=>start(pondI);$('lvL').onclick=logUI;$('lgS').onclick=sendRuns;let mvK=false;$('lgC').onclick=()=>{mvK=true;$('mvh').textContent='Run code';$('mvt').value=pc;$('mvp').textContent='Send this code to Claude once, so it can read your runs. Anyone who has it can read them too.';$('mvL').hidden=true;$('mov').hidden=false};$('lgM').onclick=()=>{mvK=false;$('mvh').textContent='Move progress';$('mvL').hidden=false;$('mvt').value=code();$('mvp').textContent='Copy this code, then paste it into the other copy of the game. Or paste a code here and load it.';$('mov').hidden=false};$('mvX').onclick=()=>{$('mvt').blur();$('mov').hidden=true;optUI()};
+$('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;if(k==='fl')pondFl=clamp(+(pondFl+d*.25).toFixed(2),0,3);else{const v=clamp((tun[k]??100)+d*10,k==='shake'?0:30,300);if(v===100)delete tun[k];else tun[k]=v}saveTun();tuneUI()};$('pG').onclick=()=>pause(0);$('pR').onclick=()=>start(S.lv);$('rH').onclick=()=>{hwOn=!hwOn;riverUI()};$('pM').onclick=$('eM').onclick=()=>{hwOn=!!R.L.hw;menu(R.L.free?EXPL:R.L.tut||R.L.pond?LEARN:riverOf(S.lv))};$('hC').onclick=()=>menu(MAP);$('hE').onclick=()=>menu(EXPL);$('hL').onclick=()=>menu(LEARN);$('pN').onclick=()=>{const j=segAt(B.x)+1;pause(0);toSeg(j%R.L.segs.length)};$('hO').onclick=()=>menu(OPTS);for(const b of document.querySelectorAll('.home'))b.onclick=()=>menu();$('oH').onclick=()=>{hpOn=(hpOn+1)%(canVib?2:3);try{localStorage.eddyHaptic=hpOn}catch(e){}optUI();hpT=0;if(hpOn===1)setTimeout(()=>hap('roll'),350)};$('oS').onclick=()=>{$('bS').onclick();optUI()};$('lvT').onclick=()=>start(tutI);$('lvP').onclick=()=>start(pondI);$('lvL').onclick=logUI;$('lgS').onclick=sendRuns;let mvK=false;$('lgC').onclick=()=>{mvK=true;$('mvh').textContent='Run code';$('mvt').value=pc;$('mvp').textContent='Send this code to Claude once, so it can read your runs. Anyone who has it can read them too.';$('mvL').hidden=true;$('mov').hidden=false};$('lgM').onclick=()=>{mvK=false;$('mvh').textContent='Move progress';$('mvL').hidden=false;$('mvt').value=code();$('mvp').textContent='Copy this code, then paste it into the other copy of the game. Or paste a code here and load it.';$('mov').hidden=false};$('mvX').onclick=()=>{$('mvt').blur();$('mov').hidden=true;optUI()};
 $('mvC').onclick=async()=>{const t=$('mvt');t.value=mvK?pc:code();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,1e6);try{ok=document.execCommand('copy')}catch(e){}}$('mvp').textContent=ok?(mvK?'Copied. Paste it into your chat with Claude.':'Copied. Paste it into the other copy of the game.'):'Select the code and copy it by hand.'};
 $('mvL').onclick=()=>{$('mvp').textContent=takeCode($('mvt').value)?'Loaded. The better of the two is kept for each run.':'That code didn’t work. Copy all of it and try again.'};$('lgX').onclick=()=>{$('log').hidden=true};$('rB').onclick=()=>menu(MAP);$('eR').onclick=()=>start(S.lv);$('eN').onclick=()=>start(R.L.tut?0:S.nx);
-$('bG').onclick=()=>start(S.lv);$('bS').onclick=()=>{mute=!mute;audio();if(A)A.o.gain.value=mute?0:.8;try{localStorage.eddyMute=mute?'1':'0'}catch(e){}soundIcon()};
+$('bG').onclick=()=>R.L.free&&S.mode==='run'?toSeg(segAt(B.x)):start(S.lv);$('bS').onclick=()=>{mute=!mute;audio();if(A)A.o.gain.value=mute?0:.8;try{localStorage.eddyMute=mute?'1':'0'}catch(e){}soundIcon()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause(1);A?.c.suspend?.()}else if(A)A.c.resume?.()});
 
 /* ---------- INPUT ---------- */
@@ -1032,7 +1139,7 @@ function tick(dt){if(S.mode==='run'&&S.go&&!tunOpen){const n=max(1,Math.ceil(dt/
  else if(S.mode==='menu'){B.vx=B.vy=0;B.bob=.08;B.a=PI+.25+.05*sin(clock*.7)}
  if(S.mode!=='pause'){foamStep(dt,V);sprayStep(dt)}draw(S.mode==='pause'?0:dt);
  if(S.mode==='run'){if(dT>0&&(dT-=dt)<=0)$('dl').className='';if(sayT>0&&(sayT-=dt)<=0)$('msg').classList.remove('on');$('bal').firstChild.style.transform=`scaleX(${B.bal})`;$('bal').firstChild.style.background=B.bal<.35?'#ff6a2b':'#19c3c0';
-  const e=S.rope?`Lesson ${S.ls+1} of ${LES.length}`:R.L.pond?pondRead():`Gate ${min(S.next+1,R.gates.length)}/${R.gates.length}`,t=fmt(S.t),pn=S.pen?'+'+S.pen:'';if($('pn').textContent!==pn)$('pn').textContent=pn;if($('ed').textContent!==e)$('ed').textContent=e;if($('tm').textContent!==t)$('tm').textContent=t;const tn=S.mode==='run'&&B.up&&(abs(cam.off)>.8||look);if($('bL').hidden===tn){$('bL').hidden=!tn;if(tn&&S.lv===0&&!S.lk){S.lk=1;say('Teal arrows point downstream. Hold the button to look that way',4.5)}}if(tn)$('bL').firstChild.style.transform=`rotate(${-cam.off}rad)`;
+  const e=S.rope?`Lesson ${S.ls+1} of ${LES.length}`:R.L.pond?pondRead():R.L.free?R.L.segs[segAt(B.x)].l.name:`Gate ${min(S.next+1,R.gates.length)}/${R.gates.length}`,t=fmt(S.t),pn=S.pen?'+'+S.pen:'';if($('pn').textContent!==pn)$('pn').textContent=pn;if($('ed').textContent!==e)$('ed').textContent=e;if($('tm').textContent!==t)$('tm').textContent=t;const tn=S.mode==='run'&&B.up&&(abs(cam.off)>.8||look);if($('bL').hidden===tn){$('bL').hidden=!tn;if(tn&&S.lv===0&&!S.lk){S.lk=1;say('Teal arrows point downstream. Hold the button to look that way',4.5)}}if(tn)$('bL').firstChild.style.transform=`rotate(${-cam.off}rad)`;
   if(hpW>0&&(hpW-=dt)<=0)$('hpL').hidden=true;if(!B.up)$('bar').lastChild.style.left=mark()*100+'%'}
  if(A){flow(B.x,B.y);const q=S.mode==='run'?.35+.5*F.f+.1*hypot(F.u,F.v):.2;A.v.gain.value=lerp(A.v.gain.value,S.mode==='pause'?0:q,.06);A.f.frequency.value=lerp(A.f.frequency.value,450+900*F.f+120*hypot(F.u,F.v),.06)}}
 function loop(t){const dt=min(.05,(t-last)/1000||0);last=t;
