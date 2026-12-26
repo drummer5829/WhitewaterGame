@@ -39,7 +39,6 @@ button:focus-visible{outline:3px solid var(--boat);outline-offset:2px}
 #top button,#btm button{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:#1a0c05c0;display:grid;place-items:center}
 #top #bL{width:auto;height:46px;border-radius:23px;padding:0 18px 0 12px;display:flex;align-items:center;gap:9px;background:#0b6f72;font-size:16px;line-height:1.05;text-align:left;text-shadow:none}#bL small{display:block;font-size:13px;font-weight:600}#bL svg{flex:none}#bL.on{background:#19c3c0;color:#1a0c05}
 #rd{width:12px;height:12px;border-radius:50%;background:#ff4b3a;border:2px solid #1a0c05;margin-right:-6px;flex:none}
-#bR{position:absolute;right:var(--r);bottom:var(--b);min-height:44px;padding:4px 16px 4px 14px;border-radius:22px;background:#1a0c05d8;font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px}#bR i{width:12px;height:12px;border-radius:50%;background:#8a7a6a}#bR.on i{background:#ff4b3a}
 .fq{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:6px;font-weight:600;font-size:15px}.fq>span{width:62px;text-align:right}.fq button{min-height:44px;min-width:104px;padding:2px 12px;border-radius:12px;background:#5a3420;font-size:15px;font-weight:600}.fq button.on{background:#19c3c0;color:#1a0c05}#sv{font-size:14px;margin-top:3px;min-height:19px}
 #msg{width:320px;text-align:center;font-weight:600;font-size:17px;line-height:1.2;padding:7px 14px;border-radius:14px;background:#2a160ce0;opacity:0;transition:opacity .25s;text-wrap:balance}
 #msg.on{opacity:1}
@@ -49,10 +48,12 @@ button:focus-visible{outline:3px solid var(--boat);outline-offset:2px}
 #bar .z{position:absolute;top:0;bottom:0;left:39%;width:22%;background:var(--boat)}
 #bar .m{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--ink);border-radius:4px}
 .panel{position:absolute;inset:0;display:flex;padding:var(--t) var(--r) var(--b) var(--l)}
-#menu{background:#2a160ce6;align-items:center;gap:18px}#mL{flex:none;width:min(300px,36%)}#mR{flex:1;height:100%;display:flex;align-items:center;justify-content:center}
+#circ{background:#2a160ce6;align-items:center;gap:18px}#mL{flex:none;width:min(300px,36%)}#mR{flex:1;height:100%;display:flex;align-items:center;justify-content:center}
+.side{background:linear-gradient(90deg,#2a160cf5 0,#2a160ce8 38%,#2a160c00 60%);align-items:center}.side>div{width:min(400px,52%)}#menu>div{width:min(300px,42%)}
+.big{display:block;width:100%;min-height:50px;margin-top:9px;border-radius:14px;background:#0b6f72;font-weight:800;font-size:19px}.big.new{background:#19c3c0;color:var(--deep)}.lv em{font-style:normal}
+#vv{position:absolute;right:calc(var(--r) - 8px);bottom:3px;font-size:12px;font-weight:600;line-height:1;color:#fff3d9;opacity:.75;pointer-events:none;text-shadow:0 0 3px #1a0c05,0 0 3px #1a0c05}
 #map{position:relative;aspect-ratio:930/596;width:min(100%,calc((var(--sh) - 40px)*1.56))}#map svg{position:absolute;inset:0;width:100%;height:100%}
 h3{margin:2px 0 0;font-size:24px;font-weight:800;line-height:1.1;color:#5ff0ea}#mn{min-height:66px;line-height:1.35}
-#menu>#mL>button{width:100%;min-height:46px;border-radius:14px;background:#0b6f72;font-weight:800;font-size:17px}#menu>#mL>button.new{background:#19c3c0;color:var(--deep)}
 .pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;background:none;display:grid;place-items:center}.pin b{width:32px;height:32px;border-radius:50%;background:#2a160c;border:2.500px solid #b99b78;color:#e5cfae;display:grid;place-items:center;font-size:17px;font-weight:800;line-height:1}
 .pin.open b{background:#19c3c0;border-color:#fff3d9;color:#1a0c05;width:38px;height:38px;font-size:20px}.pin.done b{background:#ffc93a}
 .pin span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;line-height:1;text-shadow:0 0 3px #2a160c,0 0 3px #2a160c,0 1px 4px #2a160c}.pin.t span{bottom:43px}.pin.b span{top:43px}.pin.open span{font-size:16px;font-weight:800}
@@ -64,7 +65,7 @@ h3{margin:2px 0 0;font-size:24px;font-weight:800;line-height:1.1;color:#5ff0ea}#
 .pl{display:flex;align-items:center;gap:9px;min-height:31px;font-weight:700;font-size:16px}.pl svg{flex:none}.pl span{flex:1}.pl em{font-style:normal;font-variant-numeric:tabular-nums}.pf{font-size:14px;font-weight:600;margin-top:4px}
 .stamp{position:absolute;right:12px;top:4px;transform:rotate(-7deg);border:3px solid #b5341f;color:#b5341f;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:800;line-height:1.1;text-align:center}.stamp b{display:block;font-size:15px}
 #mov{background:#2a160cf7;align-items:center;justify-content:center;text-align:center}#mov>div{width:min(560px,100%)}#mvt{width:100%;height:92px;border:0;border-radius:12px;background:#120803;color:var(--ink);padding:10px;font:500 16px/1.3 "Baloo 2",system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text;touch-action:auto;margin-bottom:10px;word-break:break-all}
-.gw{flex:1}.rh .lb{width:auto;height:46px;border-radius:14px;padding:0 16px;font-weight:800;font-size:16px}#fsn{margin:-8px 0 10px;font-size:14px;font-weight:600;line-height:1.25;color:#5ff0ea}
+.gw{flex:1}.rh .lb{width:auto;height:46px;border-radius:14px;padding:0 16px;font-weight:800;font-size:16px}#fsn{margin:6px 0 4px;font-size:14px;font-weight:600;line-height:1.25;color:#5ff0ea}
 #ew{font-weight:800;font-size:19px;color:#7dffa0;margin:0 0 6px}
 h1{font-size:clamp(44px,15vh,68px);font-weight:800;line-height:.95;margin:0}
 .rot h1{font-size:clamp(44px,15vw,64px)}
@@ -105,13 +106,16 @@ h2{font-size:34px;font-weight:800;line-height:1.05;margin:0 0 4px}
 
   <div id="roll" hidden><b>You flipped!</b><span id="rt">Tap when the marker is in the blue</span><div id="bar"><div class="z"></div><div class="m"></div></div></div>
  </div>
- <div class="panel" id="menu"><div id="mL"><h1>Eddy Out</h1><h3>The Circuit</h3><p id="mn"></p><p id="fsn" hidden>For full screen, use Share, then Add to Home Screen</p><button id="lvT">Learn to paddle</button><div class="two"><button id="lvP">Test pond</button><button id="lvL">Logbook</button></div></div><div id="mR"><div id="map"></div></div>
-<button id="bR" hidden><i></i><span></span></button></div>
+ <div class="panel side" id="menu"><div><h1>Eddy Out</h1><p id="fsn" hidden>For full screen, use Share, then Add to Home Screen</p><button class="big" id="hC">The Circuit</button><button class="big" id="hL">Learn to play</button><button class="big" id="hO">Options</button></div></div>
+ <div class="panel" id="circ" hidden><div id="mL"><div class="rh"><button class="home" aria-label="Back to the main menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>The Circuit</b></div></div><p id="mn"></p><button class="big" id="lvL">Logbook</button></div><div id="mR"><div id="map"></div></div></div>
+ <div class="panel side" id="learn" hidden><div><div class="rh"><button class="home" aria-label="Back to the main menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>Learn to play</b></div></div><button class="lv" id="lvT"><span>Tutorial<small>Strokes, turns, rolling, then Class I</small></span></button><button class="lv" id="lvP"><span>Test pond<small>Practice, and tune how the boat handles</small></span></button></div></div>
+ <div class="panel side" id="opts" hidden><div><div class="rh"><button class="home" aria-label="Back to the main menu"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>Options</b></div></div><button class="lv" id="oS"><span>Sound</span><em></em></button><button class="lv" id="bR" hidden><span>Record runs for tuning</span><em></em></button><div class="two"><button id="lgM">Move progress</button><button id="lgC" hidden>Run code</button></div><div class="two"><button id="lgS" hidden></button></div></div></div>
  <div class="panel" id="river" hidden><div><div class="rh"><button id="rB" aria-label="Back to the map"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b id="rn"></b><small id="rp"></small></div></div><div id="lvs"></div></div></div>
- <div class="panel" id="log" hidden><div class="rh"><button id="lgX" aria-label="Close the logbook"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gw"><b>Logbook</b></div><button class="lb" id="lgC" hidden>Run code</button><button class="lb" id="lgS" hidden></button><button class="lb" id="lgM">Move progress</button></div><div id="lgs"></div></div>
+ <div class="panel" id="log" hidden><div class="rh"><button id="lgX" aria-label="Close the logbook"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gw"><b>Logbook</b></div></div><div id="lgs"></div></div>
  <div class="panel" id="mov" hidden><div><h2 id="mvh">Move progress</h2><p id="mvp">Copy this code, then paste it into the other copy of the game. Or paste a code here and load it.</p><textarea id="mvt" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Progress code"></textarea><div class="row"><button class="q" id="mvX">Close</button><button class="q" id="mvC">Copy</button><button id="mvL">Load</button></div></div></div>
  <div class="panel" id="tune" hidden><div><div class="th"><b>Tune the boat</b><button id="tA"></button><button id="tR">Reset all</button><button id="tC">Try it</button></div><div id="tg"></div></div></div>
  <div class="panel" id="end" hidden><div><h2 id="eh"></h2><div id="es"></div><div id="ew" hidden></div><div id="stars"></div><div class="row"><button class="q" id="eM">Rapids</button><button id="eR">Run it again</button><button class="q" id="eN">Next rapid</button></div><div id="fb" hidden></div><div id="sv" role="status"></div></div></div>
+ <div id="vv"></div>
  <div class="panel" id="pause" hidden><div><h2>Paused</h2><p>Touch a pole: the gate counts, plus 2 seconds. Miss it: plus 10.</p><div class="row"><button class="q" id="bS" aria-label="Sound"></button><button class="q" id="pM">Rapids</button><button class="q" id="pR">Restart</button><button id="pG">Keep paddling</button></div></div></div>
 </div>
 <script>
@@ -125,7 +129,7 @@ const T={
  thrust:2.85,                 // peak pull of a full stroke
  stroke:.5,tap:.13,          // seconds: a full stroke, and the least a quick tap gives
  rest:.32,                   // strokes closer together than this lose power
- turn:2.6,sweep:1.7,sweepPush:.9, // yaw per stroke; repeating a side turns more, drives less
+ turn:2.75,sweep:1.7,sweepPush:.9, // yaw per stroke; repeating a side turns more, drives less
  rudTurn:1.7,rudDrag:.4,     // blade held in after the stroke (stern draw): keeps turning away from it, slows you a little
  backPush:1.6,backTurn:3.4,backTime:.8, // press and push up
  dragF:.26,dragF2:.115,dragS:2.6,  // hull drag: along (linear, squared), sideways
@@ -174,12 +178,12 @@ const LV=[
   waves:[[65,0,3,4],[146,.05,3,5],[184,0,3,4]],holes:[[51,.4,2.6],[129,-.35,2.7]],
   tongues:[[43,-.5,1.8,8],[121,.5,1.7,8],[207,-.3,2.2,7]],ledges:[[214,1.7,-.3,1.9]],
   tips:[[1,'A piece of each run, then the falls'],[30,'Ledge ahead. Stay left'],[106,'Ledge. Stay right'],[186,'Big Smokey Falls. Left of center, on the smooth V']]},
- {name:'Maytag',dif:.7,cls:'Class II–III',th:'white',wall:3.4,U:2.6,len:196,w:3.5,seed:41,mx:.6,h:x=>5.5+.4*sin(x*.07+1),med:[47,56,70],
+ {name:'Maytag',dif:.7,cls:'Class II–III',th:'white',wall:3.4,U:2.6,len:196,w:3.5,seed:41,mx:.6,h:x=>5.5+.4*sin(x*.07+1),med:[45,53,66],
   bends:[[8,34,-50],[62,40,85],[112,40,-85],[158,36,55]],gates:[[18,.25],[36,0],[60,-.3],[78,.3],[96,0],[118,.3],[137,0],[160,-.3],[182,.2]],
   rocks:[[27,-1,2.2,1],[70,-1,2.3,1],[87,.55,1.3],[110,-.45,1.4,1],[128,1,2.3,1],[170,.5,1.4,1]],waves:[[64,.1,2.8,4],[172,-.15,2.8,4]],holes:[],tongues:[[80,-.2,1.8,6.5],[150,.1,1.8,6]],ledges:[[46,.8],[104,1],[145,1.1]],
   tips:[[1,'White Salmon has drops across the whole river'],[22,'Drop ahead. Press as you reach the yellow band, and hold'],[52,'A long stroke over the edge is a boof. It carries you past the pile'],[92,'Next drop. Press on the yellow, and hold']]},
  {name:'Stairstep',dif:1.3,cls:'Class III',th:'white',wall:3.6,U:2.75,len:222,w:3.3,seed:53,mx:.6,h:x=>5.4+.4*sin(x*.08+2),med:[49,59,76],
-  bends:[[6,36,60],[48,40,-85],[140,42,90],[184,36,-60]],gates:[[17,-.3],[35,.3],[54,0],[74,-.3],[92,0],[128,.1],[146,-.2],[166,.1],[184,0],[206,-.25]],
+  bends:[[6,36,60],[48,40,-85],[140,42,90],[184,36,-60]],gates:[[17,-.3],[35,.3],[54,0],[74,-.3],[92,0],[128,.1],[146,-.2],[166,.1],[184,0],[208,-.1]],
   rocks:[[26,.55,1.3],[45,-1,2.2,1],[72,.5,1.4,1],[137,1,2.3,1],[156,-.4,1.4,1],[175,-1,2.2,1],[214,.5,1.3,1]],waves:[[40,.1,2.8,4],[148,0,2.8,4]],holes:[[84,-.6,1.4]],tongues:[[78,.2,1.8,5.5]],ledges:[[61,1],[99,.9],[111,1],[123,1.1],[192,1.3]],
   tips:[[1,'One drop, then a staircase of three'],[84,'Stairs. Switch sides: one long stroke for each step'],[176,'One more drop']]},
  {name:'Waterspout',dif:1.8,cls:'Class III–IV',th:'white',wall:3.8,U:2.85,len:240,w:3.2,seed:67,mx:.6,h:x=>5.3+.4*sin(x*.07),med:[58,69,88],
@@ -195,12 +199,12 @@ const LV=[
 ];
 const tutI=3,pondI=4;
 /* The circuit, in order. A river with no runs yet is still to be built */
-const CIRC=[{"name": "Wolf", "place": "Wisconsin", "runs": [0, 1, 2], "fin": 5, "pin": [616, 157], "lab": "t"},
- {"name": "Nantahala", "place": "North Carolina", "pin": [711, 371], "lab": "b"},
- {"name": "Arkansas", "place": "Colorado", "pin": [321, 293], "lab": "b"},
- {"name": "White Salmon", "place": "Washington", "runs": [6, 7, 8], "fin": 9, "early": true, "pin": [99, 89], "lab": "b"},
- {"name": "Colorado", "place": "Arizona", "pin": [190, 355], "lab": "b"},
- {"name": "Gauley", "place": "West Virginia", "pin": [775, 281], "lab": "t"}];
+const CIRC=[{"name": "Wolf", "town": "White Lake, Wisconsin", "place": "Wisconsin", "runs": [0, 1, 2], "fin": 5, "pin": [616, 157], "lab": "t"},
+ {"name": "Nantahala", "town": "Bryson City, North Carolina", "place": "North Carolina", "pin": [711, 371], "lab": "b"},
+ {"name": "Arkansas", "town": "Buena Vista, Colorado", "place": "Colorado", "pin": [321, 293], "lab": "b"},
+ {"name": "White Salmon", "town": "Husum, Washington", "place": "Washington", "runs": [6, 7, 8], "fin": 9, "early": true, "pin": [99, 89], "lab": "b"},
+ {"name": "Colorado", "town": "Marble Canyon, Arizona", "place": "Arizona", "pin": [190, 355], "lab": "b"},
+ {"name": "Gauley", "town": "Summersville, West Virginia", "place": "West Virginia", "pin": [775, 281], "lab": "t"}];
 const USA=["M780,466L787,486L795,500L806,514L807,522L820,544L823,554L824,575L820,586L807,590L801,578L792,575L785,563L778,557L766,543L771,533L762,533L764,517L759,505L746,498L740,491L727,487L714,501L707,500L706,494L696,488L681,486L664,490L656,488L653,482L652,490L646,489L636,490L625,495L619,499L627,507L626,513L632,514L634,522L620,515L613,521L608,515L601,523L590,517L584,508L579,506L571,513L554,508L541,510L522,517L524,509L518,511L520,519L510,530L492,539L480,548L477,547L469,564L468,576L471,592L474,595L452,592L434,584L428,570L428,559L420,552L412,541L405,522L390,506L366,505L357,522L337,511L330,504L328,492L323,480L316,475L296,452L264,448L263,458L247,456L208,450L142,412L145,407L99,402L97,382L86,370L82,369L82,362L70,357L65,349L49,344L46,340L50,328L42,313L35,296L40,286L31,274L33,261L38,270L36,257L29,255L27,243L20,229L24,209L18,197L31,173L33,160L33,140L45,121L57,92L65,71L71,70L64,65L67,51L66,23L70,20L77,27L90,33L97,39L92,52L96,52L98,42L102,38L102,21L100,14L140,25L184,36L198,39L233,46L265,52L303,57L340,62L377,66L404,68L445,70L479,71L511,71L511,62L516,64L520,77L540,78L563,87L566,91L577,86L578,89L588,88L596,91L582,98L559,119L560,121L576,115L585,123L601,116L619,101L624,100L615,112L628,114L633,121L644,121L652,115L670,111L670,118L683,115L684,121L694,128L674,131L663,127L638,140L632,153L629,157L628,166L642,148L635,165L635,174L631,195L634,212L634,217L640,230L652,228L659,216L659,198L652,184L652,175L655,168L655,160L664,148L664,156L668,153L667,146L674,142L670,138L675,133L687,138L697,140L701,147L702,162L694,177L699,180L705,171L710,168L715,172L722,191L721,200L716,199L715,207L708,222L726,227L738,223L748,213L756,209L768,200L780,186L775,176L784,172L800,172L809,169L819,161L815,146L820,141L832,124L858,118L886,111L891,102L900,86L898,83L899,67L906,48L912,52L923,46L930,50L939,80L945,80L946,87L952,88L957,95L950,106L936,118L931,110L930,123L918,131L913,138L910,150L909,155L914,158L909,166L922,178L931,177L920,183L918,179L913,186L911,183L910,182L907,181L908,191L902,193L885,198L874,208L891,204L895,200L900,202L886,213L872,219L869,216L869,217L867,221L871,222L873,237L865,257L849,246L849,246L850,244L849,249L855,258L861,263L864,270L863,280L858,288L857,301L853,301L855,284L852,285L846,271L839,266L842,252L837,254L836,269L844,284L835,282L827,274L825,279L846,287L849,305L846,310L855,308L859,316L859,323L847,333L863,329L866,335L860,344L843,343L854,347L850,356L859,354L856,361L844,365L834,377L833,384L823,386L816,392L814,404L801,419L792,424L793,427L786,435L783,442L781,454L778,460ZM826,267L828,270L826,267ZM616,351L615,352L616,351Z", "M646,489L642,455L644,386L642,384L689,380L702,427L710,440L706,450L711,469L661,474L666,486L664,490M145,407L149,407L148,392L152,389L154,380L163,374L157,356L160,331L173,331L176,313L239,324L265,328L247,456M711,469L714,475L766,471L770,476L769,466L780,466M689,380L713,377L735,374L732,382L741,385L748,396L771,414L774,423L786,435M652,228L686,224L686,225L693,284L694,292L683,295L684,298L677,305L674,313L669,309L666,314L661,313L655,319L647,315L639,320L638,317L647,298L643,288L645,284L640,230M394,272L465,275L510,275L516,278L514,286L522,295L523,344L489,344L433,343L390,341M910,150L905,145L891,102M910,182L905,176L899,178L871,184L871,168L884,165L903,161L909,155M560,121L556,122L556,136L551,139L548,147L551,150L549,166L564,175L572,182L576,193L549,194L491,195L491,154L484,147L489,140L486,123L485,102L481,89L481,78L479,71M850,244L851,241L861,231L850,221L850,214L855,204L870,209L869,216M713,377L713,371L721,363L726,362L738,350L751,346L756,334L780,331L812,326L859,316M823,386L798,368L778,371L772,365L749,367L735,374M489,140L460,139L412,137L371,134L377,66M523,344L523,355L527,381L526,421L512,413L499,415L492,420L481,414L476,419L467,413L454,409L452,411L438,404L429,403L424,398L426,354L372,351L372,339M768,200L769,206L800,201L841,192L850,202L855,204M851,241L845,245L782,257L765,260L761,239L756,209M491,195L491,204L488,212L491,218L476,210L466,212L457,206L404,204L365,201L369,156L371,134M526,421L535,423L535,435L535,458L545,476L542,490L543,502L541,510M296,452L295,447L363,453L371,351L372,351M365,201L361,247M277,237L333,244L361,247L395,249L394,272L390,341L372,339L315,334L265,328L277,237L244,232L247,210L256,154L258,142L298,148L339,153L369,156M899,178L902,193M874,208L871,184M510,275L502,262L545,261L571,260L576,265L578,280L590,290L591,297L601,298L598,313L614,326L614,333L621,340L620,349L617,351L616,351M615,352L612,363L600,364L605,357L604,352L550,355L523,355M782,257L784,269L794,257L800,258L805,253L814,260L813,265L803,259L803,266L797,277L794,275L790,286L784,283L777,309L761,318L750,319L747,313L741,311L734,302L733,295L738,293L741,280L744,283L746,273L754,269L758,263L761,239M576,265L581,258L584,248L582,241L593,236L596,224L587,215L634,212M639,320L639,327L632,330L632,337L624,334L621,340M612,363L613,367L605,378L607,383L603,387L598,393L592,415L588,420L589,433L535,435M33,160L100,179L83,246L157,356M864,270L853,273L845,245M576,193L580,211L587,215M502,262L497,234L491,218M693,284L699,283L704,290L721,292L727,288L733,295M747,313L735,325L729,334L720,339L704,341L672,343L645,346L641,350L617,351M863,280L855,284M827,274L828,270M826,267L814,260M708,222L686,225M632,153L627,147L628,140L623,135L590,128L585,123M603,387L642,384M625,495L618,485L619,477L583,479L584,467L595,448L591,445L589,433M256,154L253,148L250,151L237,148L225,149L224,142L219,139L215,118L208,123L205,120L213,96L209,96L201,80L195,74L197,69L193,62L198,39M884,165L882,163L881,146L883,133L882,128L888,122L886,111M858,118L862,134L864,149L867,150L871,168M71,70L80,80L79,87L86,91L98,91L103,95L112,94L139,95L171,102L176,112L157,137L162,143L158,150L149,191L100,179M720,339L756,334M176,313L198,201L247,210M184,36L171,92L171,102M198,201L149,191"];
 
 /* ---------- RIVER: a current field sampled everywhere ---------- */
@@ -254,16 +258,16 @@ function crest(w,i,y){const s=w.x,cx=w.x+1+i*2.1+(hs(s,i)-.5)*1.3,wd=w.w*(.52+.5
 /* a drop's edge is ragged, not ruled */
 const lipOff=(x0,y)=>.34*sin(y*.85+x0)+.16*sin(y*2.1+x0*1.7)+.07*sin(y*4.9+x0*.6);
 function relief(r){const N=r.w*GH;r.z=new Float32Array(N);r.fx=new Float32Array(N);r.sh=new Float32Array(N);r.sl=new Float32Array(N);
- for(let i=0;i<r.w;i++){const x=r.x0+i*G;for(let j=0;j<GH;j++){const y=-YH+j*G;let z=0,f=0,sh=0,sl=0;for(const t of r.tongues){const q=vee(t,x,y);sl=max(sl,q.m*ss(-1.2,t.l*.4,x-t.x));z+=.10*q.e-.08*q.m;f+=q.e*(.36+.26*sin(x*2.9+y))}
+ const am=r.L.amp??({0:.34,.7:.46,1:.46,1.3:.5,1.8:.54,2:.58}[r.L.dif]??.32);for(let i=0;i<r.w;i++){const x=r.x0+i*G;for(let j=0;j<GH;j++){const y=-YH+j*G;let z=0,f=0,sh=0,sl=0;for(const t of r.tongues){const q=vee(t,x,y);sl=max(sl,q.m*ss(-1.2,t.l*.4,x-t.x));z+=.05*q.e-.05*q.m;f+=q.e*(.36+.26*sin(x*2.9+y))}
   for(const w of r.waves){const dx=x-w.x;if(dx<-2||dx>w.k*2.1+3)continue;const sd=abs(y-w.y-w.s*dx)/w.w,env=ss(-1.8,1.2,dx)*ss(w.k*2.1+2.8,w.k*2.1-1.5,dx)*ss(1.45,.55,sd);
-   if(env>0){const ch=sin(x*2.3+y*1.1+w.x)*sin(y*1.9-x*.8)+.55*sin(x*3.9-y*2.7+w.x);z+=.12*env*ch;f+=.30*env*ss(.55,1.1,ch)}
-   for(let i=0;i<w.k;i++){const c=crest(w,i,y);if(!c.h)continue;const d=x-c.x;if(abs(d)>2.4)continue;z+=.72*c.h*(exp(-((d/(d<0?.42:.62))**2))-.40*exp(-(((d+1)/.6)**2)));f+=ss(.34,.88,c.h)*exp(-(((d+.10)/.30)**2))*(.75+.35*sin(y*5.3+i*3));f+=ss(.6,1,c.h)*.22*ss(0,.4,d)*ss(1.5,.5,d)}}
+   if(env>0){const ch=sin(x*2.3+y*1.1+w.x)*sin(y*1.9-x*.8)+.55*sin(x*3.9-y*2.7+w.x);z+=.12*am*1.4*env*ch;f+=.30*env*ss(.55,1.1,ch)}
+   for(let i=0;i<w.k;i++){const c=crest(w,i,y);if(!c.h)continue;const d=x-c.x;if(abs(d)>2.4)continue;z+=.72*am*c.h*(exp(-((d/(d<0?.42:.62))**2))-.40*exp(-(((d+1)/.6)**2)));f+=ss(.34,.88,c.h)*exp(-(((d+.10)/.30)**2))*(.75+.35*sin(y*5.3+i*3));f+=ss(.6,1,c.h)*.22*ss(0,.4,d)*ss(1.5,.5,d)}}
   // a pour-over: the water tips in smoothly over three metres, folds into a low, uneven pile, then trails foam away downstream
   for(const o of r.holes){const u=(y-o.y)/o.w,dx=x-o.x-(o.led?lipOff(o.led.x,y):1.25*u*u+.28*sin(y*1.3+o.x)+.14*sin(y*3.1)),a=o.led?ss(o.w+.5,o.w-1,abs(y-o.y)+.18*sin(x*2.3+y)):ss(1.18,.38,abs(u)+.10*sin(x*1.9+y*1.3)+.06*sin(x*4.1));if(!a||dx<-7||dx>10)continue;const b=(m,q)=>exp(-(((dx-m)/q)**2)),v=.62+.26*sin(y*1.7+o.x)+.20*sin(y*3.6+o.x*.7);
-   z+=a*(-.30*ss(-3.4,.1,dx)*ss(1.2,.4,dx)-.12*b(.35,.4)+.50*v*b(1.25,.62)+.24*(1.2-v)*b(2.7,.6)+.13*v*b(4.1,.65));sl=max(sl,.7*a*ss(-3.4,-1.6,dx)*ss(.15,-.35,dx));
-   if(!o.led){const q=ss(-7,-3,dx)*ss(-.4,-2,dx)*ss(1.5,.7,abs(u)),c=sin(x*2.6+.8*sin(y*1.4))*(.6+.4*sin(y*2.2+o.x));z+=.11*q*c;f+=.34*q*ss(.45,.95,c)}
+   z+=a*(.35+am*.6)*(-.30*ss(-3.4,.1,dx)*ss(1.2,.4,dx)-.12*b(.35,.4)+.50*v*b(1.25,.62)+.24*(1.2-v)*b(2.7,.6)+.13*v*b(4.1,.65));sl=max(sl,.7*a*ss(-3.4,-1.6,dx)*ss(.15,-.35,dx));
+   if(!o.led){const q=ss(-7,-3,dx)*ss(-.4,-2,dx)*ss(1.5,.7,abs(u)),c=sin(x*2.6+.8*sin(y*1.4))*(.6+.4*sin(y*2.2+o.x));z+=.11*am*1.4*q*c;f+=.34*q*ss(.45,.95,c)}
    const st=.5+.5*sin(y*4.1+o.x+.6*sin(x*.9));f+=a*(.30*st*ss(-1.8,-.1,dx)+ss(.15,1.35,dx+.32*sin(y*5.7+o.x)+.18*sin(y*11))*(ss(2.5,1.1,dx)*(.55+.45*v)+.62*ss(9.5,1.5,dx)*(.35+.65*(.5+.5*sin(y*2.3+x*.7+o.x)))))}
-  for(const k of r.rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>2.5)continue;const up=ss(.3,-.8,dx/k.R);z+=.26*up*exp(-((q/.4)**2));f+=ss(.42,.06,abs(q-.05))*(.38+.5*up);sh=max(sh,ss(1.1,0,q-(dx*.1+dy*.35)/k.R))}
+  for(const k of r.rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>2.5)continue;const up=ss(.3,-.8,dx/k.R);z+=.14*up*exp(-((q/.4)**2));f+=ss(.42,.06,abs(q-.05))*(.38+.5*up);sh=max(sh,ss(1.1,0,q-(dx*.1+dy*.35)/k.R))}
   for(const k of r.eddies||[]){const t=wake(k,x,y);z-=.15*t.m}
   const q=j*r.w+i;r.z[q]=clamp(z,-.48,.98);r.fx[q]=clamp(f,0,1);r.sh[q]=sh;r.sl[q]=sl;if(sl)r.fx[q]*=1-.85*sl*(1-min(1,f))}}}
 function rise(x,y){const a=clamp((x-R.x0)/G,0,R.w-2),b=clamp((y+YH)/G,0,GH-2),i=a|0,j=b|0,s=a-i,t=b-j,p=j*R.w+i,q=p+R.w;return((R.z[p]*(1-s)+R.z[p+1]*s)*(1-t)+(R.z[q]*(1-s)+R.z[q+1]*s)*t)*(1+.14*sin(clock*2.4+x*3))*min(1,R.fl)}
@@ -365,9 +369,9 @@ function treeArt(k,seed,pal,hz='236,196,142'){const q=rng(seed),px=88,w=3.6,h=5,
 for(const[k,n]of[[0,4],[1,3],[2,3],[3,2],[4,4]])for(let i=0;i<n;i++)TREES.push(treeArt(k,k*131+i*17+5));
 /* river position (x along, y across) to a place in the world, plus heading */
 function at(x,y,r,o){const f=clamp((x-r.sx)/G,0,r.CX.length-2),i=f|0,t=f-i,A=lerp(r.CA[i],r.CA[i+1],t);o[0]=lerp(r.CX[i],r.CX[i+1],t)-sin(A)*y;o[1]=lerp(r.CY[i],r.CY[i+1],t)+cos(A)*y;o[2]=A;return o}
-const FIR=[[10,26,24],[18,46,38],[32,72,54],[58,102,72],[96,136,94]],MOSSY=[[26,44,14],[52,84,24],[92,128,38],[140,170,62],[190,208,104]],FERN=[[14,44,16],[28,78,26],[56,116,38],[100,158,58],[160,202,96]];
+const FIR=[[14,24,22],[26,42,34],[42,66,48],[68,94,66],[106,128,92]],GOLD=[[62,50,20],[108,86,30],[156,124,46],[196,162,72],[224,198,118]],DRY=[[44,42,24],[76,72,40],[112,104,60],[148,138,86],[184,174,122]],FERN=[[22,40,20],[40,66,30],[66,96,44],[104,134,68],[156,180,108]];
 const WOODS={wolf:null,white:null};/* [art, share of the forest, size] and the low growth by the water */
-function woods(th){if(WOODS[th])return WOODS[th];if(th==='white'){const h='190,214,208',F=[0,1,2,3].map(i=>treeArt(0,i*19+300,FIR,h)),M2=[0,1].map(i=>treeArt(2,i*23+400,MOSSY,h));return WOODS.white={tall:t=>t<.72?[F[t*97%4|0],1.5]:[M2[t*89%2|0],1.02],low:[0,1,2].map(i=>treeArt(5,i*13+500,FERN,h)).concat(treeArt(4,511,MOSSY,h))}}return null}
+function woods(th){if(WOODS[th])return WOODS[th];if(th==='white'){const h='190,214,208',F=[0,1,2,3].map(i=>treeArt(0,i*19+300,FIR,h)),M2=[0,1].map(i=>treeArt(2,i*23+400,GOLD,h));return WOODS.white={tall:t=>t<.90?[F[t*97%4|0],1.55]:[M2[t*89%2|0],.92],low:[treeArt(5,500,FERN,h),treeArt(4,511,DRY,h),treeArt(4,523,DRY,h),treeArt(4,537,GOLD,h)]}}return null}
 function ledL(x,y,r){const l=r.ledges.find(l=>abs(x-l.x)<5);return l?lvl(x-lipOff(l.x,y)*ss(5,1.5,abs(x-l.x)),r):lvl(x,r)}
 function paint(r){
  const d=new Uint8Array(r.w*GH*4);for(let j=0;j<GH;j++)for(let i=0;i<r.w;i++){const x=r.x0+i*G,y=-YH+j*G,q=j*r.w+i,e=abs(y-r.c(x))-r.h(x);
@@ -387,7 +391,7 @@ function paint(r){
 /* the look of each river: water, stone, ground and light */
 const TH={
  wolf:{c:[.085,.185,.135, .035,.115,.145, .58,.42,.27, .86,.68,.46, .25,.195,.16, .70,.63,.56, .25,.245,.085, .60,.50,.17, .80,.36,.10, .93,.66,.20, .78,.34,.08, .90,.62,.18, .95,.77,.54, 1.9,2.6,3.6],rock:[1,1,1,1],hz:[.95,.77,.54]},
- white:{c:[.045,.285,.255, .020,.205,.250, .30,.36,.34, .62,.70,.64, .095,.10,.105, .33,.35,.35, .075,.155,.060, .27,.40,.13, .30,.22,.10, .42,.46,.16, .12,.26,.09, .30,.42,.14, .74,.84,.82, 3.0,1.7,1.6],rock:[.50,.55,.58,.35],hz:[.74,.84,.82]}};
+ white:{c:[.045,.285,.255, .020,.205,.250, .30,.36,.34, .62,.70,.64, .095,.10,.105, .33,.35,.35, .155,.150,.085, .40,.37,.20, .34,.24,.12, .50,.42,.20, .12,.26,.09, .30,.42,.14, .74,.84,.82, 3.0,1.7,1.6],rock:[.50,.55,.58,.35],hz:[.74,.84,.82]}};
 /* ---------- WATER AND BANKS: one shader, driven by the same current field the boat feels ---------- */
 const gl=$('gl').getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});let un={};
 let WP=null;function waterBind(){gl.useProgram(WP.P);gl.bindBuffer(gl.ARRAY_BUFFER,WP.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,WP.ib);for(let i=0;i<4;i++)i===WP.a||i===WP.b?gl.enableVertexAttribArray(i):gl.disableVertexAttribArray(i);gl.vertexAttribPointer(WP.a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(WP.b,4,gl.FLOAT,false,32,16)}
@@ -411,7 +415,7 @@ void main(){
  vec3 c,S=normalize(vec3(.72,-.55,.62));
  if(e<0.){
   vec4 su=texture2D(sur,uv);float am=min(fl,1.),slk=(1.-su.a)*am;vec2 h=vec2(.22/dim.x,.22/dim.y);
-  vec2 sl=vec2(texture2D(sur,uv+vec2(h.x,0.)).r-texture2D(sur,uv-vec2(h.x,0.)).r,texture2D(sur,uv+vec2(0.,h.y)).r-texture2D(sur,uv-vec2(0.,h.y)).r)*1.5/.44*am;
+  vec2 sl=vec2(texture2D(sur,uv+vec2(h.x,0.)).r-texture2D(sur,uv-vec2(h.x,0.)).r,texture2D(sur,uv+vec2(0.,h.y)).r-texture2D(sur,uv-vec2(0.,h.y)).r)*2.5/.44*am;
   float spd=length(v),a=fract(time*.55),b=fract(time*.55+.5),w=abs(a*2.-1.),s=clamp(spd/(U*1.3),0.,1.),fo=clamp(f.b*mix(.42,.72,smoothstep(.3,.7,ns(p*vec2(.7,1.1)+3.)))+su.g,0.,1.)*am;
   vec2 k=vec2(.8,1.9),pa=p-v*(a-.5)*1.8,pb=p-v*(b-.5)*1.8;
   vec3 n=mix(rip(pa*k),rip(pb*k+19.),w);
@@ -426,7 +430,7 @@ void main(){
   vec3 bed=mix(th[2]*.62,mix(th[2],th[3],pb2.y),mix(.6,pb2.x,fade*.6))*(.85+ca*.5);
   vec3 deep=mix(th[0],th[1],1.-calm);
   c=mix(deep,bed,exp(-dep*th[13]));
-  float hz=(su.r*1.5-.5)*am,face=clamp(sl.x,-1.,1.);c*=mix(.80+.42*n.x,1.,calm*.7);c*=1.-.45*smoothstep(.0,-.22,hz);c+=vec3(.045,.20,.19)*smoothstep(.05,.62,hz)*(.55+.6*max(face,0.)); // troughs sink into shade, raised water glows green
+  float hz=(su.r*1.5-.5)*am*1.7,face=clamp(sl.x,-1.,1.);c*=mix(.80+.42*n.x,1.,calm*.7);c*=1.-.45*smoothstep(.0,-.22,hz);c+=vec3(.045,.20,.19)*smoothstep(.05,.62,hz)*(.55+.6*max(face,0.)); // troughs sink into shade, raised water glows green
   // off the surface: sky overhead, the autumn woods near the banks
   vec3 sky=mix(vec3(.80,.83,.78),vec3(.40,.62,.76),smoothstep(.05,.75,R.z));float fn=ns(wp*.55+N.xy*2.2),bk=smoothstep(-4.2,-.4,e)*smoothstep(.85,.35,R.z);
   sky=mix(sky,mix(vec3(.10,.17,.09),mix(th[10],th[11],ns(wp*.4+40.)),smoothstep(.42,.62,fn)),bk*.85);
@@ -447,10 +451,11 @@ void main(){
   gr*=mix(.42,1.,smoothstep(0.,.42,e));float gn=fb(p*1.3),gs=ns(p*9.);
   vec3 mo=mix(th[6],th[7],gn*.75+gs*.3);
   mo=mix(mo,mix(th[8],th[9],h2(floor(p*5.4)+5.)),step(.84,r)*g*fade*.85);
-  c=mix(gr,mo,smoothstep(.75,1.15,e+(gs-.5)*.35));c*=mix(1.,.70,smoothstep(2.,4.,e));
+  float sd=sp.y>0.?37.:0.,bw=ns(vec2(sp.x*.13,sd))*.65+ns(vec2(sp.x*.37,sd+9.))*.35;bw=mix(-.25,2.0,smoothstep(.32,.85,bw));
+  float ed=e-bw+(gs-.5)*.55+(ns(p*2.6)-.5)*1.1,st2=step(.80,r)*g*smoothstep(1.5,.2,ed);c=mix(gr,mo,smoothstep(-.12,.30,ed)*(1.-st2*.9));c*=mix(1.,.70,smoothstep(2.,4.,e));
   if(wall>0.){// basalt: upright columns, broken by ledges, wet at the foot and mossy at the lip
    float t=wl/wall,x=sp.x*2.6+ns(sp*vec2(.7,1.3))*1.2,id=floor(x),fx=abs(fract(x)-.5)*2.,b1=h2(vec2(id,3.)),cut=ns(vec2(id*3.1,wl*2.4+b1*5.));
-   vec3 ba=mix(vec3(.085,.095,.105),vec3(.245,.255,.26),b1*.55+cut*.45)*(1.-.62*smoothstep(.72,1.,fx))*(.55+.6*t);ba=mix(ba,th[7]*(.45+.6*gs),smoothstep(.45,.75,gn+t*.28)*smoothstep(.25,.8,t));
+   vec3 ba=mix(vec3(.105,.105,.108),vec3(.315,.30,.285),b1*.55+cut*.45)*(1.-.62*smoothstep(.72,1.,fx))*(.55+.6*t);ba=mix(ba,th[7]*(.42+.5*gs),smoothstep(.62,.86,gn+t*.26)*smoothstep(.45,.95,t)*.8);
    ba*=mix(.55,1.,smoothstep(.0,.22,t));c=mix(c,ba,smoothstep(.01,.05,t)*(1.-smoothstep(.90,.99,t)));}
  }
  c=mix(c,th[12],far*.72);gl_FragColor=vec4(c,1.);}`));
@@ -466,7 +471,7 @@ const B={};const side=()=>({on:false,back:false,st:'',t:0,pull:0,pow:1,sw:false,
 function press(i,back){if(!S.go){S.go=true;sayT=.01}const p=inp[i],o=inp[1-i];p.on=true;p.back=back;p.t=0;p.ph=0;p.pull=0;if(!(back&&o.st==='back'))o.st='';
  if(back){recStroke(i,'b',1);p.st='back';splash(i);snd('stroke');return}
  p.was=[lastS,lastT];if(S.c){S.c.alt=lastS===1-i?S.c.alt+1:0}p.pow=clamp((S.t-lastT)/T.rest,.2,1);p.sw=lastS===i&&S.t-lastT<1.3;p.st='pull';recStroke(i,p.sw?'s':'f',p.pow);lastS=i;lastT=S.t;splash(i);snd('stroke')}
-function letgo(i){recLift(i);const p=inp[i];p.on=false;p.back=false;if(p.st!=='pull')p.st=''}
+function letgo(i){recLift(i);const p=inp[i];if(p.on&&!p.back){p.rel=S.t;p.dur=p.t}p.on=false;p.back=false;if(p.st!=='pull')p.st=''}
 
 let S={mode:'menu',lv:0,t:0,flips:0,swims:0,tip:0,save:null},inp=[side(),side()];
 function put(x,y,a=0){Object.assign(B,{fly:0,bf:0,sink:0,hz:null,x,y,a,vx:R.L.U*.6,vy:0,w:0,bal:1,up:true,roll:0,rt:0,miss:0,bob:0,in:null,hit:0,air:0,load:0,lean:0});inp.forEach(s=>{s.st='';s.pull=0});lastS=-1;lastT=-9}
@@ -474,13 +479,13 @@ const W1={},W2={},W3={};
 /* going over a ledge. A long stroke held through the lip lifts the bow and flies the boat past the pile (a boof);
    without it the bow dives into the hole */
 const BOOF=[.24,.85];
-function overLedge(l){const p=inp.find(p=>p.on&&!p.back&&(p.st==='pull'||p.st==='rud')),t=p?p.t:0,sq=abs(wrap(B.a))<.65,boof=B.up&&p&&sq&&t>=BOOF[0]&&t<=BOOF[1],line=B.up&&sq&&l.w&&abs(B.y-l.y)<l.w,ok=boof||line;
- B.bf=ok?1:0;B.ft=0;B.fT=B.fly=ok?.46+.13*l.d:.30+.12*l.d;B.z0=lvl(l.x-.5);B.vz=(lvl(l.x+2)-B.z0+4.9*B.fT*B.fT)/B.fT;B.led=l;
+function overLedge(l){const p=inp.find(p=>p.on&&!p.back&&(p.st==='pull'||p.st==='rud')),t=p?p.t:0,sq=abs(wrap(B.a))<.65,late=inp.some(q=>!q.on&&q.rel<=S.t&&S.t-q.rel<.26&&q.dur>=.22),boof=B.up&&sq&&(late||p&&t>=BOOF[0]&&t<=BOOF[1]),line=B.up&&sq&&l.w&&abs(B.y-l.y)<l.w,ok=boof||line;
+ B.bf=ok?1:0;B.ft=0;B.fT=B.fly=ok?.35+.10*l.d:.28+.11*l.d;B.z0=lvl(l.x-.5);B.vz=(lvl(l.x+2)-B.z0+4.9*B.fT*B.fT)/B.fT;B.led=l;
  if(boof){B.vx=max(B.vx,3.4)+.9;S.boofs=(S.boofs||0)+1;ev('boof',t);snd('catch');delta('Boof!',0)}
  else if(line){B.vx=max(B.vx,3.2)+.4;ev('line');snd('catch');delta('Clean line',0)}
  else if(B.up){ev('plug',t);delta(!sq?'Went over sideways':!p?'No stroke over the ledge':t<BOOF[0]?'Stroke too late':'Stroke too early',1)}}
-function land(){B.fly=0;const c=cos(B.a),n=sin(B.a);for(let i=0;i<(B.bf?26:40);i++)drop(B.x+c*random()*1.2,B.y+n*random(),B.bf?2.6:3.4);for(let i=0;i<6;i++)puff(B.x+random(),B.y+(random()-.5)*1.4,.3,.5,.8);
- if(B.bf){B.hit=.45;B.gr=max(B.gr||0,.7);snd('stroke')}else{B.vx*=.42;B.vy*=.5;B.sink=1;B.hit=.9;snd('flip');if(B.up)B.bal=max(0,B.bal-.24-.12*B.led.d-.35*abs(n))}}
+function land(){B.fly=0;const c=cos(B.a),n=sin(B.a);for(let i=0;i<(B.bf?12:24);i++)drop(B.x+c*random()*1.2,B.y+n*random(),B.bf?1.7:2.4);for(let i=0;i<(B.bf?2:4);i++)puff(B.x+random(),B.y+(random()-.5)*1.4,.2,.4,.7);
+ if(B.bf){B.hit=.2;B.gr=max(B.gr||0,.8);snd('stroke')}else{B.vx*=.42;B.vy*=.5;B.sink=1;B.hit=.9;snd('flip');if(B.up)B.bal=max(0,B.bal-.24-.12*B.led.d-.35*abs(n))}}
 function step(dt){
  S.t+=dt;const px0=B.x,py0=B.y;if(S.t>=S.gp.length*.1)S.gp.push([+B.x.toFixed(2),+B.y.toFixed(2),+B.a.toFixed(2)]);const c=cos(B.a),s=sin(B.a);
  // blades: pull while the stroke lasts, then a held blade becomes a stern draw
@@ -545,7 +550,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=27;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
+const VER=28;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;$('rd').hidden=!rec};
 const ev=(k,v='')=>{if(rec&&S.mode==='run')rec.ev.push([f2(S.t),k,f2(B.x),f2(B.y),v===''?'':f2(v)])};
@@ -560,7 +565,7 @@ async function recSave(end){const q=rec;if(!q||!db||(S.t<3&&!q.st.length))return
   strokes:q.st.map(a=>a.join()).join(';'),track:q.tr.map(a=>a.join()).join(';'),events:q.ev.map(a=>a.join()).join(';')};
  if(q.busy){q.next=doc;return}q.busy=true;for(let d=doc;d;d=q.next){q.next=null;try{await db.doc('runs/'+q.id).set(d);ok=true}catch(e){ok=false}}
  q.busy=false;if(rec===q&&S.mode==='end')$('sv').textContent=ok?(ownDb?'Run saved on this phone':'Run saved for tuning'):'This run couldn’t be saved';}
-function recUI(){const b=$('bR');b.hidden=!db;b.classList.toggle('on',recOn);b.lastChild.textContent=recOn?'Recording runs for tuning':'Not recording runs'}
+function recUI(){const b=$('bR');b.hidden=!db;b.lastChild.textContent=recOn?'On':'Off'}
 $('bR').onclick=()=>{recOn=!recOn;try{localStorage.eddyRec=recOn?'1':'0'}catch(e){}recUI()};
 $('fb').innerHTML=[['speed','River',['Too slow','Right','Too fast']],['turn','Turning',['Too stiff','Right','Too spinny']]].map(([k,l,o])=>`<div class="fq"><span>${l}</span>${o.map(t=>`<button data-k="${k}">${t}</button>`).join('')}</div>`).join('');
 $('fb').onclick=e=>{const b=e.target.closest('button');if(!b||!rec)return;rec.fb[b.dataset.k]=b.textContent;for(const o of b.parentNode.children)o.classList?.toggle('on',o===b);recSave()};
@@ -568,7 +573,7 @@ $('fb').onclick=e=>{const b=e.target.closest('button');if(!b||!rec)return;rec.fb
 let kept={};const keptN=()=>Object.keys(kept).length;
 const keep=()=>{const k=Object.keys(kept).sort((a,b)=>kept[a].at<kept[b].at?-1:1);while(k.length>60)delete kept[k.shift()];for(;;){try{localStorage.eddyRuns=JSON.stringify(kept);return}catch(e){if(k.length<2)throw e;delete kept[k.shift()]}}};
 (async()=>{try{db=await window.claude?.use?.('db')||null}catch(e){db=null}
- if(!db&&!window.claude){ownDb=true;try{kept=JSON.parse(localStorage.eddyRuns||'{}')||{}}catch(e){}db={doc:p=>({set:async d=>{kept[p.slice(5)]=d;keep();if(d.end!=='running')setTimeout(upload,50)}})};upload()}recUI();if(S.mode==='menu'&&page<0)mapUI()})();
+ if(!db&&!window.claude){ownDb=true;try{kept=JSON.parse(localStorage.eddyRuns||'{}')||{}}catch(e){}db={doc:p=>({set:async d=>{kept[p.slice(5)]=d;keep();if(d.end!=='running')setTimeout(upload,50)}})};upload()}recUI();if(S.mode==='menu'&&page===HOME)homeUI();if(page===OPTS)optUI()})();
 /* with a Firebase project named in the page, each finished run also goes to Firestore under this player's own random code.
    The code is made on the phone and is never part of the page; whoever holds it can read these runs. */
 const FB=document.querySelector('meta[name="eddy:firebase"]')?.content||'';let pc='',sent={},upB=false,upErr=false;
@@ -599,7 +604,7 @@ function splash(i){const s=i?1:-1,c=cos(B.a),n=sin(B.a),x=B.x+c*.6-n*s*.8,y=B.y+
 /* wake behind the hull, spray where the bow meets a wave, breath of mist off the ledges */
 function sprayStep(dt){const c=cos(B.a),n=sin(B.a),m=met(B.x,B.y);
  if(S.mode==='run'&&S.go&&B.up){flow(B.x,B.y);const ru=B.vx-F.u,rv=B.vy-F.v,rel=hypot(ru,rv);trT-=dt;if(trT<=0){trT=.055;trail.push({x:B.x-c*1.05/m,y:B.y-n*1.05,nx:-n,ny:c,w:.16,q:ss(.35,2.4,rel),t:0})}
-  const lift=rise(B.x+c*1.1/m,B.y+n*1.1)-rise(B.x-c*.4/m,B.y-n*.4),sp=hypot(B.vx,B.vy);brT-=dt;if(lift>.14&&sp>2&&brT<=0){brT=.05;for(let k=0;k<4;k++){const sd=k%2?1:-1;drops.push({x:B.x+c*1.15/m,y:B.y+n*1.15,z:.25,vz:1.4+random()*1.8,vx:B.vx*.55+(c*.6-n*sd)*random()*1.6,vy:B.vy*.55+(n*.6+c*sd)*random()*1.6,t:0,l:.4+random()*.4,r:.05+random()*.09})}if(random()<.4)puff(B.x+c*1.1/m,B.y+n*1.1,.3,.35,.5)}}
+  const lift=rise(B.x+c*1.1/m,B.y+n*1.1)-rise(B.x-c*.4/m,B.y-n*.4),sp=hypot(B.vx,B.vy);brT-=dt;if(lift>.085&&sp>2&&brT<=0){brT=.05;for(let k=0;k<4;k++){const sd=k%2?1:-1;drops.push({x:B.x+c*1.15/m,y:B.y+n*1.15,z:.25,vz:.8+random()*1.1,vx:B.vx*.55+(c*.6-n*sd)*random()*1.6,vy:B.vy*.55+(n*.6+c*sd)*random()*1.6,t:0,l:.4+random()*.4,r:.05+random()*.09})}if(random()<.4)puff(B.x+c*1.1/m,B.y+n*1.1,.3,.35,.5)}}
  for(const t of trail){t.t+=dt;flow(t.x,t.y);t.x+=F.u*dt/met(t.x,t.y);t.y+=F.v*dt;t.w+=dt*.62}while(trail.length&&trail[0].t>1.7)trail.shift();
  for(const q of rings){q.t+=dt;q.r+=dt*.85;flow(q.x,q.y);q.x+=F.u*dt/met(q.x,q.y);q.y+=F.v*dt}rings=rings.filter(q=>q.t<q.l);
  for(const o of R.holes)if(abs(o.x-B.x)<44&&random()<dt*(o.led?5:2.5)){const y=o.y+(random()*2-1)*o.w*.8;puff(o.x+1.2+random()*1.6,y,.12,.5+random()*.45,1.3);if(random()<.35)drops.push({x:o.x+1.1,y,z:.15,vz:.5+random()*.6,vx:random()*1.2-.2,vy:random()*.6-.3,t:0,l:.3+random()*.25,r:.025+random()*.035})}
@@ -720,7 +725,7 @@ const tone=(c,k,sp=0)=>{const f=v=>clamp(v*k+sp*255,0,255)|0;return`rgb(${f(c[0]
 function boat(dt){const c=cos(B.a),s=sin(B.a),m=met(B.x,B.y),lz=(x,y)=>rise(x,y)+lvl(x),h0=lz(B.x,B.y),hb=lz(B.x+c*.9/m,B.y+s*.9),hs=lz(B.x-c*.9/m,B.y-s*.9),e6=min(1,dt*9);
  // ride the surface: heave and pitch follow the water under bow and stern
  B.hz=lerp(B.hz??h0,(h0+hb+hs)/3,e6);B.pt=lerp(B.pt||0,clamp((hb-hs)/1.8,-.4,.4)+.09*B.bob*sin(clock*7)-.35*B.sink,e6);
- if(B.fly>0){const t=B.ft;B.hz=B.z0+.1+B.vz*t-4.9*t*t;B.pt=lerp(B.pt,B.bf?.30-.45*t/B.fT:-.75,min(1,dt*12))}
+ if(B.fly>0){const t=B.ft;B.hz=B.z0+.1+B.vz*t-4.9*t*t;B.pt=lerp(B.pt,B.bf?.15-.27*t/B.fT:-.46,min(1,dt*12))}
  rollA=lerp(rollA,B.up?B.lean*.42+.06*B.bob*sin(clock*5):PI*(rollA<0?-1:1),min(1,dt*(B.up?7:6)));const cr=cos(rollA),sr=sin(rollA),bz=B.hz+.05*B.bob*sin(clock*9)-.22*B.sink;
  const loc=(l,a,z)=>{const q=z-.12,A=a*cr+q*sr,Z=.12+q*cr-a*sr;return[B.x+(c*l-s*A)/m,B.y+s*l+c*A,Z+bz+B.pt*l]},w=(l,a,z)=>{const p=loc(l,a,z);return PA(p[0],p[1],p[2])};
  const L=(l,a,z)=>{w(l,a,z);g.lineTo(Q[0],Q[1])};
@@ -786,22 +791,25 @@ const fmt=t=>{t=floor(t*10+.001);return floor(t/600)+':'+String(floor(t%600/10))
 /* short coloured callout under the clock: splits and penalties */
 let dT=0;function delta(t,bad){const e=$('dl');e.textContent=R.L.tut||R.L.pond?t.replace(/ \+\d+.*/,''):t;e.className='on'+(bad?' bad':'');dT=1.5}
 let sayT=0;function say(t,s){$('msg').textContent=t;$('msg').classList.add('on');sayT=s}
-let page=0,atR=-1;/* page: -1 the map, or a river */
-function menu(to=-1){if(S.mode==='pause'){recSave('quit');logRun()}rec=null;recUI();applyTune(false);page=to;const lv=to>=0&&CIRC[to].runs?CIRC[to].runs[1]:1;if(atR!==lv||S.mode!=='menu'){S={mode:'menu',lv:0,t:0,n:0,tip:99,cx:null};R=build(LV[lv]);atR=lv;const x=LV[lv].wall?26:27;put(x,R.c(x)-1.8,.35);foam=[]}
- for(const p of['hud','end','pause','log'])$(p).hidden=true;$('menu').hidden=to>=0;$('river').hidden=to<0;to<0?mapUI():riverUI()}
-function mapUI(){const q=c=>c.pin,line=CIRC.map((c,i)=>(i?'L':'M')+q(c)).join('');
+let page=0,atR=-1,smooth=false;/* page: a river, or HOME, MAP, LEARN, OPTS */
+const HOME=-2,MAP=-1,LEARN=-3,OPTS=-4;
+function menu(to=HOME){if(S.mode==='pause'){recSave('quit');logRun()}rec=null;recUI();applyTune(false);page=to;const lv=to>=0&&CIRC[to].runs?CIRC[to].runs[1]:1;if(atR!==lv||S.mode!=='menu'){S={mode:'menu',lv:0,t:0,n:0,tip:99,cx:null};R=build(LV[lv]);atR=lv;/* the paddler waits in the eddy behind a rock on the left bank */const k=R.eddies.find(k=>k.bank&&k.y<R.c(k.x)&&k.x>20)||R.eddies[0],x=k.x+k.R+2.3;S.ey=k;put(x,k.y+k.s*(x-k.x)+k.R*.38,PI+.25);foam=[]}
+ for(const p of['hud','end','pause','log'])$(p).hidden=true;$('menu').hidden=to!==HOME;$('circ').hidden=to!==MAP;$('learn').hidden=to!==LEARN;$('opts').hidden=to!==OPTS;$('river').hidden=to<0;to===HOME?homeUI():to===MAP?mapUI():to===OPTS?optUI():to===LEARN?0:riverUI()}
+function homeUI(){let seen=false;try{seen=localStorage.eddyTut==='1'}catch(e){}$('hL').classList.toggle('new',!seen);$('hC').classList.toggle('new',seen);$('fsn').hidden=!(ownDb&&!navigator.standalone&&!matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&matchMedia('(pointer:coarse)').matches)}
+function optUI(){$('oS').lastChild.textContent=mute?'Off':'On';recUI();$('lgC').hidden=!ownDb||!FB;$('lgS').hidden=!ownDb||!keptN()||(FB&&!waiting().length);$('lgS').textContent='Send runs ('+(FB?waiting().length:keptN())+')'}
+function mapUI(){const q=c=>c.pin,line=CIRC.map((c,i)=>{const b=q(c);if(!i)return'M'+b;const a=q(CIRC[i-1]),dx=b[0]-a[0],dy=b[1]-a[1],k=i===5?.17:dx>0?-.20:.20;return`Q${((a[0]+b[0])/2-dy*k|0)} ${((a[1]+b[1])/2+dx*k|0)} ${b}`}).join('');
  $('map').innerHTML=`<svg viewBox="20 0 930 596" aria-hidden="true"><path d="${USA[0]}" fill="#6b3f1e" stroke="#f6e6c4" stroke-width="4" stroke-linejoin="round"/><path d="${USA[1]}" fill="none" stroke="#2a160c" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/><path d="${line}" fill="none" stroke="#19c3c0" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/></svg>`+
   CIRC.map((c,i)=>{const o=c.runs&&riverOpen(i),d=c.fin&&won(c.fin);return`<button class="pin ${c.lab}${o?' open':''}${d?' done':''}" data-i="${i}" style="left:${(c.pin[0]-20)/9.3}%;top:${c.pin[1]/5.96}%" aria-label="${c.name}, ${c.place}"><b>${i+1}</b><span>${c.name}</span></button>`}).join('');
- let seen=false;try{seen=localStorage.eddyTut==='1'}catch(e){}$('lvT').classList.toggle('new',!seen);{const f=ownDb&&!navigator.standalone&&!matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&matchMedia('(pointer:coarse)').matches;$('fsn').hidden=!f;$('mn').style.minHeight=f?'48px':''}$('mn').textContent='Six rivers. Medal your way down each one to reach the next.'}
+ $('mn').textContent='Six rivers. Medal your way down each one to reach the next.'}
 $('map').onclick=e=>{const b=e.target.closest('.pin');if(!b)return;const i=+b.dataset.i,c=CIRC[i];if(c.runs&&riverOpen(i))menu(i);else $('mn').textContent=c.runs?`${c.name}, ${c.place}. Opens with a medal in the ${CIRC[i-1].name} final.`:`${c.name}, ${c.place}. Not built yet.`};
 function riverUI(){const c=CIRC[page],lock='<svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 12V9a5 5 0 0 1 10 0v3" fill="none" stroke="#2a160c" stroke-width="2.500"/><rect x="5.500" y="11.500" width="15" height="11" rx="2.500" fill="#2a160c"/></svg>';
- $('rn').textContent=c.name;$('rp').textContent=c.place+(c.early&&!won(CIRC[page-1].fin??-1)?', stop '+(page+1)+', open early':', stop '+(page+1));
- $('lvs').innerHTML=c.runs.concat(c.fin).map(i=>{const l=LV[i],b=best[i],o=!l.final||finOpen(c),left=c.runs.filter(j=>!won(j)).length;return`<button class="lv${l.final?' fin':''}" data-i="${i}"${o?'':' disabled'}><span>${l.final?'Final: ':''}${l.name}<small>${o?l.cls+', '+l.gates.length+' gates':`Medal in ${left===3?'all 3 runs':left===1?'1 more run':left+' more runs'} to open`}</small></span><span class="tb">${b?fmt(b.t)+'<small>best</small>':o?fmt(l.med[0])+'<small>gold</small>':''}</span>${o?coin(log.k[i]??-1,30):lock}</button>`}).join('')}
+ $('rn').textContent=c.name+' River';$('rp').textContent=c.town+' – Stop '+(page+1)+(c.early&&!won(CIRC[page-1].fin??-1)?' (open early)':'');
+ $('lvs').innerHTML=c.runs.concat(c.fin).map(i=>{const l=LV[i],b=best[i],o=!l.final||finOpen(c),left=c.runs.filter(j=>!won(j)).length;return`<button class="lv${l.final?' fin':''}" data-i="${i}"${o?'':' disabled'}><span>${l.final?'Final: ':''}${l.name}<small>${o?l.cls:`Medal in ${left===3?'all 3 runs':left===1?'1 more run':left+' more runs'} to open`}</small></span><span class="tb">${b?fmt(b.t)+'<small>best</small>':o?fmt(l.med[2])+'<small>for bronze</small>':''}</span>${o?coin(log.k[i]??-1,30):lock}</button>`}).join('')}
 $('lvs').onclick=e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)start(+b.dataset.i)};
 function logUI(){$('lgs').innerHTML=CIRC.filter((c,i)=>c.runs&&riverOpen(i)).map(c=>{const a=c.runs.concat(c.fin),fl=a.reduce((q,i)=>q+(log.f[i]||0),0),n=a.reduce((q,i)=>q+(log.n[i]||0),0),d=log.d[c.fin];
-  return`<div class="pg"><div class="ph"><b>${c.name}</b><small>${c.place}</small></div>${a.map(i=>`<div class="pl">${coin(log.k[i]??-1,22)}<span>${LV[i].name}</span><em>${best[i]?fmt(best[i].t):'–'}</em></div>`).join('')}<div class="pf">${n} ${n===1?'run':'runs'} finished, ${fl} ${fl===1?'flip':'flips'}</div>${d?`<div class="stamp">Finished<b>${new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</b></div>`:''}</div>`}).join('');$('lgC').hidden=!ownDb||!FB;$('lgS').hidden=!ownDb||!keptN()||(FB&&!waiting().length);$('lgS').textContent='Send runs ('+(FB?waiting().length:keptN())+')';$('log').hidden=false}
-function start(i){if(S.mode==='pause'||S.mode==='run'){recSave('restarted');logRun()}atR=-1;audio();applyTune(LV[i].pond||tunAll);R=build(LV[i]);look=false;$('bL').classList.remove('on');S={mode:'run',go:false,lv:i,t:0,pen:0,next:0,sp:[],gp:[],flips:0,swims:0,n:0,tip:0,save:null,cx:null};put(0,R.c(0),R.dc(0));foam=[];drops=[];mist=[];trail=[];rings=[];ring=null;inp=[side(),side()];for(const p of['menu','river','log','mov','end','pause','roll'])$(p).hidden=true;$('hud').hidden=false;$('msg').classList.remove('on');$('dl').className='';recNew(i);const L=R.L,sp=L.tut||L.pond;S.go=!!sp;$('tm').hidden=$('pn').hidden=!!sp;$('bT').hidden=!L.pond;S.c={alt:0,full:0,bk:0};S.rope=L.rope||0;S.ls=-1;$('les').hidden=true;if(sp)B.vx=0;if(L.tut)lesson(0);else say(L.pond?'Play here. Tap Tune to change how the boat handles':'Tap left or right to start the clock',L.pond?5:99)}
-function finish(){if(S.mode!=='run')return;if(R.L.pond){const y=clamp(B.y,-6,6);B.x-=R.len+4;B.y=y;B.in=null;S.next=0;S.cx=null;for(const q of R.gates){q.st='';q.tc=false;q.hit=0}return}$('stars').hidden=!!R.L.tut;[0,1].forEach(recLift);S.mode='end';$('sv').textContent=rec?'Saving run…':'';$('fb').hidden=!rec;for(const b of $('fb').querySelectorAll('.on'))b.classList.remove('on');recSave('finished');$('roll').hidden=true;$('hud').hidden=true;$('end').hidden=false;[0,1].forEach(letgo);snd('catch');
+  return`<div class="pg"><div class="ph"><b>${c.name}</b><small>${c.place}</small></div>${a.map(i=>`<div class="pl">${coin(log.k[i]??-1,22)}<span>${LV[i].name}</span><em>${best[i]?fmt(best[i].t):'–'}</em></div>`).join('')}<div class="pf">${n} ${n===1?'run':'runs'} finished, ${fl} ${fl===1?'flip':'flips'}</div>${d?`<div class="stamp">Finished<b>${new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</b></div>`:''}</div>`}).join('');$('log').hidden=false}
+function start(i){if(S.mode==='pause'||S.mode==='run'){recSave('restarted');logRun()}if(ql&&smooth){ql--;tried=0;fit()}smooth=false;atR=-1;audio();applyTune(LV[i].pond||tunAll);R=build(LV[i]);look=false;$('bL').classList.remove('on');S={mode:'run',go:false,lv:i,t:0,pen:0,next:0,sp:[],gp:[],flips:0,swims:0,n:0,tip:0,save:null,cx:null};put(0,R.c(0),R.dc(0));foam=[];drops=[];mist=[];trail=[];rings=[];ring=null;inp=[side(),side()];for(const p of['menu','circ','learn','opts','river','log','mov','end','pause','roll'])$(p).hidden=true;$('hud').hidden=false;$('msg').classList.remove('on');$('dl').className='';recNew(i);const L=R.L,sp=L.tut||L.pond;S.go=!!sp;$('tm').hidden=$('pn').hidden=!!sp;$('bT').hidden=!L.pond;S.c={alt:0,full:0,bk:0};S.rope=L.rope||0;S.ls=-1;$('les').hidden=true;if(sp)B.vx=0;if(L.tut)lesson(0);else say(L.pond?'Play here. Tap Tune to change how the boat handles':'Tap left or right to start the clock',L.pond?5:99)}
+function finish(){if(S.mode!=='run')return;if(R.L.pond){const y=clamp(B.y,-6,6);B.x-=R.len+4;B.y=y;B.in=null;S.next=0;S.cx=null;for(const q of R.gates){q.st='';q.tc=false;q.hit=0}return}smooth=rec?rec.s22/max(1,rec.fr)<.06:false;$('stars').hidden=!!R.L.tut;[0,1].forEach(recLift);S.mode='end';$('sv').textContent=rec?'Saving run…':'';$('fb').hidden=!rec;for(const b of $('fb').querySelectorAll('.on'))b.classList.remove('on');recSave('finished');$('roll').hidden=true;$('hud').hidden=true;$('end').hidden=false;[0,1].forEach(letgo);snd('catch');
  const L=R.L,b=best[S.lv],tt=f2(S.t+S.pen),pb=!b||tt<b.t,k=medal(L,tt);for(const q of R.gates)if(!q.st)q.st='miss';
  if(R.L.tut){try{localStorage.eddyTut='1'}catch(e){}$('eh').textContent='You’re ready';$('es').textContent='Root Beer Riffle is next. Same strokes, faster water.';$('ew').hidden=true;$('eR').textContent='Do it again';$('eN').textContent='Root Beer Riffle';$('eN').hidden=false;$('fb').hidden=true;return}$('eR').textContent='Run it again';$('eR').className='';$('eN').className='q';
  if(!tunAll){const c=CIRC[riverOf(S.lv)],was=finOpen(c),had=won(S.lv);log.n[S.lv]=(log.n[S.lv]||0)+1;if(k>=0)log.k[S.lv]=min(log.k[S.lv]??9,k);S.news='';if(L.final&&k>=0&&!had){log.d[S.lv]=new Date().toISOString();S.news=`${c.name} finished. It’s stamped in your logbook`}else if(!was&&finOpen(c))S.news='The final is open: '+LV[c.fin].name;logRun()}
@@ -835,9 +843,9 @@ function pause(p){if(p&&S.mode==='run'){S.mode='pause';$('pause').hidden=false;r
 {const b=$('bL'),f=v=>e=>{if(look!==v)ev('look',v?1:0);look=v;b.classList.toggle('on',v)};b.addEventListener('pointerdown',f(true));for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,f(false))}
 $('bP').onclick=()=>pause(1);$('bT').onclick=()=>tuneOpen(true);$('tC').onclick=()=>tuneOpen(false);
 $('tR').onclick=()=>{tun={};pondFl=0;saveTun();tuneUI()};$('tA').onclick=()=>{tunAll=!tunAll;saveTun();tuneUI()};
-$('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;if(k==='fl')pondFl=clamp(+(pondFl+d*.25).toFixed(2),0,3);else{const v=clamp((tun[k]??100)+d*10,k==='shake'?0:30,300);if(v===100)delete tun[k];else tun[k]=v}saveTun();tuneUI()};$('pG').onclick=()=>pause(0);$('pR').onclick=()=>start(S.lv);$('pM').onclick=$('eM').onclick=()=>menu(riverOf(S.lv));$('lvT').onclick=()=>start(tutI);$('lvP').onclick=()=>start(pondI);$('lvL').onclick=logUI;$('lgS').onclick=sendRuns;let mvK=false;$('lgC').onclick=()=>{mvK=true;$('mvh').textContent='Run code';$('mvt').value=pc;$('mvp').textContent='Send this code to Claude once, so it can read your runs. Anyone who has it can read them too.';$('mvL').hidden=true;$('mov').hidden=false};$('lgM').onclick=()=>{mvK=false;$('mvh').textContent='Move progress';$('mvL').hidden=false;$('mvt').value=code();$('mvp').textContent='Copy this code, then paste it into the other copy of the game. Or paste a code here and load it.';$('mov').hidden=false};$('mvX').onclick=()=>{$('mvt').blur();$('mov').hidden=true;logUI()};
+$('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;if(k==='fl')pondFl=clamp(+(pondFl+d*.25).toFixed(2),0,3);else{const v=clamp((tun[k]??100)+d*10,k==='shake'?0:30,300);if(v===100)delete tun[k];else tun[k]=v}saveTun();tuneUI()};$('pG').onclick=()=>pause(0);$('pR').onclick=()=>start(S.lv);$('pM').onclick=$('eM').onclick=()=>menu(R.L.tut||R.L.pond?LEARN:riverOf(S.lv));$('hC').onclick=()=>menu(MAP);$('hL').onclick=()=>menu(LEARN);$('hO').onclick=()=>menu(OPTS);for(const b of document.querySelectorAll('.home'))b.onclick=()=>menu();$('oS').onclick=()=>{$('bS').onclick();optUI()};$('lvT').onclick=()=>start(tutI);$('lvP').onclick=()=>start(pondI);$('lvL').onclick=logUI;$('lgS').onclick=sendRuns;let mvK=false;$('lgC').onclick=()=>{mvK=true;$('mvh').textContent='Run code';$('mvt').value=pc;$('mvp').textContent='Send this code to Claude once, so it can read your runs. Anyone who has it can read them too.';$('mvL').hidden=true;$('mov').hidden=false};$('lgM').onclick=()=>{mvK=false;$('mvh').textContent='Move progress';$('mvL').hidden=false;$('mvt').value=code();$('mvp').textContent='Copy this code, then paste it into the other copy of the game. Or paste a code here and load it.';$('mov').hidden=false};$('mvX').onclick=()=>{$('mvt').blur();$('mov').hidden=true;optUI()};
 $('mvC').onclick=async()=>{const t=$('mvt');t.value=mvK?pc:code();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,1e6);try{ok=document.execCommand('copy')}catch(e){}}$('mvp').textContent=ok?(mvK?'Copied. Paste it into your chat with Claude.':'Copied. Paste it into the other copy of the game.'):'Select the code and copy it by hand.'};
-$('mvL').onclick=()=>{$('mvp').textContent=takeCode($('mvt').value)?'Loaded. The better of the two is kept for each run.':'That code didn’t work. Copy all of it and try again.'};$('lgX').onclick=()=>{$('log').hidden=true};$('rB').onclick=()=>menu();$('eR').onclick=()=>start(S.lv);$('eN').onclick=()=>start(R.L.tut?0:S.nx);
+$('mvL').onclick=()=>{$('mvp').textContent=takeCode($('mvt').value)?'Loaded. The better of the two is kept for each run.':'That code didn’t work. Copy all of it and try again.'};$('lgX').onclick=()=>{$('log').hidden=true};$('rB').onclick=()=>menu(MAP);$('eR').onclick=()=>start(S.lv);$('eN').onclick=()=>start(R.L.tut?0:S.nx);
 $('bG').onclick=()=>start(S.lv);$('bS').onclick=()=>{mute=!mute;audio();if(A)A.o.gain.value=mute?0:.8;try{localStorage.eddyMute=mute?'1':'0'}catch(e){}soundIcon()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause(1);A?.c.suspend?.()}else if(A)A.c.resume?.()});
 
@@ -865,7 +873,7 @@ addEventListener('resize',fit);
 /* ---------- LOOP ---------- */
 let last=0,sdt=1/60,slow=0,cool=2,tried=0,capped=false;const STEP=1/120;
 function tick(dt){if(S.mode==='run'&&S.go&&!tunOpen){const n=max(1,Math.ceil(dt/STEP-.05));for(let i=0;i<n&&S.mode==='run';i++)step(dt/n)}
- else if(S.mode==='menu'){B.vx=B.vy=0;B.bob=.3;B.a=.35+.06*sin(clock*1.3)}
+ else if(S.mode==='menu'){B.vx=B.vy=0;B.bob=.08;B.a=PI+.25+.05*sin(clock*.7)}
  if(S.mode!=='pause'){foamStep(dt,V);sprayStep(dt)}draw(S.mode==='pause'?0:dt);
  if(S.mode==='run'){if(dT>0&&(dT-=dt)<=0)$('dl').className='';if(sayT>0&&(sayT-=dt)<=0)$('msg').classList.remove('on');$('bal').firstChild.style.transform=`scaleX(${B.bal})`;$('bal').firstChild.style.background=B.bal<.35?'#ff6a2b':'#19c3c0';
   const e=S.rope?`Lesson ${S.ls+1} of ${LES.length}`:R.L.pond?pondRead():`Gate ${min(S.next+1,R.gates.length)}/${R.gates.length}`,t=fmt(S.t),pn=S.pen?'+'+S.pen:'';if($('pn').textContent!==pn)$('pn').textContent=pn;if($('ed').textContent!==e)$('ed').textContent=e;if($('tm').textContent!==t)$('tm').textContent=t;const tn=S.mode==='run'&&B.up&&(abs(cam.off)>.8||look);if($('bL').hidden===tn){$('bL').hidden=!tn;if(tn&&S.lv===0&&!S.lk){S.lk=1;say('Teal arrows point downstream. Hold the button to look that way',4.5)}}if(tn)$('bL').firstChild.style.transform=`rotate(${-cam.off}rad)`;
@@ -877,7 +885,7 @@ function loop(t){const dt=min(.05,(t-last)/1000||0);last=t;
  if(!window.__hold){const t0=performance.now();tick(sdt);if(S.mode==='run'&&S.go){recTick(dt);if(rec)rec.js+=performance.now()-t0}}requestAnimationFrame(loop)}
 {const c=mk(180,180),q=c.getContext('2d');q.fillStyle='#4a2612';q.fillRect(0,0,180,180);q.strokeStyle='#f6e6c4';q.lineWidth=13;q.lineCap='round';q.beginPath();for(let a=0;a<13;a+=.1)q.lineTo(90+cos(a)*(8+a*4.600),90+sin(a)*(8+a*4.600));q.stroke();q.fillStyle='#19c3c0';q.beginPath();q.ellipse(128,52,38,13,-.7,0,7);q.fill();const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL();if(!document.querySelector('link[rel=apple-touch-icon]'))document.head.append(l)}
 window.__eddy={vee,lesson,tuneOpen,get T(){return T},recTick,get pad(){return pad},get cam(){return cam},set look(v){look=v},press,letgo,met,get B(){return B},get S(){return S},get R(){return R},get inp(){return inp},start,step,tick,wake,flow,tapRoll,mark};
-soundIcon();fit();menu();requestAnimationFrame(loop);
+$('vv').textContent='v'+VER;soundIcon();fit();menu();requestAnimationFrame(loop);
 }
 </script>
 </body>
