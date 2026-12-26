@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eddy Out</title>
+<meta name="eddy:firebase" content="whitewater-game">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="theme-color" content="#2a160c">
+<meta name="claude:search" content="Eddy Out is a landscape whitewater kayak slalom game for a phone. The player taps left and right in turn to paddle, weaves through numbered green-and-white gates, and races the clock and a ghost of their best run. The view sits above and behind the boat on a dark northwoods river with granite boulders and golden autumn trees. Three rapids with medal times; touched or missed gates add seconds.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Eddy Out">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff3d9;--deep:#2a160c;--foam:#f6e6c4;--boat:#19c3c0;--flag:#ff6a2b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);overscroll-behavior:none}
+body{color:var(--ink);font:500 16px/1.35 "Baloo 2",ui-rounded,system-ui,sans-serif;position:fixed;inset:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#stage{position:absolute;overflow:hidden;touch-action:none;
+ --l:max(18px,env(safe-area-inset-left,0px));--r:max(18px,env(safe-area-inset-right,0px));--t:max(10px,env(safe-area-inset-top,0px));--b:max(12px,env(safe-area-inset-bottom,0px))}
+#stage.rot{--l:max(18px,env(safe-area-inset-top,0px));--r:max(18px,env(safe-area-inset-bottom,0px));--t:max(10px,env(safe-area-inset-right,0px));--b:max(12px,env(safe-area-inset-left,0px))}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--boat);outline-offset:2px}
+[hidden]{display:none!important}
+#hud{position:absolute;inset:0;pointer-events:none}
+#top{position:absolute;top:var(--t);left:var(--l);right:var(--r);display:flex;align-items:center;gap:14px;font-weight:800;font-size:18px;text-shadow:0 1px 3px #1a0c05,0 0 8px #1a0c05}
+#bal{position:relative;width:112px;height:24px;border-radius:12px;flex:none;background:#1a0c05b0;overflow:hidden;border:2px solid #1a0c05}
+#bal span{position:absolute;inset:0;text-align:center;font-size:14px;line-height:21px;color:#fff;text-shadow:0 1px 2px #04282a,0 0 3px #04282a}#tm{font-size:24px;font-variant-numeric:tabular-nums;min-width:74px}#pn{color:#ffb38a}
+#les{position:absolute;left:50%;top:calc(var(--t) + 40px);transform:translateX(-50%);width:max-content;max-width:min(480px,66%);text-align:center;text-wrap:balance;font-weight:800;font-size:21px;line-height:1.15;padding:9px 20px;border-radius:16px;background:#fff3d9;color:#1a0c05}#les.ok{background:#7dffa0}
+#dl{position:absolute;left:50%;top:calc(var(--t) + 48px);transform:translateX(-50%);font-weight:800;font-size:28px;line-height:1.1;white-space:nowrap;color:#7dffa0;text-shadow:0 2px 4px #06130c,0 0 10px #06130c;opacity:0;transition:opacity .2s}#dl.on{opacity:1}#dl.bad{color:#ff9d72}
+#bal i{display:block;height:100%;width:100%;background:var(--boat);transform-origin:left;border-radius:6px}
+#top .sp{flex:1}
+#btm{position:absolute;left:50%;bottom:var(--b);transform:translateX(-50%);display:flex;gap:12px;align-items:center}#btm button{flex:none}#top .pill{width:auto;border-radius:22px;padding:0 20px;font-weight:800;font-size:17px;background:#0b6f72}
+#top button,#btm button{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:#1a0c05c0;display:grid;place-items:center}
+#top #bL{width:auto;height:46px;border-radius:23px;padding:0 18px 0 12px;display:flex;align-items:center;gap:9px;background:#0b6f72;font-size:16px;line-height:1.05;text-align:left;text-shadow:none}#bL small{display:block;font-size:13px;font-weight:600}#bL svg{flex:none}#bL.on{background:#19c3c0;color:#1a0c05}
+#rd{width:12px;height:12px;border-radius:50%;background:#ff4b3a;border:2px solid #1a0c05;margin-right:-6px;flex:none}
+#bR{position:absolute;right:var(--r);bottom:var(--b);min-height:44px;padding:4px 16px 4px 14px;border-radius:22px;background:#1a0c05d8;font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px}#bR i{width:12px;height:12px;border-radius:50%;background:#8a7a6a}#bR.on i{background:#ff4b3a}
+.fq{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:6px;font-weight:600;font-size:15px}.fq>span{width:62px;text-align:right}.fq button{min-height:44px;min-width:104px;padding:2px 12px;border-radius:12px;background:#5a3420;font-size:15px;font-weight:600}.fq button.on{background:#19c3c0;color:#1a0c05}#sv{font-size:14px;margin-top:3px;min-height:19px}
+#msg{width:320px;text-align:center;font-weight:600;font-size:17px;line-height:1.2;padding:7px 14px;border-radius:14px;background:#2a160ce0;opacity:0;transition:opacity .25s;text-wrap:balance}
+#msg.on{opacity:1}
+#roll{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:min(380px,56%);text-align:center;background:#2a160cee;border-radius:18px;padding:12px 18px 16px}
+#roll b{font-size:24px;font-weight:800;line-height:1.1;display:block}
+#bar{position:relative;height:26px;border-radius:13px;background:#120803;margin-top:8px;overflow:hidden}
+#bar .z{position:absolute;top:0;bottom:0;left:39%;width:22%;background:var(--boat)}
+#bar .m{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--ink);border-radius:4px}
+.panel{position:absolute;inset:0;display:flex;padding:var(--t) var(--r) var(--b) var(--l)}
+#menu{background:#2a160ce6;align-items:center;gap:18px}#mL{flex:none;width:min(300px,36%)}#mR{flex:1;height:100%;display:flex;align-items:center;justify-content:center}
+#map{position:relative;aspect-ratio:930/596;width:min(100%,calc((var(--sh) - 40px)*1.56))}#map svg{position:absolute;inset:0;width:100%;height:100%}
+h3{margin:2px 0 0;font-size:24px;font-weight:800;line-height:1.1;color:#5ff0ea}#mn{min-height:66px;line-height:1.35}
+#menu>#mL>button{width:100%;min-height:46px;border-radius:14px;background:#0b6f72;font-weight:800;font-size:17px}#menu>#mL>button.new{background:#19c3c0;color:var(--deep)}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;background:none;display:grid;place-items:center}.pin b{width:32px;height:32px;border-radius:50%;background:#2a160c;border:2.500px solid #b99b78;color:#e5cfae;display:grid;place-items:center;font-size:17px;font-weight:800;line-height:1}
+.pin.open b{background:#19c3c0;border-color:#fff3d9;color:#1a0c05;width:38px;height:38px;font-size:20px}.pin.done b{background:#ffc93a}
+.pin span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;line-height:1;text-shadow:0 0 3px #2a160c,0 0 3px #2a160c,0 1px 4px #2a160c}.pin.t span{bottom:43px}.pin.b span{top:43px}.pin.open span{font-size:16px;font-weight:800}
+#river{background:linear-gradient(90deg,#2a160cf5 0,#2a160ce8 42%,#2a160c00 64%);align-items:center}#river>div{width:min(420px,56%)}
+.rh{display:flex;gap:12px;align-items:center}.rh button{flex:none;width:46px;height:46px;border-radius:50%;background:#0b6f72;display:grid;place-items:center;padding:0}.rh b{display:block;font-size:30px;font-weight:800;line-height:1}.rh small{font-size:15px;font-weight:600}
+.lv.fin{background:#ffe08a}.lv:disabled{background:#c9b28c;cursor:default}
+#log{background:#2a160cf7;flex-direction:column;gap:10px}#lgs{flex:1;min-height:0;display:flex;gap:14px;overflow:auto;touch-action:pan-x pan-y;align-items:flex-start}
+.pg{position:relative;flex:1 0 300px;max-width:400px;background:var(--foam);color:var(--deep);border-radius:14px;padding:10px 16px 12px}.ph{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}.ph b{font-size:22px;font-weight:800;line-height:1.1}.ph small{font-size:14px;font-weight:600}
+.pl{display:flex;align-items:center;gap:9px;min-height:31px;font-weight:700;font-size:16px}.pl svg{flex:none}.pl span{flex:1}.pl em{font-style:normal;font-variant-numeric:tabular-nums}.pf{font-size:14px;font-weight:600;margin-top:4px}
+.stamp{position:absolute;right:12px;top:4px;transform:rotate(-7deg);border:3px solid #b5341f;color:#b5341f;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:800;line-height:1.1;text-align:center}.stamp b{display:block;font-size:15px}
+#mov{background:#2a160cf7;align-items:center;justify-content:center;text-align:center}#mov>div{width:min(560px,100%)}#mvt{width:100%;height:92px;border:0;border-radius:12px;background:#120803;color:var(--ink);padding:10px;font:500 16px/1.3 "Baloo 2",system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text;touch-action:auto;margin-bottom:10px;word-break:break-all}
+.gw{flex:1}.rh .lb{width:auto;height:46px;border-radius:14px;padding:0 16px;font-weight:800;font-size:16px}#fsn{margin:-8px 0 10px;font-size:14px;font-weight:600;line-height:1.25;color:#5ff0ea}
+#ew{font-weight:800;font-size:19px;color:#7dffa0;margin:0 0 6px}
+h1{font-size:clamp(44px,15vh,68px);font-weight:800;line-height:.95;margin:0}
+.rot h1{font-size:clamp(44px,15vw,64px)}
+p{margin:6px 0 12px}
+.two{display:flex;gap:8px;margin-top:8px}.two button{flex:1;min-height:46px;border-radius:14px;background:#0b6f72;font-weight:800;font-size:17px}.two button.new{background:#19c3c0;color:var(--deep)}
+.lv{display:flex;align-items:center;width:100%;min-height:52px;margin-top:7px;padding:4px 16px;border-radius:14px;background:var(--foam);color:var(--deep);text-align:left;gap:10px;font-weight:800;font-size:18px;line-height:1.15}
+.lv small{display:block;font-size:14px;font-weight:600}
+.lv span{flex:1}.lv .tb{flex:none;text-align:right;font-variant-numeric:tabular-nums}.lv svg{flex:none}
+.lv:active{background:#fff}
+#end,#pause{background:#2a160cd8;align-items:center;justify-content:center;text-align:center}
+h2{font-size:34px;font-weight:800;line-height:1.05;margin:0 0 4px}
+#es{margin-bottom:5px}#stars{display:flex;gap:22px;justify-content:center;margin:4px 0 8px;font-weight:600}
+#stars .no{opacity:.6}#stars .no circle{stroke:#fff3d9}#stars div{display:flex;align-items:center;gap:7px}#stars svg{flex:none}
+#tune{background:#2a160cf2;align-items:center;justify-content:center}#tune>div{width:100%;max-width:860px}.th{display:flex;gap:10px;align-items:center;margin-bottom:4px}.th b{flex:1;font-size:22px;font-weight:800}.th button{min-height:44px;padding:0 16px;border-radius:14px;background:#6b3f1e;font-weight:700;font-size:16px}.th button.on,#tC{background:#19c3c0!important;color:#1a0c05}
+#tg{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.tr{display:flex;align-items:center;min-height:45px;border-top:1px solid #6b3f1e;font-size:16px;font-weight:600;line-height:1.1}.tr span{flex:1}.tr b{width:70px;text-align:center;font-variant-numeric:tabular-nums}.tr.ch b{color:#5ff0ea}.tr button{width:44px;height:44px;border-radius:12px;background:#5a3420;font-weight:800;font-size:24px;line-height:1;margin:1px 0}
+.row{display:flex;gap:12px;justify-content:center}
+.row button{min-height:50px;padding:4px 24px;border-radius:14px;background:var(--foam);color:var(--deep);font-weight:800;font-size:18px}
+.row button.q{background:#6b3f1e;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){#msg{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <canvas id="gl"></canvas><canvas id="cv"></canvas>
+ <div id="hud" hidden>
+  <div id="top">
+   <div id="bal"><i></i><span>Balance</span></div>
+   <i id="rd" hidden role="img" aria-label="Recording this run"></i><span id="ed"></span><span id="tm"></span><span id="pn"></span><span class="sp"></span><button id="bT" class="pill" hidden>Tune</button>
+   <button id="bL" hidden aria-label="Hold to look downstream"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l8 10h-5v9H9v-9H4z" fill="currentColor"/></svg><span>Downstream<small>Hold to look</small></span></button>
+  </div>
+  <div id="btm">
+   <button id="bG" aria-label="Restart run"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 8A7.200 7.200 0 1 0 18 12.500M18 3.500V8.300H13.200"/></svg></button>
+   <div id="msg" role="status"></div>
+   <button id="bP" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><rect x="3" y="2" width="4.5" height="14" rx="1.5"/><rect x="10.5" y="2" width="4.5" height="14" rx="1.5"/></svg></button>
+  </div>
+  <div id="les" hidden></div>
+  <div id="dl"></div>
+
+  <div id="roll" hidden><b>You flipped!</b><span id="rt">Tap when the marker is in the blue</span><div id="bar"><div class="z"></div><div class="m"></div></div></div>
+ </div>
+ <div class="panel" id="menu"><div id="mL"><h1>Eddy Out</h1><h3>The Circuit</h3><p id="mn"></p><p id="fsn" hidden>For full screen, use Share, then Add to Home Screen</p><button id="lvT">Learn to paddle</button><div class="two"><button id="lvP">Test pond</button><button id="lvL">Logbook</button></div></div><div id="mR"><div id="map"></div></div>
+<button id="bR" hidden><i></i><span></span></button></div>
+ <div class="panel" id="river" hidden><div><div class="rh"><button id="rB" aria-label="Back to the map"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b id="rn"></b><small id="rp"></small></div></div><div id="lvs"></div></div></div>
+ <div class="panel" id="log" hidden><div class="rh"><button id="lgX" aria-label="Close the logbook"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gw"><b>Logbook</b></div><button class="lb" id="lgC" hidden>Run code</button><button class="lb" id="lgS" hidden></button><button class="lb" id="lgM">Move progress</button></div><div id="lgs"></div></div>
+ <div class="panel" id="mov" hidden><div><h2 id="mvh">Move progress</h2><p id="mvp">Copy this code, then paste it into the other copy of the game. Or paste a code here and load it.</p><textarea id="mvt" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Progress code"></textarea><div class="row"><button class="q" id="mvX">Close</button><button class="q" id="mvC">Copy</button><button id="mvL">Load</button></div></div></div>
+ <div class="panel" id="tune" hidden><div><div class="th"><b>Tune the boat</b><button id="tA"></button><button id="tR">Reset all</button><button id="tC">Try it</button></div><div id="tg"></div></div></div>
+ <div class="panel" id="end" hidden><div><h2 id="eh"></h2><div id="es"></div><div id="ew" hidden></div><div id="stars"></div><div class="row"><button class="q" id="eM">Rapids</button><button id="eR">Run it again</button><button class="q" id="eN">Next rapid</button></div><div id="fb" hidden></div><div id="sv" role="status"></div></div></div>
+ <div class="panel" id="pause" hidden><div><h2>Paused</h2><p>Touch a pole: the gate counts, plus 2 seconds. Miss it: plus 10.</p><div class="row"><button class="q" id="bS" aria-label="Sound"></button><button class="q" id="pM">Rapids</button><button class="q" id="pR">Restart</button><button id="pG">Keep paddling</button></div></div></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),{sin,cos,abs,min,max,PI,hypot,floor,exp,random}=Math;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+/* ---------- TUNING: everything that shapes the feel (metres, seconds) ---------- */
+const T={
+ thrust:2.85,                 // peak pull of a full stroke
+ stroke:.5,tap:.13,          // seconds: a full stroke, and the least a quick tap gives
+ rest:.32,                   // strokes closer together than this lose power
+ turn:2.6,sweep:1.7,sweepPush:.9, // yaw per stroke; repeating a side turns more, drives less
+ rudTurn:1.7,rudDrag:.4,     // blade held in after the stroke (stern draw): keeps turning away from it, slows you a little
+ backPush:1.6,backTurn:3.4,backTime:.8, // press and push up
+ dragF:.26,dragF2:.115,dragS:2.6,  // hull drag: along (linear, squared), sideways
+ spinDrag:2.9,lineSpin:.72,               // how hard the water resists rotation, and how much an eddy line spins you
+ half:1.05,                  // hull half-length sampled for current
+ tipAt:1.4,tipRate:.75,     // sideways water speed that starts tipping, and how fast
+ brace:.3,                   // tipping left while a blade is in on the downstream side
+ recover:.22,
+ camH:9,camBack:9.6,pitch:33,fov:42,follow:26,shake:1,carry:.4   // camera: metres up, metres behind, degrees down, lens, degrees the bow may wander before the camera swings behind it
+};
+
+const T0={...T};let tun={},tunAll=false,tunOpen=false,pondFl=0;try{const q=JSON.parse(localStorage.eddyTune||'{}');tun=q.tun||{};tunAll=!!q.all;pondFl=+q.fl||0}catch(e){}
+/* ---------- RAPIDS ----------
+ bends: [start, length, degrees]  positive bends right
+ rocks: [x, n, radius, eddy?]  n is -1 (top bank) to 1 (bottom bank)
+ gates: [x, n]  snapped sideways to open water; w is gate width; med is gold, silver, bronze seconds
+ tongues: [x, n, half width, length]  a V of fast water, wide end upstream
+ waves: [x, n, width, crests]  holes: [x, n, half-width]                         */
+const LV=[
+ {name:'Root Beer Riffle',dif:0,cls:'Class I–II',U:2.6,rev:5,len:172,w:3.7,med:[38,44,54],gates:[[20,.3],[46,-.2],[68,-.45],[90,.35],[107,.22],[123,-.08],[141,-.1],[161,-.3]],seed:3,mx:.7,bends:[[12,40,50],[56,46,-88],[106,44,80],[152,40,-50]],
+  rocks:[[34,-1,2.6,1],[56,1,2.6,1],[76,-.1,1.6,1],[98,-1,2.7,1],[121,.68,1.5,1],[144,1,2.7,1]],
+  waves:[[62,-.1,3,4],[128,-.35,3,4]],tongues:[[51,-.22,2.3,6.8],[71,.42,1.9,7.4],[145,-.15,2,6.8]],holes:[],
+  tips:[[1,'Longer presses pull longer strokes. Same side twice turns you'],[11,'Go between the green poles. A touch counts, but costs 2 seconds'],[26,'A missed gate adds 10. Set up early for the next one'],[42,'A smooth, dark V is a tongue: the fastest, cleanest water. Ride it']]},
+ {name:'Boulder Alley',dif:1,cls:'Class II–III',U:2.8,rev:4,len:212,w:3.4,med:[50,59,75],gates:[[18,-.35],[37,.35],[57,-.3],[73,-.35],[91,0],[106,.1],[123,-.2],[139,.3],[156,.05],[178,.05],[204,-.3]],seed:11,mx:.8,bends:[[6,36,-58],[46,44,100],[92,40,-92],[134,44,100],[182,42,-70]],
+  rocks:[[30,1,2.6,1],[44,-.25,1.5,1],[52,.82,1.1],[64,-1,2.7,1],[74,.3,1.7,1],[92,1,2.6,1],[102,-.5,1.5,1],[108,.2,1],[115,.62,1.6,1],[134,-1,2.8,1],[143,-.42,.9],[150,.8,1.4,1],[178,1,2.7,1],[187,-.62,1]],
+  waves:[[36,.1,3,4],[112,-.2,2.8,5],[166,.3,3,5]],tongues:[[102,-.1,1.9,6.2],[121,-.5,1.7,7.4],[155,.15,2,6.8]],holes:[[128,.1,1.5]],
+  tips:[[1,'Faster water. Look one gate ahead'],[112,'That white pile is a hole. Go around it']]},
+ {name:'Three Ledges',dif:2,cls:'Class III–IV',U:2.95,rev:3,len:236,w:3.2,med:[53,64,80],gates:[[20,.35],[45,-.5],[63,-.25],[81,.4],[96,.35],[112,.5],[130,.05],[149,-.25],[172,.4],[192,.1],[208,.3],[224,-.3]],seed:29,mx:.8,bends:[[8,38,62],[50,46,-108],[100,42,100],[146,44,-105],[194,46,95]],
+  rocks:[[32,-1,2.8,1],[37,.3,1.5,1],[62,1,2.8,1],[76,-.35,1.6,1],[85,-.12,.9],[96,-1,2.8,1],[100,-.25,1.6,1],[124,1,2.9,1],[134,-.4,1.2],[142,.25,1.6,1],[156,-1,2.9,1],[165,-.32,1.5,1],[174,-.15,.9],[194,1,2.9,1],[205,-.62,1.4,1]],
+  waves:[[56,0,3.2,4],[118,0,3,5],[184,.1,3.2,6],[212,.2,3,5]],tongues:[[44,-.55,1.8,8.7],[106,.56,1.7,8.7],[173,.56,1.7,8.7],[205,.3,1.8,5]],holes:[[52,.35,2.6],[114,-.35,2.7],[181,-.35,2.8]],
+  tips:[[1,'Each ledge has one clean tongue. The gate above it shows the way'],[36,'Ledge ahead. Stay left'],[98,'Next ledge. Stay right'],[162,'Last one. Stay right']]},
+ // learn: a still pond, then moving water, then a class I riffle, all one river
+ {name:'Learn to paddle',cls:'',tut:true,U:1.75,Uref:2.1,len:218,w:4.2,rope:44,seed:5,mx:.5,med:[1,1,1],
+  h:x=>6.4+.35*sin(x*.11),prof:x=>.55*ss(46,72,x)+.45*ss(132,152,x),
+  gates:[[53,0],[78,.3],[98,-.3],[120,.25],[140,-.2],[168,.15],[196,-.1]],bends:[[68,34,28],[106,34,-44],[144,40,46]],
+  rocks:[[108,.35,1.4,1],[154,-1,2.4,1],[182,1,2.4,1]],waves:[[156,.1,3,4],[184,-.15,3,4]],tongues:[[145,.1,2.1,6.8]],holes:[],
+  tips:[[60,'Now the river carries you. Aim for where you want to be, early'],[82,'The arrow on each gate points to the next one'],[100,'Calm green water behind a rock is slow. Go around it'],[128,'Class I ahead. Meet the waves bow first'],[142,'That smooth, dark V is a tongue: the fastest line. Ride it'],[170,'On a bend, the current pushes you to the outside. Turn in early']]},
+ // the test pond: still or moving, for playing with the handling
+ {name:'Test pond',cls:'',pond:true,U:1,Uref:2.2,len:128,w:4,seed:8,mx:0,med:[1,1,1],h:x=>8.6,prof:x=>1,
+  gates:[[22,.25],[40,-.25],[84,.3],[104,-.3]],bends:[],rocks:[[60,0,1.7,1],[72,-1,2.4,1]],waves:[],tongues:[[86,.3,1.9,7.4]],holes:[],tips:[]},
+ // the Wolf's final: a piece of each run, then the falls, no longer than the runs themselves. The falls have one clean chute
+ {name:'Big Smokey Falls',dif:2,cls:'Class III–IV',final:true,U:2.85,rev:2,len:232,w:3.4,seed:17,mx:.8,med:[50,62,80],
+  bends:[[8,38,58],[50,44,-100],[100,44,100],[150,42,-80]],
+  gates:[[20,.3],[43,-.45],[63,-.2],[82,.3],[101,.1],[121,.45],[142,.05],[162,-.3],[182,.15],[205,-.3]],
+  rocks:[[33,-1,2.6,1],[73,-.45,1.5,1],[92,1,2.7,1],[110,-.5,1.4,1],[152,1,2.7,1],[172,.6,1.4,1],[193,1,2.6,1]],
+  waves:[[65,0,3,4],[146,.05,3,5],[184,0,3,4]],holes:[[51,.4,2.6],[129,-.35,2.7]],
+  tongues:[[43,-.5,1.8,8],[121,.5,1.7,8],[207,-.3,2.2,7]],ledges:[[214,1.7,-.3,1.9]],
+  tips:[[1,'A piece of each run, then the falls'],[30,'Ledge ahead. Stay left'],[106,'Ledge. Stay right'],[186,'Big Smokey Falls. Left of center, on the smooth V']]},
+ {name:'Maytag',dif:.7,cls:'Class II–III',th:'white',wall:3.4,U:2.6,len:196,w:3.5,seed:41,mx:.6,h:x=>5.5+.4*sin(x*.07+1),med:[47,56,70],
+  bends:[[8,34,-50],[62,40,85],[112,40,-85],[158,36,55]],gates:[[18,.25],[36,0],[60,-.3],[78,.3],[96,0],[118,.3],[137,0],[160,-.3],[182,.2]],
+  rocks:[[27,-1,2.2,1],[70,-1,2.3,1],[87,.55,1.3],[110,-.45,1.4,1],[128,1,2.3,1],[170,.5,1.4,1]],waves:[[64,.1,2.8,4],[172,-.15,2.8,4]],holes:[],tongues:[[80,-.2,1.8,6.5],[150,.1,1.8,6]],ledges:[[46,.8],[104,1],[145,1.1]],
+  tips:[[1,'White Salmon has drops across the whole river'],[22,'Drop ahead. Press as you reach the yellow band, and hold'],[52,'A long stroke over the edge is a boof. It carries you past the pile'],[92,'Next drop. Press on the yellow, and hold']]},
+ {name:'Stairstep',dif:1.3,cls:'Class III',th:'white',wall:3.6,U:2.75,len:222,w:3.3,seed:53,mx:.6,h:x=>5.4+.4*sin(x*.08+2),med:[49,59,76],
+  bends:[[6,36,60],[48,40,-85],[140,42,90],[184,36,-60]],gates:[[17,-.3],[35,.3],[54,0],[74,-.3],[92,0],[128,.1],[146,-.2],[166,.1],[184,0],[206,-.25]],
+  rocks:[[26,.55,1.3],[45,-1,2.2,1],[72,.5,1.4,1],[137,1,2.3,1],[156,-.4,1.4,1],[175,-1,2.2,1],[214,.5,1.3,1]],waves:[[40,.1,2.8,4],[148,0,2.8,4]],holes:[[84,-.6,1.4]],tongues:[[78,.2,1.8,5.5]],ledges:[[61,1],[99,.9],[111,1],[123,1.1],[192,1.3]],
+  tips:[[1,'One drop, then a staircase of three'],[84,'Stairs. Switch sides: one long stroke for each step'],[176,'One more drop']]},
+ {name:'Waterspout',dif:1.8,cls:'Class III–IV',th:'white',wall:3.8,U:2.85,len:240,w:3.2,seed:67,mx:.6,h:x=>5.3+.4*sin(x*.07),med:[58,69,88],
+  bends:[[8,36,-65],[50,42,100],[104,40,-95],[152,42,95],[200,34,-55]],gates:[[18,.25],[37,.15],[58,.3],[76,-.3],[94,0],[116,.35],[136,-.3],[155,0],[178,-.3],[196,.1],[222,.2]],
+  rocks:[[28,-.4,1.4,1],[52,-1,2.2,1],[67,.45,1.4,1],[85,1,2.3,1],[108,-.45,1.4,1],[126,.45,1.4,1],[146,-1,2.3,1],[170,.5,1.4,1],[186,-1,2.2,1],[214,-.5,1.3,1]],waves:[[60,-.1,2.8,5],[118,.1,2.8,5]],holes:[[72,.5,1.3],[132,.4,1.4]],tongues:[[142,-.2,1.7,6]],ledges:[[45,1.2],[101,1.3],[163,1.3],[204,1.5]],
+  tips:[[1,'Boulders and four drops. Line up straight before each one']]},
+ {name:'Husum Falls',dif:2,cls:'Class IV',final:true,th:'white',wall:3.8,U:2.85,rev:2,len:234,w:3.3,seed:73,mx:.6,h:x=>5.4+.4*sin(x*.06+1),med:[53,64,82],
+  bends:[[8,36,60],[56,42,-95],[136,44,90],[180,30,-40]],
+  gates:[[18,-.25],[37,0],[60,.3],[79,-.2],[97,0],[146,.05],[166,-.3],[186,.2],[206,0]],
+  rocks:[[28,.5,1.4,1],[54,-1,2.3,1],[70,-.5,1.4,1],[89,1,2.3,1],[156,.5,1.4,1],[176,-1,2.3,1],[195,1,2.2,1]],
+  waves:[[62,0,2.8,5],[168,0,2.8,5]],holes:[],tongues:[[199,0,2,6.5]],ledges:[[45,1],[105,1],[117,1],[129,1.1],[215,2.6]],
+  tips:[[1,'A drop, the stairs, then Husum Falls'],[88,'Stairs. One long stroke each'],[194,'Husum Falls. Straight, and hold that stroke']]}
+];
+const tutI=3,pondI=4;
+/* The circuit, in order. A river with no runs yet is still to be built */
+const CIRC=[{"name": "Wolf", "place": "Wisconsin", "runs": [0, 1, 2], "fin": 5, "pin": [616, 157], "lab": "t"},
+ {"name": "Nantahala", "place": "North Carolina", "pin": [711, 371], "lab": "b"},
+ {"name": "Arkansas", "place": "Colorado", "pin": [321, 293], "lab": "b"},
+ {"name": "White Salmon", "place": "Washington", "runs": [6, 7, 8], "fin": 9, "early": true, "pin": [99, 89], "lab": "b"},
+ {"name": "Colorado", "place": "Arizona", "pin": [190, 355], "lab": "b"},
+ {"name": "Gauley", "place": "West Virginia", "pin": [775, 281], "lab": "t"}];
+const USA=["M780,466L787,486L795,500L806,514L807,522L820,544L823,554L824,575L820,586L807,590L801,578L792,575L785,563L778,557L766,543L771,533L762,533L764,517L759,505L746,498L740,491L727,487L714,501L707,500L706,494L696,488L681,486L664,490L656,488L653,482L652,490L646,489L636,490L625,495L619,499L627,507L626,513L632,514L634,522L620,515L613,521L608,515L601,523L590,517L584,508L579,506L571,513L554,508L541,510L522,517L524,509L518,511L520,519L510,530L492,539L480,548L477,547L469,564L468,576L471,592L474,595L452,592L434,584L428,570L428,559L420,552L412,541L405,522L390,506L366,505L357,522L337,511L330,504L328,492L323,480L316,475L296,452L264,448L263,458L247,456L208,450L142,412L145,407L99,402L97,382L86,370L82,369L82,362L70,357L65,349L49,344L46,340L50,328L42,313L35,296L40,286L31,274L33,261L38,270L36,257L29,255L27,243L20,229L24,209L18,197L31,173L33,160L33,140L45,121L57,92L65,71L71,70L64,65L67,51L66,23L70,20L77,27L90,33L97,39L92,52L96,52L98,42L102,38L102,21L100,14L140,25L184,36L198,39L233,46L265,52L303,57L340,62L377,66L404,68L445,70L479,71L511,71L511,62L516,64L520,77L540,78L563,87L566,91L577,86L578,89L588,88L596,91L582,98L559,119L560,121L576,115L585,123L601,116L619,101L624,100L615,112L628,114L633,121L644,121L652,115L670,111L670,118L683,115L684,121L694,128L674,131L663,127L638,140L632,153L629,157L628,166L642,148L635,165L635,174L631,195L634,212L634,217L640,230L652,228L659,216L659,198L652,184L652,175L655,168L655,160L664,148L664,156L668,153L667,146L674,142L670,138L675,133L687,138L697,140L701,147L702,162L694,177L699,180L705,171L710,168L715,172L722,191L721,200L716,199L715,207L708,222L726,227L738,223L748,213L756,209L768,200L780,186L775,176L784,172L800,172L809,169L819,161L815,146L820,141L832,124L858,118L886,111L891,102L900,86L898,83L899,67L906,48L912,52L923,46L930,50L939,80L945,80L946,87L952,88L957,95L950,106L936,118L931,110L930,123L918,131L913,138L910,150L909,155L914,158L909,166L922,178L931,177L920,183L918,179L913,186L911,183L910,182L907,181L908,191L902,193L885,198L874,208L891,204L895,200L900,202L886,213L872,219L869,216L869,217L867,221L871,222L873,237L865,257L849,246L849,246L850,244L849,249L855,258L861,263L864,270L863,280L858,288L857,301L853,301L855,284L852,285L846,271L839,266L842,252L837,254L836,269L844,284L835,282L827,274L825,279L846,287L849,305L846,310L855,308L859,316L859,323L847,333L863,329L866,335L860,344L843,343L854,347L850,356L859,354L856,361L844,365L834,377L833,384L823,386L816,392L814,404L801,419L792,424L793,427L786,435L783,442L781,454L778,460ZM826,267L828,270L826,267ZM616,351L615,352L616,351Z", "M646,489L642,455L644,386L642,384L689,380L702,427L710,440L706,450L711,469L661,474L666,486L664,490M145,407L149,407L148,392L152,389L154,380L163,374L157,356L160,331L173,331L176,313L239,324L265,328L247,456M711,469L714,475L766,471L770,476L769,466L780,466M689,380L713,377L735,374L732,382L741,385L748,396L771,414L774,423L786,435M652,228L686,224L686,225L693,284L694,292L683,295L684,298L677,305L674,313L669,309L666,314L661,313L655,319L647,315L639,320L638,317L647,298L643,288L645,284L640,230M394,272L465,275L510,275L516,278L514,286L522,295L523,344L489,344L433,343L390,341M910,150L905,145L891,102M910,182L905,176L899,178L871,184L871,168L884,165L903,161L909,155M560,121L556,122L556,136L551,139L548,147L551,150L549,166L564,175L572,182L576,193L549,194L491,195L491,154L484,147L489,140L486,123L485,102L481,89L481,78L479,71M850,244L851,241L861,231L850,221L850,214L855,204L870,209L869,216M713,377L713,371L721,363L726,362L738,350L751,346L756,334L780,331L812,326L859,316M823,386L798,368L778,371L772,365L749,367L735,374M489,140L460,139L412,137L371,134L377,66M523,344L523,355L527,381L526,421L512,413L499,415L492,420L481,414L476,419L467,413L454,409L452,411L438,404L429,403L424,398L426,354L372,351L372,339M768,200L769,206L800,201L841,192L850,202L855,204M851,241L845,245L782,257L765,260L761,239L756,209M491,195L491,204L488,212L491,218L476,210L466,212L457,206L404,204L365,201L369,156L371,134M526,421L535,423L535,435L535,458L545,476L542,490L543,502L541,510M296,452L295,447L363,453L371,351L372,351M365,201L361,247M277,237L333,244L361,247L395,249L394,272L390,341L372,339L315,334L265,328L277,237L244,232L247,210L256,154L258,142L298,148L339,153L369,156M899,178L902,193M874,208L871,184M510,275L502,262L545,261L571,260L576,265L578,280L590,290L591,297L601,298L598,313L614,326L614,333L621,340L620,349L617,351L616,351M615,352L612,363L600,364L605,357L604,352L550,355L523,355M782,257L784,269L794,257L800,258L805,253L814,260L813,265L803,259L803,266L797,277L794,275L790,286L784,283L777,309L761,318L750,319L747,313L741,311L734,302L733,295L738,293L741,280L744,283L746,273L754,269L758,263L761,239M576,265L581,258L584,248L582,241L593,236L596,224L587,215L634,212M639,320L639,327L632,330L632,337L624,334L621,340M612,363L613,367L605,378L607,383L603,387L598,393L592,415L588,420L589,433L535,435M33,160L100,179L83,246L157,356M864,270L853,273L845,245M576,193L580,211L587,215M502,262L497,234L491,218M693,284L699,283L704,290L721,292L727,288L733,295M747,313L735,325L729,334L720,339L704,341L672,343L645,346L641,350L617,351M863,280L855,284M827,274L828,270M826,267L814,260M708,222L686,225M632,153L627,147L628,140L623,135L590,128L585,123M603,387L642,384M625,495L618,485L619,477L583,479L584,467L595,448L591,445L589,433M256,154L253,148L250,151L237,148L225,149L224,142L219,139L215,118L208,123L205,120L213,96L209,96L201,80L195,74L197,69L193,62L198,39M884,165L882,163L881,146L883,133L882,128L888,122L886,111M858,118L862,134L864,149L867,150L871,168M71,70L80,80L79,87L86,91L98,91L103,95L112,94L139,95L171,102L176,112L157,137L162,143L158,150L149,191L100,179M720,339L756,334M176,313L198,201L247,210M184,36L171,92L171,102M198,201L149,191"];
+
+/* ---------- RIVER: a current field sampled everywhere ---------- */
+const G=.25,YH=11.5,GH=YH*2/G|0;let R=null;
+function build(L){
+ const r={L,len:L.len,w:(L.len+50)/G|0,x0:-14};
+ r.c=x=>L.mx*(sin(x*.045+L.seed)*.7+sin(x*.021+L.seed*2)*.5);
+ r.h=L.h||(x=>5.9+.55*sin(x*.06+L.seed*1.3)+.35*sin(x*.13+1));r.fl=L.pond?pondFl:1;r.th=L.th||'wolf';
+ r.dc=x=>(r.c(x+.2)-r.c(x-.2))/.4;r.dh=x=>(r.h(x+.2)-r.h(x-.2))/.4;
+ r.U=x=>L.prof?L.U*L.prof(x):L.U*5.9/r.h(x);
+ r.k=x=>{let k=0;for(const[a,l,d]of L.bends){const t=(x-a)/l;if(t>0&&t<1)k+=d*PI/180/l*(1-cos(2*PI*t))}return k};
+ // the centreline laid out in the world: X, Y and heading every quarter metre
+ r.sx=-45;const nc=(L.len+150)/G|0;r.CX=new Float32Array(nc);r.CY=new Float32Array(nc);r.CA=new Float32Array(nc);r.ZB=new Float32Array(nc);{let X=r.sx,Y=0,A=0;for(let i=0;i<nc;i++){r.CX[i]=X;r.CY[i]=Y;r.CA[i]=A;r.ZB[i]=-(L.ledges||[]).reduce((q,l)=>q+l[1]*(.2*ss(-4,-.2,r.sx+i*G-l[0])+.8*ss(-.25,.75,r.sx+i*G-l[0])),0);const A2=A+r.k(r.sx+(i+.5)*G)*G;X+=cos((A+A2)/2)*G;Y+=sin((A+A2)/2)*G;A=A2}}
+ r.rocks=L.rocks.map(([x,n,R,e],i)=>{const bank=abs(n)===1;const y=r.c(x)+n*r.h(x);return{x,y,m:1-r.k(x+R)*y*.85,R,e:!!e,bank,len:R*(bank?5.2:6.2),s:r.dc(x+R),got:false,hold:0,i}});
+ r.holes=L.holes.map(([x,n,w])=>({x,y:r.c(x)+n*r.h(x),w}));
+ r.ledges=(L.ledges||[]).map(([x,d,n,w])=>({x,d,w:w||0,y:r.c(x)+(n||0)*r.h(x)}));for(const l of r.ledges){const a=r.c(l.x)-r.h(l.x)-.4,b=r.c(l.x)+r.h(l.x)+.4;(l.w?[[a,l.y-l.w],[l.y+l.w,b]]:[[a,b]]).forEach(([p,q],i)=>r.holes.push({x:l.x+.35,y:(p+q)/2,w:(q-p)/2,led:l,first:!i}))}r.wall=L.wall||0;
+ r.tongues=(L.tongues||[]).map(([x,n,w,l])=>({x,y:r.c(x)+n*r.h(x),w,l,s:r.dc(x+l/2)}));
+ r.waves=L.waves.map(([x,n,w,k])=>({x,y:r.c(x)+n*r.h(x),w,k,s:r.dc(x+4)}));
+ r.eddies=r.rocks.filter(k=>k.e);
+ const N=r.w*GH;r.u=new Float32Array(N);r.v=new Float32Array(N);r.f=new Float32Array(N);
+ for(let i=0;i<r.w;i++){const x=r.x0+i*G,c=r.c(x),h=r.h(x),dc=r.dc(x),dh=r.dh(x),U=r.U(x),kp=r.k(x);
+  for(let j=0;j<GH;j++){const y=-YH+j*G,n=clamp((y-c)/h,-1.3,1.3);
+   let u=U*max(.12,1-.72*n**4)*clamp(1-kp*n*h*.9,.6,1.4),v=u*(dc+n*dh)-U*kp*1.2*max(0,1-n*n),f=.05+.12*ss(.8,1,abs(n));const u0=u;
+   for(const k of r.rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d2=dx*dx+dy*dy;if(d2>900)continue;
+    const q=k.R*k.R/max(d2,k.R*k.R*.8),fade=dx>0?exp(-dx/k.R):1;
+    u-=u0*q*(dx*dx-dy*dy)/max(d2,.1)*.8*fade;v-=u0*q*2*dx*dy/max(d2,.1)*fade;
+    if(dx<0&&d2<(k.R+.7)**2)f+=.55*ss(k.R+.7,k.R,Math.sqrt(d2));}
+   for(const k of r.rocks){const z=wake(k,x,y);if(z.m>0){const rel=z.n,L1=z.l,U1=U*(k.R<1.2?.7:1);
+     const ue=-.42*U1*cos(PI*min(abs(rel),1)*.8),ve=.24*U1*sin(PI*clamp(rel,-1,1))*cos(PI*L1);
+     u=lerp(u,ue,z.m);v=lerp(v,ve+u*k.s,z.m);f=lerp(f,.05,z.m);}
+    if(z.edge>0)f+=z.edge*.75;}
+   for(const t of r.tongues){const q=vee(t,x,y);if(q.m>0&&u>0){v-=.13*U*q.n*q.m;u*=1+.42*q.m;f*=1-.9*q.m}}
+   for(const o of r.holes){const dx=x-o.x,a=ss(o.w+.4,o.w-.4,abs(y-o.y));if(!a)continue;
+    if(dx<0&&dx>-3)u*=1+.45*a*(1+dx/3);
+    const b=ss(0,.35,dx)*ss(2.1,1.4,dx);u=lerp(u,-.38*U,a*b);v*=1-a*b*.7;f+=a*(b*1.1+.4*ss(5,2,dx)*ss(1.4,2.1,dx));}
+   for(const w of r.waves){const dx=x-w.x;f+=.2*ss(-1,1.5,dx)*ss(w.k*2.2+1,w.k*2.2-2,dx)*ss(w.w+.8,w.w*.3,abs(y-w.y-w.s*dx));}
+   const id=j*r.w+i;r.u[id]=u;r.v[id]=v;r.f[id]=clamp(f,0,1);}}
+
+ relief(r);
+ R=r;r.gates=L.gates.map(([x,n],i)=>{const c=r.c(x),h=r.h(x),lim=h-L.w/2-.8;let b=0,bs=1e9;for(let y=c-lim;y<=c+lim;y+=.1){let q=abs(y-c-n*h);
+   for(const k of r.rocks){const dx=(x-k.x)*k.m,gap=hypot(dx,y-k.y)-k.R-L.w/2-.5;if(gap<0&&dx>-k.R-3)q+=20-gap*9;const z=wake(k,x,y);q+=z.m*5+z.edge*3}
+   for(const o of r.holes)if(abs(x-o.x)<4&&abs(y-o.y)<o.w+.8)q+=20;if(q<bs){bs=q;b=y}}return{x,y:b,w:L.w,i,st:'',tc:false,t:0}});
+ paint(r);return r;
+}
+/* The look of the surface, never the feel: height of standing waves, ledges and rock pillows, plus extra foam and rock shade.
+   Physics reads only u, v and f. */
+const hs=(a,b)=>{const q=sin(a*12.9898+b*78.233)*43758.5453;return q-floor(q)};
+const CR={x:0,h:0};/* one crest of a wave train at y: where it stands and how tall it is there (0 = none) */
+function crest(w,i,y){const s=w.x,cx=w.x+1+i*2.1+(hs(s,i)-.5)*1.3,wd=w.w*(.52+.55*hs(s,i+20)),n=(y-w.y-w.s*(cx-w.x)-(hs(s,i+9)-.5)*w.w*.9)/wd;CR.h=0;if(abs(n)>=1)return CR;const e=1-n*n;
+ CR.x=cx+.5*e+(hs(s,i+31)-.5)*1.5*n+.2*sin(y*1.9+i*4+s)+.1*sin(y*4.3+i*2.7);CR.h=e**.7*(.55+.5*hs(s,i+44))*(1-.06*i)*(.72+.38*sin(y*1.55+i*2.3+s*.7)+.16*sin(y*3.7+i*5.1));CR.h=max(0,CR.h);return CR}
+/* a drop's edge is ragged, not ruled */
+const lipOff=(x0,y)=>.34*sin(y*.85+x0)+.16*sin(y*2.1+x0*1.7)+.07*sin(y*4.9+x0*.6);
+function relief(r){const N=r.w*GH;r.z=new Float32Array(N);r.fx=new Float32Array(N);r.sh=new Float32Array(N);r.sl=new Float32Array(N);
+ for(let i=0;i<r.w;i++){const x=r.x0+i*G;for(let j=0;j<GH;j++){const y=-YH+j*G;let z=0,f=0,sh=0,sl=0;for(const t of r.tongues){const q=vee(t,x,y);sl=max(sl,q.m*ss(-1.2,t.l*.4,x-t.x));z+=.10*q.e-.08*q.m;f+=q.e*(.36+.26*sin(x*2.9+y))}
+  for(const w of r.waves){const dx=x-w.x;if(dx<-2||dx>w.k*2.1+3)continue;const sd=abs(y-w.y-w.s*dx)/w.w,env=ss(-1.8,1.2,dx)*ss(w.k*2.1+2.8,w.k*2.1-1.5,dx)*ss(1.45,.55,sd);
+   if(env>0){const ch=sin(x*2.3+y*1.1+w.x)*sin(y*1.9-x*.8)+.55*sin(x*3.9-y*2.7+w.x);z+=.12*env*ch;f+=.30*env*ss(.55,1.1,ch)}
+   for(let i=0;i<w.k;i++){const c=crest(w,i,y);if(!c.h)continue;const d=x-c.x;if(abs(d)>2.4)continue;z+=.72*c.h*(exp(-((d/(d<0?.42:.62))**2))-.40*exp(-(((d+1)/.6)**2)));f+=ss(.34,.88,c.h)*exp(-(((d+.10)/.30)**2))*(.75+.35*sin(y*5.3+i*3));f+=ss(.6,1,c.h)*.22*ss(0,.4,d)*ss(1.5,.5,d)}}
+  // a pour-over: the water tips in smoothly over three metres, folds into a low, uneven pile, then trails foam away downstream
+  for(const o of r.holes){const u=(y-o.y)/o.w,dx=x-o.x-(o.led?lipOff(o.led.x,y):1.25*u*u+.28*sin(y*1.3+o.x)+.14*sin(y*3.1)),a=o.led?ss(o.w+.5,o.w-1,abs(y-o.y)+.18*sin(x*2.3+y)):ss(1.18,.38,abs(u)+.10*sin(x*1.9+y*1.3)+.06*sin(x*4.1));if(!a||dx<-7||dx>10)continue;const b=(m,q)=>exp(-(((dx-m)/q)**2)),v=.62+.26*sin(y*1.7+o.x)+.20*sin(y*3.6+o.x*.7);
+   z+=a*(-.30*ss(-3.4,.1,dx)*ss(1.2,.4,dx)-.12*b(.35,.4)+.50*v*b(1.25,.62)+.24*(1.2-v)*b(2.7,.6)+.13*v*b(4.1,.65));sl=max(sl,.7*a*ss(-3.4,-1.6,dx)*ss(.15,-.35,dx));
+   if(!o.led){const q=ss(-7,-3,dx)*ss(-.4,-2,dx)*ss(1.5,.7,abs(u)),c=sin(x*2.6+.8*sin(y*1.4))*(.6+.4*sin(y*2.2+o.x));z+=.11*q*c;f+=.34*q*ss(.45,.95,c)}
+   const st=.5+.5*sin(y*4.1+o.x+.6*sin(x*.9));f+=a*(.30*st*ss(-1.8,-.1,dx)+ss(.15,1.35,dx+.32*sin(y*5.7+o.x)+.18*sin(y*11))*(ss(2.5,1.1,dx)*(.55+.45*v)+.62*ss(9.5,1.5,dx)*(.35+.65*(.5+.5*sin(y*2.3+x*.7+o.x)))))}
+  for(const k of r.rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>2.5)continue;const up=ss(.3,-.8,dx/k.R);z+=.26*up*exp(-((q/.4)**2));f+=ss(.42,.06,abs(q-.05))*(.38+.5*up);sh=max(sh,ss(1.1,0,q-(dx*.1+dy*.35)/k.R))}
+  for(const k of r.eddies||[]){const t=wake(k,x,y);z-=.15*t.m}
+  const q=j*r.w+i;r.z[q]=clamp(z,-.48,.98);r.fx[q]=clamp(f,0,1);r.sh[q]=sh;r.sl[q]=sl;if(sl)r.fx[q]*=1-.85*sl*(1-min(1,f))}}}
+function rise(x,y){const a=clamp((x-R.x0)/G,0,R.w-2),b=clamp((y+YH)/G,0,GH-2),i=a|0,j=b|0,s=a-i,t=b-j,p=j*R.w+i,q=p+R.w;return((R.z[p]*(1-s)+R.z[p+1]*s)*(1-t)+(R.z[q]*(1-s)+R.z[q+1]*s)*t)*(1+.14*sin(clock*2.4+x*3))*min(1,R.fl)}
+/* a tongue at a point: m = how far inside the smooth V, e = the breaking edge, n = across it */
+function vee(t,x,y){const dx=x-t.x,o={m:0,e:0,n:0};if(dx<-1.5||dx>t.l+1.5)return o;const w=t.w*(1-.88*clamp(dx/t.l,0,1)),d=y-t.y-t.s*dx,q=abs(d)-w;o.n=clamp(d/max(w,.3),-1.5,1.5);
+ o.m=ss(.25,-.45,q)*ss(-1.5,1,dx)*ss(t.l+1,t.l-2.5,dx);o.e=ss(.50,.12,abs(q-.12))*ss(.3,2.5,dx)*ss(t.l+1.2,t.l-.5,dx);return o}
+/* height of the river at x: zero at the put-in, lower after every ledge */
+function lvl(x,r=R){const f=clamp((x-r.sx)/G,0,r.ZB.length-2),i=f|0;return r.ZB[i]+(r.ZB[i+1]-r.ZB[i])*(f-i)}
+/* wake of a rock: m = how much we are in the eddy, edge = the eddy line, n = across, l = along */
+const met=(x,y)=>clamp(1-R.k(x)*y,.3,2);
+function wake(k,x,y){const dx=(x-k.x)*k.m,o={m:0,edge:0,n:0,l:0};if(dx<0||dx>k.len+1)return o;
+ const dy=y-k.y-k.s*dx,l=dx/k.len,w=k.R*(1.02-.42*l*l),d=w-abs(dy);o.n=dy/w;o.l=l;
+ const t=ss(1.05,.78,l);o.m=ss(-.22,.22,d)*t;o.edge=ss(.55,0,abs(d))*ss(1.15,.7,l)*ss(0,.12,l+.05);return o}
+const F={u:0,v:0,f:0};
+function flow(x,y,o=F){const a=clamp((x-R.x0)/G,0,R.w-2),b=clamp((y+YH)/G,0,GH-2),i=a|0,j=b|0,s=a-i,t=b-j,p=j*R.w+i,q=p+R.w,
+ A=(1-s)*(1-t),B=s*(1-t),C=(1-s)*t,D=s*t;
+ o.u=R.u[p]*A+R.u[p+1]*B+R.u[q]*C+R.u[q+1]*D;o.v=R.v[p]*A+R.v[p+1]*B+R.v[q]*C+R.v[q+1]*D;o.f=R.f[p]*A+R.f[p+1]*B+R.f[q]*C+R.f[q+1]*D;o.u*=R.fl;o.v*=R.fl;return o}
+
+/* ---------- SCENERY: sprites painted once, stood up in the 3/4 view ---------- */
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function soft(g,p){const n=p.length;g.beginPath();g.moveTo((p[n-1][0]+p[0][0])/2,(p[n-1][1]+p[0][1])/2);for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n];g.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}g.closePath()}
+/* smaller copies keep distant sprites smooth instead of sparkling; the farthest take on a little haze */
+function mips(c){const lo=(q,hz)=>{const m=mk(c.width/q|0,c.height/q|0),e=m.getContext('2d');e.imageSmoothingQuality='high';e.drawImage(c,0,0,m.width,m.height);if(hz){e.globalCompositeOperation='source-atop';e.fillStyle=`rgba(236,196,142,${hz})`;e.fillRect(0,0,m.width,m.height)}return m};return[c,lo(2,0),lo(4,.08),lo(7,.2)]}
+/* Boulders: a height field cut by random planes like split granite, then weathered, lit from the upper left and
+   baked into a texture. Six are made once, at radius 1; each rock is a fixed 3D object, so the camera moves around it. */
+const ROCKS=[];
+function sculpt(seed){const q=rng(seed*911+7),N=256,z=new Float32Array(N*N),nx=new Float32Array(N*N),ny=new Float32Array(N*N);
+ const tb=new Float32Array(4096);for(let i=0;i<4096;i++)tb[i]=q();const n2=(x,y)=>{const i=floor(x),j=floor(y);let f=x-i,g=y-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const h=(a,b)=>tb[((a&63)<<6|b&63)];return lerp(lerp(h(i,j),h(i+1,j),f),lerp(h(i,j+1),h(i+1,j+1),f),g)};
+ const fb=(x,y)=>n2(x,y)*.5+n2(x*2.1+9,y*2.1+4)*.3+n2(x*4.3+21,y*4.3+13)*.2;
+ const pl=[];for(let i=0;i<9;i++){const a=i/9*PI*2+(q()-.5)*.6,t=.5+q()*.75;pl.push([cos(a)*sin(t),sin(a)*sin(t),cos(t),.50+q()*.20])}pl.push([(q()-.5)*.35,(q()-.3)*.35,1,.40+q()*.10]);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=i/(N-1)*2.2-1.1,y=j/(N-1)*2.2-1.1,rr=hypot(x,y),ed=1+(fb(x*1.6+3,y*1.6)-.5)*.12,u=rr/ed;if(u>=1){z[j*N+i]=-1;continue}
+  let h=.62*(1-u**5)**.5;for(const[a,b,c,d]of pl){const w=(d-a*x-b*y)/c,k=.035,t=clamp(.5+.5*(w-h)/k,0,1);h=lerp(w,h,t)-k*t*(1-t)}
+  const cr=abs(fb(x*1.5+31,y*1.5+17)-.5);h-=.035*ss(.013,0,cr)*ss(.98,.8,u)*ss(.35,.6,n2(x*2.6+11,y*2.6+3));h+=(fb(x*3.2,y*3.2)-.5)*.09+(n2(x*17,y*17)-.5)*.014;z[j*N+i]=max(.0,h)}
+ const at2=(i,j)=>max(0,z[clamp(j,0,N-1)*N+clamp(i,0,N-1)]),st=2.2/(N-1);for(let j=0;j<N;j++)for(let i=0;i<N;i++){nx[j*N+i]=(at2(i-1,j)-at2(i+1,j))/(2*st);ny[j*N+i]=(at2(i,j-1)-at2(i,j+1))/(2*st)}
+ const col=new Uint8Array(N*N*4),warm=q()<.55,b1=warm?[112,94,86]:[98,98,99],b2=warm?[186,158,142]:[170,168,163],Lx=-.56,Ly=-.36,Lz=.75;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const o=j*N+i,x=i*st-1.1,y=j*st-1.1,Z=max(0,z[o]),a=clamp(nx[o],-4,4),b=clamp(ny[o],-4,4),l=1/Math.sqrt(a*a+b*b+1),up=l,df=max(0,(a*Lx+b*Ly+Lz)*l);
+  // stone: blotches, grains of dark mica and pale feldspar, lichen, moss in the shade
+  const m=clamp(fb(x*2.2+5,y*2.2+Z*2)*1.5-.25,0,1),gr=tb[(i*7+j*131)&4095],gn=n2(x*46,y*46+Z*60);let R0=lerp(b1[0],b2[0],m),G0=lerp(b1[1],b2[1],m),B0=lerp(b1[2],b2[2],m);
+  const sp=gn>.74?22:gn<.24?-30:0;R0+=sp+(gr-.5)*16;G0+=sp+(gr-.5)*16;B0+=sp+(gr-.5)*16;
+  const li=ss(.60,.68,fb(x*3.4+40,y*3.4+8))*ss(.45,.8,up)*ss(.14,.3,Z)*.75;R0=lerp(R0,168,li);G0=lerp(G0,172,li);B0=lerp(B0,142,li);
+  const ms=ss(.55,.66,fb(x*2.3+70,y*2.3+50)+.10*ss(.1,-.7,y)+.05*b)*ss(.35,.75,up)*ss(.2,.34,Z),mt=.7+.6*n2(x*38,y*38);R0=lerp(R0,82*mt,ms);G0=lerp(G0,96*mt,ms);B0=lerp(B0,40*mt,ms);
+  const wet=ss(.17,.07,Z+(n2(x*7,y*7)-.5)*.07),ao=ss(-.05,.22,Z)*.5+.5,cr=ss(.012,0,abs(fb(x*1.5+31,y*1.5+17)-.5))*ss(.35,.6,n2(x*2.6+11,y*2.6+3)),L=(.46+.20*up+.82*df)*ao*(1-.50*wet)*(1-.35*cr);
+  col[o*4]=clamp(R0*L*1.04,0,255);col[o*4+1]=clamp(G0*L,0,255);col[o*4+2]=clamp(B0*L*.98+6*(1-df),0,255);col[o*4+3]=255}
+ // mesh: rings from the crown to the rim, then a skirt that goes under the water
+ const SG=48,RG=15,v=[],hAt=(x,y)=>{const f=clamp((x+1.1)/st,0,N-1.001),g=clamp((y+1.1)/st,0,N-1.001),i=f|0,j=g|0,a=f-i,b=g-j,H=(p,q)=>max(0,z[q*N+p]);return lerp(lerp(H(i,j),H(i+1,j),a),lerp(H(i,j+1),H(i+1,j+1),a),b)},rim=[];
+ for(let k=0;k<SG;k++){const a=k/SG*PI*2;let R1=1.09;while(R1>.5&&z[(clamp(sin(a)*R1/st+1.1/st,0,N-1)|0)*N+(clamp(cos(a)*R1/st+1.1/st,0,N-1)|0)]<=.02)R1-=.008;rim.push(R1)}
+ for(let g=0;g<=RG+1;g++)for(let k=0;k<SG;k++){const a=k/SG*PI*2,f=min(1,g/RG)**.72*rim[k]*(g>RG?1.03:1),x=cos(a)*f,y=sin(a)*f;v.push(x,y,g>RG?-.3:hAt(x,y),x/2.2+.5,y/2.2+.5)}
+ return{N,col,v,SG,RG}}
+let rk=null;/* rock renderer: its own small program, sharing the water's depth */
+function rockInit(){if(!gl)return;while(ROCKS.length<6)ROCKS.push(sculpt(ROCKS.length+1));
+ const P=gl.createProgram(),sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(P,o)};
+ sh(gl.VERTEX_SHADER,`precision highp float;attribute vec3 p;attribute vec2 t;uniform vec4 cam,lens,rock;uniform vec2 res,dir,tile;uniform float yaw;varying vec2 uv;varying float dist;
+void main(){vec2 w2=rock.xy+rock.z*1.1*(p.x*vec2(-dir.y,dir.x)-p.y*dir),d=w2-cam.xy;float c=cos(yaw),s=sin(yaw),fx=d.x*c+d.y*s,ry=-d.x*s+d.y*c,cs=cos(lens.z),sn=sin(lens.z),dz=p.z*rock.z*1.08+.16+rock.w-cam.z,w=fx*cs-dz*sn,h=fx*sn+dz*cs;
+ uv=(tile+clamp(t,.01,.99))*vec2(.25,.5);dist=fx;gl_Position=vec4((2.*lens.y-1.)*w+2.*lens.x/res.x*ry,2.*lens.x/res.y*h,w-3.,w);}`);
+ sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform sampler2D tex;uniform vec4 tint;uniform vec3 haze;varying vec2 uv;varying float dist;void main(){vec3 c=texture2D(tex,uv).rgb;float gn=smoothstep(.02,.12,c.g-max(c.r,c.b));c=mix(mix(vec3(dot(c,vec3(.33))),c,tint.a)*tint.rgb,c*vec3(.75,1.,.8),gn);gl_FragColor=vec4(mix(c,haze,smoothstep(24.,62.,dist)*.72),1.);}`);
+ gl.linkProgram(P);gl.useProgram(P);rk={P,u:{}};for(const n of['cam','lens','rock','res','dir','tile','yaw','tex','tint','haze'])rk.u[n]=gl.getUniformLocation(P,n);rk.p=gl.getAttribLocation(P,'p');rk.t=gl.getAttribLocation(P,'t');
+ const V=[],I=[],A=new Uint8Array(1024*512*4);rk.n=[];ROCKS.forEach((q,m)=>{const b=V.length/5,i0=I.length;V.push(...q.v);const{SG,RG,N}=q;for(let g=0;g<=RG;g++)for(let k=0;k<SG;k++){const a=b+g*SG+k,c=b+g*SG+(k+1)%SG;I.push(a,c,a+SG,c,c+SG,a+SG)}rk.n.push([i0,I.length-i0]);
+  const X=m%4*256,Y=(m/4|0)*256;for(let j=0;j<N;j++)A.set(q.col.subarray(j*N*4,(j+1)*N*4),((Y+j)*1024+X)*4)});
+ rk.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,rk.vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);rk.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,rk.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);
+ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1024,512,0,gl.RGBA,gl.UNSIGNED_BYTE,A);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.uniform1i(rk.u.tex,2);gl.activeTexture(gl.TEXTURE0);waterBind()}
+function drawRocks(th,q,wd,ht){const u=rk.u;gl.useProgram(rk.P);gl.bindBuffer(gl.ARRAY_BUFFER,rk.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,rk.ib);const on=new Set([rk.p,rk.t]);for(let i=0;i<4;i++)on.has(i)?gl.enableVertexAttribArray(i):gl.disableVertexAttribArray(i);
+ gl.vertexAttribPointer(rk.p,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(rk.t,2,gl.FLOAT,false,20,12);gl.uniform2f(u.res,wd,ht);gl.uniform4f(u.cam,cam.x,cam.wy,cam.H,0);gl.uniform4f(u.tint,...TH[R.th].rock);gl.uniform3f(u.haze,...TH[R.th].hz);gl.uniform4f(u.lens,FL*q,cam.o,th,0);gl.uniform1f(u.yaw,cam.yaw);
+ for(const k of R.rocks){if(abs(k.x-B.x)>58)continue;const w=k.W||(k.W=at(k.x,k.y,R,[0,0,0]).slice()),[i0,n]=rk.n[k.art];gl.uniform4f(u.rock,w[0],w[1],k.R,lvl(k.x));gl.uniform2f(u.dir,cos(w[2]),sin(w[2]));gl.uniform2f(u.tile,k.art%4,k.art/4|0);gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_SHORT,i0*2)}
+ waterBind()}
+/* the rock's outline on screen: scenery behind it on the 2D layer is wiped away there, so the solid rock shows through */
+const HP=[];function wipeRock(k){const w=k.W||(k.W=at(k.x,k.y,R,[0,0,0]).slice()),q=ROCKS[k.art],c=cos(w[2]),s=sin(w[2]);HP.length=0;
+ for(const g of[4,8,11,13,15])for(let j=0;j<q.SG;j+=2){const o=(g*q.SG+j)*5,x=q.v[o]*k.R*1.1,y=q.v[o+1]*k.R*1.1;PW(w[0]-s*x-c*y,w[1]+c*x-s*y,max(.12,q.v[o+2]*k.R*1.08+.16)+lvl(k.x));if(Q[2]>FL/2)return;HP.push([Q[0],Q[1]])}
+ HP.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const h=[],X=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);for(const p of HP){while(h.length>1&&X(h[h.length-2],h[h.length-1],p)<=0)h.pop();h.push(p)}const n=h.length+1;for(let i=HP.length-2;i>=0;i--){while(h.length>=n&&X(h[h.length-2],h[h.length-1],HP[i])<=0)h.pop();h.push(HP[i])}
+ g.globalCompositeOperation='destination-out';g.beginPath();h.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle='#000';g.fill();g.globalCompositeOperation='source-over'}
+const rockArt=k=>(k.i*5+(k.R*10|0))%6;
+const TREES=[];
+const PAL=[[[16,26,20],[27,46,33],[43,68,46],[66,94,58],[98,122,76]],[[64,40,14],[112,74,20],[163,112,30],[205,157,58],[232,203,120]],[[58,22,14],[104,38,20],[152,62,28],[194,98,46],[222,146,88]],[[44,42,18],[76,74,30],[112,106,46],[148,138,70],[184,172,104]]];
+const ramp=(p,v,j)=>{v=clamp(v,0,.999)*(p.length-1);const i=v|0,f=v-i,a=p[i],b=p[i+1];return`rgb(${[0,1,2].map(n=>clamp(lerp(a[n],b[n],f)+j*(n===2?.5:1),0,255)|0)})`};
+/* k: 0 spruce, 1 birch, 2 maple, 3 oak, 4 shrub */
+function treeArt(k,seed,pal,hz='236,196,142'){const q=rng(seed),px=88,w=3.6,h=5,by=4.5,c=mk(w*px,h*px),g=c.getContext('2d');g.scale(px,px);g.translate(1.8,by);g.lineCap='round';
+ const sh=g.createRadialGradient(0,0,.1,0,0,1);sh.addColorStop(0,'#0c0703a0');sh.addColorStop(.6,'#0c070360');sh.addColorStop(1,'#0c070300');g.save();g.translate(.38,.1);g.scale(k===0?1.2:k===4?.95:1.45,k===4?.3:.42);g.fillStyle=sh;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore();
+ if(k===0){// spruce: whorls of drooping boughs, back ones first
+  const H=3.7+q()*.45,W=.92+q()*.2,lean=(q()-.5)*.08,n=21;g.strokeStyle='#3b281c';g.lineWidth=.11;g.beginPath();g.moveTo(0,0);g.lineTo(lean*.3,-.6);g.stroke();
+  for(let i=0;i<n;i++){const t=i/(n-1),y=-.32-t*(H-.45),R=W*(1-t)**.86*(.86+q()*.26)+.045,m=Math.round(15-t*8),a0=q()*7,B2=[];for(let j=0;j<m;j++){const a=a0+j/m*PI*2+(q()-.5)*.25;B2.push([sin(a),cos(a),R*(.8+q()*.32)])}B2.sort((a,b)=>a[0]-b[0]);
+   for(const[z,x,L]of B2){const lit=clamp(.40-x*.26-z*.05+t*.16+(q()-.5)*.16,.03,.95),steps=5+L*9|0;for(let u=1;u<=steps;u++){const f=u/steps,X=lean*t+x*L*f,Y=y+z*L*.44*f+L*.30*f*f-(f>.8?(f-.8)*.22:0),r=(.085-.045*f)*(1.15-t*.45);g.fillStyle=ramp(pal||PAL[0],lit*(.42+.68*f),(q()-.5)*12);g.beginPath();g.ellipse(X,Y+r*.35,r*1.5,r*.72,x*.55+z*.2,0,7);g.fill()}}}
+  g.strokeStyle='#4a6a45';g.lineWidth=.03;g.beginPath();g.moveTo(lean,-H+.12);g.lineTo(lean,-H-.12);g.stroke()}
+ else if(k===5){// sword fern: arching fronds
+  const P5=pal;for(let f=0;f<17;f++){const a=-PI*.98+f/16*PI*.96+(q()-.5)*.2,L2=.62+q()*.36,dn=.20+q()*.2;for(let u=1;u<=15;u++){const t=u/15,X=cos(a)*L2*t,Y=-.08+sin(a)*L2*t*.95+dn*t*t*1.5,w=.115*sin(PI*min(1,t*.85+.13));for(const sd of[-1,1]){g.strokeStyle=ramp(P5,clamp(.36+.4*t-cos(a)*.16+(sd<0?.09:-.05)+(q()-.5)*.14,.03,.98),0);g.lineWidth=.026;g.beginPath();g.moveTo(X,Y);g.lineTo(X+cos(a+sd*1.15)*w,Y+sin(a+sd*1.15)*w+.02);g.stroke()}}}}
+ else{const S=k===4,P4=pal||PAL[S?[1,2,3][seed%3]:k],cw=S?.62:k===1?.68:k===2?.92:1.02,chh=S?.34:k===1?1.22:.98,cy=S?-.36:k===1?-2.75:-2.55;
+  if(!S){// trunk and limbs show through the gaps
+   const st=k===1&&q()<.6?2:1;for(let e=0;e<st;e++){const dx=st>1?(e?.17:-.12):0,tx=dx*2.4+(q()-.5)*.16,ty=cy-chh*.35,wd=k===1?.115:.17;for(const[o,cl,f]of[[0,k===1?'#8b8479':'#33241a',1],[-wd*.2,k===1?'#e9e3d6':'#5e4634',.58]]){g.fillStyle=cl;g.beginPath();g.moveTo(dx+o-wd*f*.62,.03);g.quadraticCurveTo(dx+o-wd*f*.45,-1,tx-wd*.16*f,ty);g.lineTo(tx+wd*.16*f,ty);g.quadraticCurveTo(dx+o+wd*f*.45,-1,dx+o+wd*f*.62,.03);g.fill()}
+    if(k===1){g.fillStyle='#3a322c';for(let i=0;i<11;i++){const y=-.12-q()*1.7;g.fillRect(dx+(tx-dx)*(-y/3)-.05+q()*.03,y,.03+q()*.06,.018+q()*.018)}}
+    g.strokeStyle=k===1?'#b9b0a2':'#3d2b1f';for(let i=0;i<6;i++){const y=-1.25-q()*1.2,sd=i%2?1:-1;g.lineWidth=.045-.003*i;g.beginPath();g.moveTo(dx+(tx-dx)*(-y/3),y);g.quadraticCurveTo(dx+sd*cw*.35,y-.12,dx+sd*cw*(.5+q()*.3),y-.42-q()*.4);g.stroke()}}}
+  // clumps of foliage, each leaf shaded by where it sits on its clump and in the crown
+  const cl=[],nc=S?7:k===1?15:17;for(let i=0;i<nc;i++){const a=i*2.4+q()*.8,d=Math.sqrt((i+.5)/nc)*.86;cl.push([cos(a)*d*cw,cy+sin(a)*d*chh*(k===1?1:.92),(.30+q()*.17)*(S?.62:k===1?.82:1.05)])}
+  const lv=[],n=S?520:k===1?1750:2300;for(let i=0;i<n;i++){const[X,Y,R]=cl[q()*nc|0],a=q()*PI*2,u=q()*2-1,s2=Math.sqrt(1-u*u),rr=R*(.66+.40*q()),nx=cos(a)*s2,ny=sin(a)*s2,nz=u;if(nz<-.35)continue;const x=X+nx*rr,y=Y+ny*rr*.92,gx=x/cw,gy=(y-cy)/chh;
+   lv.push([nz+(q()-.5)*.5,x,y,clamp(.40+.30*(-nx*.5-ny*.68+nz*.42)+.17*(-gx*.55-gy*.8)+(q()-.5)*.17,.03,.98)])}
+  lv.sort((a,b)=>a[0]-b[0]);const lr=S?.034:k===1?.034:.042;for(const[z,x,y,v]of lv){g.fillStyle=ramp(P4,v*(z<0?.62:1),(q()-.5)*26);g.beginPath();g.ellipse(x,y,lr*(.8+q()*.7),lr*(.5+q()*.4),q()*3,0,7);g.fill()}
+  // a few leaves already down
+  if(!S)for(let i=0;i<34;i++){const a=q()*7,d=.35+q()*.95;g.globalAlpha=.8;g.fillStyle=ramp(P4,.35+q()*.4,0);g.beginPath();g.ellipse(cos(a)*d,.03+sin(a)*d*.32,.035,.018,q()*3,0,7);g.fill()}g.globalAlpha=1}
+ // smaller copies keep distant trees smooth instead of sparkling; the farthest take on a little haze
+ const hz0=hz,lo=(s2,hz)=>{const m=mk(c.width/s2|0,c.height/s2|0),e=m.getContext('2d');e.imageSmoothingQuality='high';e.drawImage(c,0,0,m.width,m.height);if(hz){e.globalCompositeOperation='source-atop';e.fillStyle=`rgba(${hz0},${hz})`;e.fillRect(0,0,m.width,m.height)}return m},m2=lo(2,0);
+ return{c,w,h,ay:by/h,mip:[c,m2,lo(4,.10),lo(7,.22)]}}
+for(const[k,n]of[[0,4],[1,3],[2,3],[3,2],[4,4]])for(let i=0;i<n;i++)TREES.push(treeArt(k,k*131+i*17+5));
+/* river position (x along, y across) to a place in the world, plus heading */
+function at(x,y,r,o){const f=clamp((x-r.sx)/G,0,r.CX.length-2),i=f|0,t=f-i,A=lerp(r.CA[i],r.CA[i+1],t);o[0]=lerp(r.CX[i],r.CX[i+1],t)-sin(A)*y;o[1]=lerp(r.CY[i],r.CY[i+1],t)+cos(A)*y;o[2]=A;return o}
+const FIR=[[10,26,24],[18,46,38],[32,72,54],[58,102,72],[96,136,94]],MOSSY=[[26,44,14],[52,84,24],[92,128,38],[140,170,62],[190,208,104]],FERN=[[14,44,16],[28,78,26],[56,116,38],[100,158,58],[160,202,96]];
+const WOODS={wolf:null,white:null};/* [art, share of the forest, size] and the low growth by the water */
+function woods(th){if(WOODS[th])return WOODS[th];if(th==='white'){const h='190,214,208',F=[0,1,2,3].map(i=>treeArt(0,i*19+300,FIR,h)),M2=[0,1].map(i=>treeArt(2,i*23+400,MOSSY,h));return WOODS.white={tall:t=>t<.72?[F[t*97%4|0],1.5]:[M2[t*89%2|0],1.02],low:[0,1,2].map(i=>treeArt(5,i*13+500,FERN,h)).concat(treeArt(4,511,MOSSY,h))}}return null}
+function ledL(x,y,r){const l=r.ledges.find(l=>abs(x-l.x)<5);return l?lvl(x-lipOff(l.x,y)*ss(5,1.5,abs(x-l.x)),r):lvl(x,r)}
+function paint(r){
+ const d=new Uint8Array(r.w*GH*4);for(let j=0;j<GH;j++)for(let i=0;i<r.w;i++){const x=r.x0+i*G,y=-YH+j*G,q=j*r.w+i,e=abs(y-r.c(x))-r.h(x);
+  d[q*4]=clamp((r.u[q]/12+.5)*255,0,255);d[q*4+1]=clamp((r.v[q]/12+.5)*255,0,255);d[q*4+2]=r.f[q]*255;d[q*4+3]=clamp((e/8+.5)*255,0,255)}
+ if(gl){const d2=new Uint8Array(r.w*GH*4);for(let q=0;q<r.w*GH;q++){d2[q*4]=clamp((r.z[q]+.5)/1.5*255,0,255);d2[q*4+1]=r.fx[q]*255;d2[q*4+2]=r.sh[q]*255;d2[q*4+3]=255-r.sl[q]*255}
+  gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,r.w,GH,0,gl.RGBA,gl.UNSIGNED_BYTE,d2);gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,r.w,GH,0,gl.RGBA,gl.UNSIGNED_BYTE,d);
+  const vb=[],ix=[],E=400;for(const[X,Y]of[[-E,-E],[E+400,-E],[E+400,E],[-E,E]])vb.push(X,Y,0,99,10+r.wall,1,0,-999);ix.push(0,1,2,0,2,3);
+  r.m0=-40;const n=(r.len+120)*2|0,M=r.wall?40:26,q=[0,0,0],R0=R,c0=clock;R=r;clock=0;for(let i=0;i<=n;i++)for(let j=0;j<=M;j++){const x=r.m0+i*.5,y=-10.8+j*21.6/M;at(x,y,r,q);{const o=abs(y-r.c(x))-r.h(x);vb.push(q[0],q[1],x,y,r.wall&&o>.35?10+r.wall*ss(.45,1.75,o+.25*sin(x*1.9)+.15*sin(x*4.3)):rise(x,y)/(1+.14*sin(x*3)),cos(q[2]),sin(q[2]),ledL(x,y,r))}if(i<n&&j<M){const v=4+i*(M+1)+j;ix.push(v,v+1,v+M+1,v+1,v+M+2,v+M+1)}}R=R0;clock=c0;r.mi=M*6;
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vb),gl.STATIC_DRAW);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);r.mn=n}
+ r.rocks.forEach(k=>k.art=rockArt(k));
+ const q=rng(r.L.seed*77);r.trees=[];const w=[0,0,0];for(let x=-22;x<r.len+80;x+=1.5)for(const s of[-1,1])for(let k=0;k<4;k++){const X=x+q()*1.35,o=2.9+k*4.4*(.55+q()*.7),t=q(),S=.68+q()*.42+k*.05,a=t<.46?TREES[q()*4|0]:t<.68?TREES[4+(q()*3|0)]:t<.87?TREES[7+(q()*3|0)]:TREES[10+(q()*2|0)];const wd=woods(r.th);let A2=a,S2=S;if(wd){const[u,z]=wd.tall(t);A2=u;S2=S*z}at(X,r.c(X)+s*(r.h(X)+o),r,w);
+  let ok=true;for(let i=0;i<r.CX.length&&ok;i+=6){const z=r.sx+i*G,dx=w[0]-r.CX[i]+sin(r.CA[i])*r.c(z),dy=w[1]-r.CY[i]-cos(r.CA[i])*r.c(z);if(dx*dx+dy*dy<(r.h(z)+2.5)**2)ok=false}
+  if(ok)r.trees.push({x:X,X:w[0],Y:w[1],z:lvl(X,r)+r.wall,s:S2,a:A2});if(k===0&&t<.55){const X2=X+.7,o2=1.75+q()*.9;at(X2,r.c(X2)+s*(r.h(X2)+o2),r,w);r.trees.push({x:X2,X:w[0],Y:w[1],z:lvl(X2,r)+r.wall,s:.5+q()*.45,a:wd?wd.low[q()*4|0]:TREES[12+(q()*4|0)]})}}
+ r.trees.sort((a,b)=>a.x-b.x);
+}
+
+/* the look of each river: water, stone, ground and light */
+const TH={
+ wolf:{c:[.085,.185,.135, .035,.115,.145, .58,.42,.27, .86,.68,.46, .25,.195,.16, .70,.63,.56, .25,.245,.085, .60,.50,.17, .80,.36,.10, .93,.66,.20, .78,.34,.08, .90,.62,.18, .95,.77,.54, 1.9,2.6,3.6],rock:[1,1,1,1],hz:[.95,.77,.54]},
+ white:{c:[.045,.285,.255, .020,.205,.250, .30,.36,.34, .62,.70,.64, .095,.10,.105, .33,.35,.35, .075,.155,.060, .27,.40,.13, .30,.22,.10, .42,.46,.16, .12,.26,.09, .30,.42,.14, .74,.84,.82, 3.0,1.7,1.6],rock:[.50,.55,.58,.35],hz:[.74,.84,.82]}};
+/* ---------- WATER AND BANKS: one shader, driven by the same current field the boat feels ---------- */
+const gl=$('gl').getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});let un={};
+let WP=null;function waterBind(){gl.useProgram(WP.P);gl.bindBuffer(gl.ARRAY_BUFFER,WP.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,WP.ib);for(let i=0;i<4;i++)i===WP.a||i===WP.b?gl.enableVertexAttribArray(i):gl.disableVertexAttribArray(i);gl.vertexAttribPointer(WP.a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(WP.b,4,gl.FLOAT,false,32,16)}
+function glInit(){if(!gl)return;const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
+ gl.attachShader(P,sh(gl.VERTEX_SHADER,`precision highp float;attribute vec4 a,b;uniform vec4 cam,lens;uniform vec2 res;uniform float yaw,time,fl;varying vec2 wp,sp,rot;varying vec3 eye;varying float wl;
+void main(){vec2 d=a.xy-cam.xy;float c=cos(yaw),s=sin(yaw),fx=d.x*c+d.y*s,ry=-d.x*s+d.y*c,z=(b.x>5.?b.x-10.:b.x*min(fl,1.)*(1.+.14*sin(time*2.4+a.z*3.)))+(b.w<-500.?cam.w:b.w),cs=cos(lens.z),sn=sin(lens.z),dz=z-cam.z,w=fx*cs-dz*sn,h=fx*sn+dz*cs;
+ wl=b.x>5.?b.x-10.:0.;wp=a.xy;sp=a.zw;rot=vec2(b.y*c+b.z*s,b.z*c-b.y*s);eye=vec3(fx,ry,-dz);gl_Position=vec4((2.*lens.y-1.)*w+2.*lens.x/res.x*ry,2.*lens.x/res.y*h,w-3.,w);}`));
+ gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;
+uniform vec2 org,dim;uniform float time,U,fl;uniform vec3 th[14];uniform float wall;uniform sampler2D fld,sur;varying vec2 wp,sp,rot;varying vec3 eye;varying float wl;
+float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13+p.y*3.7);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return ns(p)*.6+ns(p*2.3+7.)*.4;}
+vec3 nd(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f),du=6.*f*(1.-f);float a=h2(i),b=h2(i+vec2(1,0)),c=h2(i+vec2(0,1)),k=a-b-c+h2(i+vec2(1,1));return vec3(a+(b-a)*u.x+(c-a)*u.y+k*u.x*u.y,du*(vec2(b-a,c-a)+k*u.yx));} // noise with its slope
+vec3 rip(vec2 p){vec3 a=nd(p),b=nd(p*2.7+5.);return vec3(a.x*.62+b.x*.38,a.yz*.62+b.yz*.75);}
+float lace(vec2 p){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;for(int y=0;y<2;y++)for(int x=0;x<2;x++){vec2 g=vec2(x,y)+floor(f+.5)-1.,o=g+.5+.42*(vec2(h2(i+g),h2(i+g+17.))-.5)*2.-f;float d=dot(o,o);if(d<a){b=a;a=d;}else if(d<b)b=d;}return clamp((sqrt(b)-sqrt(a))*1.7,0.,1.);} // 0 on the threads of a foam net
+vec2 peb(vec2 p,float s){vec2 q=p*s+vec2(ns(p*2.1),ns(p*2.1+31.))*2.2;q.x+=.5*mod(floor(q.y),2.);vec2 c=floor(q),f=fract(q)-.5;float r=h2(c);return vec2(smoothstep(.5,.2,length(f-(vec2(h2(c+3.),h2(c+9.))-.5)*.45)/(.45+r*.75)),r);}
+void main(){
+ vec2 p=sp,uv=(p-org)/dim;float dist=eye.x,far=smoothstep(24.,62.,dist),fade=1.-smoothstep(10.,46.,dist);vec3 V=normalize(vec3(-eye.xy,eye.z));
+ vec4 f=texture2D(fld,uv);vec2 v=(f.xy-.5)*12.*fl;float e=sp.y>90.?6.:(f.a-.5)*8.;
+ float wob=(ns(wp*1.7)-.5)*.35+(ns(wp*5.)-.5)*.14;e+=wob;
+ vec3 c,S=normalize(vec3(.72,-.55,.62));
+ if(e<0.){
+  vec4 su=texture2D(sur,uv);float am=min(fl,1.),slk=(1.-su.a)*am;vec2 h=vec2(.22/dim.x,.22/dim.y);
+  vec2 sl=vec2(texture2D(sur,uv+vec2(h.x,0.)).r-texture2D(sur,uv-vec2(h.x,0.)).r,texture2D(sur,uv+vec2(0.,h.y)).r-texture2D(sur,uv-vec2(0.,h.y)).r)*1.5/.44*am;
+  float spd=length(v),a=fract(time*.55),b=fract(time*.55+.5),w=abs(a*2.-1.),s=clamp(spd/(U*1.3),0.,1.),fo=clamp(f.b*mix(.42,.72,smoothstep(.3,.7,ns(p*vec2(.7,1.1)+3.)))+su.g,0.,1.)*am;
+  vec2 k=vec2(.8,1.9),pa=p-v*(a-.5)*1.8,pb=p-v*(b-.5)*1.8;
+  vec3 n=mix(rip(pa*k),rip(pb*k+19.),w);
+  float still=1.-smoothstep(.03,.22,spd/U);vec2 k2=vec2(2.6,.62);vec3 n2=rip(p*k2+vec2(time*.16,time*.05));n.x=mix(n.x,.5+(n2.x-.5)*.35,still);
+  vec2 g=mix(n.yz*k*mix(.09,.24,s),n2.yz*k2*.030,still)*(.35+.65*fade)*(1.+fo*2.2)+sl*.9;
+  g*=1.-.80*slk;n.x=mix(n.x,.5,slk*.8);
+  vec3 N=normalize(vec3(-(g.x*rot.x-g.y*rot.y),-(g.x*rot.y+g.y*rot.x),1.));
+  float nv=max(dot(N,V),0.),fr=.09+.91*pow(1.-nv,3.4);vec3 R=reflect(-V,N);
+  // through the surface: tea-stained shallows over cobble, blue-black where it runs deep and fast
+  float dep=.12+1.5*smoothstep(.1,2.1,-e),calm=1.-smoothstep(.14,.5,s);
+  vec2 bp=p+N.xy*.35;vec2 pb2=peb(bp,2.1);float ca=pow(1.-abs(2.*n.x-1.),5.)*.5;
+  vec3 bed=mix(th[2]*.62,mix(th[2],th[3],pb2.y),mix(.6,pb2.x,fade*.6))*(.85+ca*.5);
+  vec3 deep=mix(th[0],th[1],1.-calm);
+  c=mix(deep,bed,exp(-dep*th[13]));
+  float hz=(su.r*1.5-.5)*am,face=clamp(sl.x,-1.,1.);c*=mix(.80+.42*n.x,1.,calm*.7);c*=1.-.45*smoothstep(.0,-.22,hz);c+=vec3(.045,.20,.19)*smoothstep(.05,.62,hz)*(.55+.6*max(face,0.)); // troughs sink into shade, raised water glows green
+  // off the surface: sky overhead, the autumn woods near the banks
+  vec3 sky=mix(vec3(.80,.83,.78),vec3(.40,.62,.76),smoothstep(.05,.75,R.z));float fn=ns(wp*.55+N.xy*2.2),bk=smoothstep(-4.2,-.4,e)*smoothstep(.85,.35,R.z);
+  sky=mix(sky,mix(vec3(.10,.17,.09),mix(th[10],th[11],ns(wp*.4+40.)),smoothstep(.42,.62,fn)),bk*.85);
+  c=mix(c,sky,fr);
+  float sp1=max(dot(R,S),0.);c+=vec3(1.,.93,.78)*(pow(sp1,70.)*.42+pow(sp1,10.)*.10*(1.-still*.7))*(1.-fo*.6)*(.4+.6*fade);
+  {float gs=ns(vec2(p.x*.22-time*.75,p.y*1.9)),g2=ns(vec2(p.x*.5-time*1.4,p.y*4.2+9.));vec3 tc=th[1]*.95+vec3(0.,.01,.02)+vec3(.22,.36,.40)*smoothstep(.46,.80,gs*.7+g2*.3)*.6;c=mix(c,tc,smoothstep(.05,.9,slk)*.62);} // a tongue: black glass with long reflections drawn downstream
+  c*=1.-su.b*.42;
+  // foam: a torn net riding the current, thickening to solid white in the pile
+  float la=mix(lace(pa*vec2(1.15,1.9)),lace(pb*vec2(1.15,1.9)+7.),w),fi=mix(ns(pa*vec2(3.,6.)),ns(pb*vec2(3.,6.)+41.),w);
+  float q=fo*1.25+(.5-la)*.55+(fi-.5)*.6+(n.x-.5)*.5,m=smoothstep(.56,.84,q)*smoothstep(.06,.22,fo)*(.55+.45*fade)+smoothstep(.72,1.15,q)*.3;
+  float lap=smoothstep(.16,.02,abs(e+.16+.1*sin(time*1.7+wp.x*1.3+wp.y*1.7)))*smoothstep(.35,.65,fi)*.65;
+  m=clamp(max(m,lap*fade),0.,1.);vec3 fc=mix(vec3(.50,.62,.62),vec3(1.,.985,.93),clamp(.18+.62*dot(N,S)+(fi-.5)*.75+(la-.35)*.55+hz*.35,0.,1.));
+  c=mix(c,vec3(.55,.68,.66),fo*.16*(1.-m));c=mix(c,fc,m*.95);
+  c*=mix(1.,.62,smoothstep(-.5,-.02,e));
+ }else{
+  p=wp;vec2 pe=peb(p,5.4);float r=pe.y,g=pe.x;
+  vec3 gr=mix(th[4],mix(th[4]*1.85,th[5],r*r),mix(.55,g,fade));
+  gr*=mix(.42,1.,smoothstep(0.,.42,e));float gn=fb(p*1.3),gs=ns(p*9.);
+  vec3 mo=mix(th[6],th[7],gn*.75+gs*.3);
+  mo=mix(mo,mix(th[8],th[9],h2(floor(p*5.4)+5.)),step(.84,r)*g*fade*.85);
+  c=mix(gr,mo,smoothstep(.75,1.15,e+(gs-.5)*.35));c*=mix(1.,.70,smoothstep(2.,4.,e));
+  if(wall>0.){// basalt: upright columns, broken by ledges, wet at the foot and mossy at the lip
+   float t=wl/wall,x=sp.x*2.6+ns(sp*vec2(.7,1.3))*1.2,id=floor(x),fx=abs(fract(x)-.5)*2.,b1=h2(vec2(id,3.)),cut=ns(vec2(id*3.1,wl*2.4+b1*5.));
+   vec3 ba=mix(vec3(.085,.095,.105),vec3(.245,.255,.26),b1*.55+cut*.45)*(1.-.62*smoothstep(.72,1.,fx))*(.55+.6*t);ba=mix(ba,th[7]*(.45+.6*gs),smoothstep(.45,.75,gn+t*.28)*smoothstep(.25,.8,t));
+   ba*=mix(.55,1.,smoothstep(.0,.22,t));c=mix(c,ba,smoothstep(.01,.05,t)*(1.-smoothstep(.90,.99,t)));}
+ }
+ c=mix(c,th[12],far*.72);gl_FragColor=vec4(c,1.);}`));
+ gl.linkProgram(P);WP={P,vb:gl.createBuffer(),ib:gl.createBuffer(),a:gl.getAttribLocation(P,'a'),b:gl.getAttribLocation(P,'b')};waterBind();
+ for(const[i,n]of['fld','sur'].entries()){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.uniform1i(gl.getUniformLocation(P,n),i);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)}gl.depthFunc(gl.LEQUAL);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+ for(const n of['res','org','dim','cam','lens','time','U','yaw','fl','th','wall'])un[n]=gl.getUniformLocation(P,n);rockInit()}
+glInit();
+$('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();pause(1)});$('gl').addEventListener('webglcontextrestored',()=>{glInit();paint(R)});
+
+/* ---------- BOAT ---------- */
+const B={};const side=()=>({on:false,back:false,st:'',t:0,pull:0,pow:1,sw:false,lx:0,ly:0});let lastS=-1,lastT=-9;
+/* one paddle, two blades: a press puts that blade in and lifts the other */
+function press(i,back){if(!S.go){S.go=true;sayT=.01}const p=inp[i],o=inp[1-i];p.on=true;p.back=back;p.t=0;p.ph=0;p.pull=0;if(!(back&&o.st==='back'))o.st='';
+ if(back){recStroke(i,'b',1);p.st='back';splash(i);snd('stroke');return}
+ p.was=[lastS,lastT];if(S.c){S.c.alt=lastS===1-i?S.c.alt+1:0}p.pow=clamp((S.t-lastT)/T.rest,.2,1);p.sw=lastS===i&&S.t-lastT<1.3;p.st='pull';recStroke(i,p.sw?'s':'f',p.pow);lastS=i;lastT=S.t;splash(i);snd('stroke')}
+function letgo(i){recLift(i);const p=inp[i];p.on=false;p.back=false;if(p.st!=='pull')p.st=''}
+
+let S={mode:'menu',lv:0,t:0,flips:0,swims:0,tip:0,save:null},inp=[side(),side()];
+function put(x,y,a=0){Object.assign(B,{fly:0,bf:0,sink:0,hz:null,x,y,a,vx:R.L.U*.6,vy:0,w:0,bal:1,up:true,roll:0,rt:0,miss:0,bob:0,in:null,hit:0,air:0,load:0,lean:0});inp.forEach(s=>{s.st='';s.pull=0});lastS=-1;lastT=-9}
+const W1={},W2={},W3={};
+/* going over a ledge. A long stroke held through the lip lifts the bow and flies the boat past the pile (a boof);
+   without it the bow dives into the hole */
+const BOOF=[.24,.85];
+function overLedge(l){const p=inp.find(p=>p.on&&!p.back&&(p.st==='pull'||p.st==='rud')),t=p?p.t:0,sq=abs(wrap(B.a))<.65,boof=B.up&&p&&sq&&t>=BOOF[0]&&t<=BOOF[1],line=B.up&&sq&&l.w&&abs(B.y-l.y)<l.w,ok=boof||line;
+ B.bf=ok?1:0;B.ft=0;B.fT=B.fly=ok?.46+.13*l.d:.30+.12*l.d;B.z0=lvl(l.x-.5);B.vz=(lvl(l.x+2)-B.z0+4.9*B.fT*B.fT)/B.fT;B.led=l;
+ if(boof){B.vx=max(B.vx,3.4)+.9;S.boofs=(S.boofs||0)+1;ev('boof',t);snd('catch');delta('Boof!',0)}
+ else if(line){B.vx=max(B.vx,3.2)+.4;ev('line');snd('catch');delta('Clean line',0)}
+ else if(B.up){ev('plug',t);delta(!sq?'Went over sideways':!p?'No stroke over the ledge':t<BOOF[0]?'Stroke too late':'Stroke too early',1)}}
+function land(){B.fly=0;const c=cos(B.a),n=sin(B.a);for(let i=0;i<(B.bf?26:40);i++)drop(B.x+c*random()*1.2,B.y+n*random(),B.bf?2.6:3.4);for(let i=0;i<6;i++)puff(B.x+random(),B.y+(random()-.5)*1.4,.3,.5,.8);
+ if(B.bf){B.hit=.45;B.gr=max(B.gr||0,.7);snd('stroke')}else{B.vx*=.42;B.vy*=.5;B.sink=1;B.hit=.9;snd('flip');if(B.up)B.bal=max(0,B.bal-.24-.12*B.led.d-.35*abs(n))}}
+function step(dt){
+ S.t+=dt;const px0=B.x,py0=B.y;if(S.t>=S.gp.length*.1)S.gp.push([+B.x.toFixed(2),+B.y.toFixed(2),+B.a.toFixed(2)]);const c=cos(B.a),s=sin(B.a);
+ // blades: pull while the stroke lasts, then a held blade becomes a stern draw
+ let thrust=0,turn=0,rud=0;const both=inp[0].st==='back'&&inp[1].st==='back';
+ for(let i=0;i<2;i++){const p=inp[i],sd=i?1:-1;p.t+=dt;p.pull=0;if(!B.up){p.st='';continue}
+  if(p.st==='pull'){const q=p.t/T.stroke;if(q>=.8&&(p.t-dt)/T.stroke<.8&&S.c)S.c.full++;if(q>=1)p.st=p.on?'rud':'';else if(!p.on&&p.t>T.tap)p.st='';else{p.pull=sin(PI*q**.7)*p.pow;thrust+=T.thrust*p.pull*(p.sw?T.sweepPush:1);turn-=sd*T.turn*p.pull*(p.sw?T.sweep:1)}}
+  if(p.st==='rud'){rud=min(1,(p.t-T.stroke)/.2);turn-=sd*T.rudTurn*rud*(.75+.25*hypot(B.vx,B.vy)/2)}
+  if(p.st==='back'){if(S.c)S.c.bk+=dt;const ph=((both?S.t+i*T.backTime/2:p.t)/T.backTime)%1;if(ph<(p.ph||0)&&p.t>.2){splash(i);snd('stroke')}p.ph=ph;p.pull=ph<.65?sin(PI*ph/.65):0;thrust-=T.backPush*p.pull;turn+=sd*T.backTurn*p.pull}}
+ const m=met(B.x,B.y);
+ flow(B.x+c*T.half/m,B.y+s*T.half,W1);flow(B.x,B.y,W2);flow(B.x-c*T.half/m,B.y-s*T.half,W3);
+ const air=B.fly>0;if(air){thrust=turn=0;B.ft+=dt;B.fly-=dt}B.sink=max(0,B.sink-dt*1.6);
+ const u=air?0:(W1.u+W2.u+W3.u)/3-B.vx,v=air?0:(W1.v+W2.v+W3.v)/3-B.vy,al=u*c+v*s,la=-u*s+v*c;
+ const af=al*(T.dragF+T.dragF2*abs(al)+T.rudDrag*rud)+thrust,as=la*T.dragS;
+ B.vx+=(af*c-as*s)*dt;B.vy+=(af*s+as*c)*dt;
+ // bow and stern in different water: this is what spins you at an eddy line
+ const lb=-W1.u*s+W1.v*c,ls=-W3.u*s+W3.v*c,wf=air?B.w:(lb-ls)/(2*T.half);
+ B.w+=((wf*T.lineSpin-B.w)*T.spinDrag+turn)*dt;B.a+=B.w*dt;B.x+=B.vx*dt/m;B.y+=B.vy*dt;
+ // heading and speed are kept relative to the river, so a bend turns the river under the boat
+ {const da=-R.k(B.x)*B.vx*dt/m,q=B.vx;B.a+=da;B.vx=q-B.vy*da*T.carry;B.vy+=q*da*T.carry}
+ // balance
+ const br=inp[la>0?1:0].st?T.brace:rud?.6:1;let drain=max(0,abs(la)-T.tipAt)*T.tipRate*br;
+ const hole=!air&&R.holes.find(o=>B.x>o.x-.6&&B.x<o.x+2.2&&abs(B.y-o.y)<o.w);if(hole)drain+=(.12+.85*abs(s))*br;
+ const wv=R.waves.find(o=>B.x>o.x&&B.x<o.x+o.k*2.2&&abs(B.y-o.y)<o.w);if(wv)drain+=.32*max(0,abs(s)-.35)*br;
+ B.load=lerp(B.load,drain,min(1,dt*8));B.lean=lerp(B.lean,clamp(la*.35,-1,1),min(1,dt*6));B.bob=lerp(B.bob,hole?1:wv?.6:W2.f*.5,min(1,dt*5));
+ B.gr=max(0,(B.gr||0)-dt);if(B.gr)drain=0;
+ if(B.up)B.bal=clamp(B.bal+(drain>.02?-drain:T.recover*(B.in?3:1))*dt,0,1);
+ if(air&&B.fly<=0)land();else if(!air)for(const l of R.ledges)if(px0<l.x&&B.x>=l.x)overLedge(l);
+ // contact
+ for(const o of[1.05,.35,-.35,-1.05]){const px=B.x+c*o/m,py=B.y+s*o;
+  for(const k of R.rocks){const dx=(px-k.x)*m,dy=py-k.y,d=hypot(dx,dy),lim=k.R*.97+.27;if(d<lim&&d>0){bump(dx/d,dy/d,lim-d,px,py,m);if(dx<k.R*.6){const sd=k.bank?(k.y<R.c(k.x)?1:-1):(B.y>k.y?1:-1);B.vy+=sd*max(0,1.8-hypot(B.vx,B.vy))*3*dt}}}
+  for(const e of[-1,1]){const lim=R.c(px)+e*(R.h(px)-.3),over=(py-lim)*e;if(over>0){const sl=R.dc(px)+e*R.dh(px),q=hypot(sl,1);bump(sl*e/q,-e/q,over,px,py,m,true)}}}
+ B.hit=max(0,B.hit-dt*3);
+ if(B.up&&B.bal<=0){B.up=false;B.rt=0;B.miss=0;B.air=0;S.flips++;ev('flip',B.load);snd('flip');$('rt').textContent='Tap when the marker is in the blue';$('roll').hidden=false}
+ if(!B.up){B.rt+=dt;B.air+=dt;if(B.air>7&&!S.rope)swim()}
+ if(S.rope&&B.x>S.rope-3&&B.up){const early=S.ls<4;lesson(LES.length-1);if(early)say('Moving on. You can replay the lessons any time',4)}if(S.rope||R.L.pond){if(B.x<-5){B.x=-5;B.vx=max(0,B.vx)}}if(S.ls>=0)teach(dt)
+ B.in=null;for(const k of R.eddies){const z=wake(k,B.x,B.y);if(z.m>.5&&z.l<.95)B.in=k}
+ // gates: cross the line between the poles; a pole that meets the hull is a touch
+ for(const q of R.gates){if(abs(q.x-B.x)>4)continue;
+  if(!q.tc&&q.i>=S.next-1)for(const e of[-1,1]){const dx=(q.x-B.x)*m,dy=q.y+e*q.w/2-B.y,al=dx*cos(B.a)+dy*sin(B.a),ac=-dx*sin(B.a)+dy*cos(B.a);if(abs(al)<1.2&&abs(ac)<.4*(1-abs(al)*.45)+.05){q.tc=true;q.hit=e;q.sw=1;S.pen+=2;ev('touch',q.i+1);snd('hit',1.2);delta('Touch +2',1);if(q.st==='miss'){q.st='ok';S.n++;S.pen-=10;S.save=q;S.sp[q.i]=f2(S.t+S.pen);ev('gate',q.i+1)}}}
+  if(px0<q.x&&B.x>=q.x){const f=(q.x-px0)/(B.x-px0),ok=q.tc||abs(lerp(py0,B.y,f)-q.y)<q.w/2;
+   if(q.i===S.next){S.next++;q.st=ok?'ok':'miss';if(ok)S.n++;else{S.pen+=10;ev('miss',q.i+1);snd('hit',.8);delta('Missed gate '+(q.i+1)+' +10',1)}if(ok){ev('gate',q.i+1);snd('catch');S.save=q}
+    const tt=S.t+S.pen,bs=best[S.lv]?.sp?.[q.i];S.sp[q.i]=f2(tt);if(ok&&bs!==undefined){const d=tt-bs;delta((q.tc?'Touch +2, now ':'')+(abs(d)<.05?'even':(d<0?'−':'+')+abs(d).toFixed(1)),d>=.05)}}
+   else if(ok&&q.st==='miss'&&q.i===S.next-1){q.st='ok';S.n++;S.pen-=10;S.save=q;S.sp[q.i]=f2(S.t+S.pen);ev('gate',q.i+1);snd('catch');delta('Gate '+(q.i+1)+' made good',0)}}}
+ const tp=R.L.tips[S.tip];if(tp&&B.x>=tp[0]){S.tip++;say(tp[1],4)}
+ if(B.x>R.len&&B.up)finish();if(B.x>R.len+18)finish();
+}
+function bump(nx,ny,d,px,py,m,bank){B.x+=nx*d/m;B.y+=ny*d;
+ // a bank never holds the boat parallel: the stern pushes off it, so turning away always works
+ if(bank){const vn=B.vx*nx+B.vy*ny,out=-sin(B.a)*nx+cos(B.a)*ny,rn=((px-B.x)*m)*ny-(py-B.y)*nx;if(B.w*out>.05){B.vx+=nx*min(.5,B.w*out)*.12;B.vy+=ny*min(.5,B.w*out)*.12}
+  if(vn<0){B.vx-=nx*vn*1.1;B.vy-=ny*vn*1.1;const dw=-rn*vn*.9;if(dw*out>0)B.w+=dw;if(vn<-.7)knock(vn,px,py)}return}
+const rx=(px-B.x)*m,ry=py-B.y,vx=B.vx-B.w*ry,vy=B.vy+B.w*rx,vn=vx*nx+vy*ny;if(vn>=0)return;
+ const rn=rx*ny-ry*nx,j=-1.25*vn/(1+rn*rn*2);B.vx+=nx*j;B.vy+=ny*j;B.w+=rn*j*2;
+ if(vn<-.7)knock(vn,px,py)}
+function knock(vn,px,py){if(B.up)B.bal=max(0,B.bal-(-vn-.5)*.13);if(B.hit<.3){snd('hit',-vn);ev('hit',-vn)}B.hit=1;for(let i=0;i<16;i++)drop(px,py,2.2);for(let i=0;i<3;i++)puff(px,py,.3,.3,.6)}
+function tapRoll(){if(B.rt<.3)return;if(abs(mark()-.5)<.125){B.up=true;B.bal=.65;B.gr=1.8;ev('roll',B.miss);$('roll').hidden=true;snd('catch');say('Rolled up!',1.2);for(let i=0;i<24;i++)drop(B.x,B.y,2.6)}
+ else{B.miss++;snd('stroke');if(B.miss>2&&!S.rope)swim();else $('rt').textContent=B.miss===1?'Missed. Wait for the blue':'Last breath'}}
+const mark=()=>.5-.5*cos(B.rt*(2.3+.35*max(0,R.L.dif||0)));
+function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){put(k.x+1,k.y,0);B.vx=0}else put(0,R.c(0),R.dc(0));
+ S.cx=null;say(k?'Back to gate '+(k.i+1):'Back to the put-in',2.2)}
+
+/* ---------- RUN RECORDER ----------
+   One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
+   strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
+   track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
+const VER=27;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
+const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
+const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;$('rd').hidden=!rec};
+const ev=(k,v='')=>{if(rec&&S.mode==='run')rec.ev.push([f2(S.t),k,f2(B.x),f2(B.y),v===''?'':f2(v)])};
+function recStroke(i,kind,pow){if(!rec)return;const p=inp[i];recLift(i);p.re=[f2(S.t),i,kind,-1,f2(pow),f2(B.x),f2(B.y),deg(B.a),p.key?-1:Math.round(p.lx/W*100),p.key?-1:Math.round(p.ly/H*100)];rec.st.push(p.re)}
+function recLift(i){const e=inp[i].re;if(e){e[3]=f2(S.t-e[0]);inp[i].re=null}}
+function recTick(dt){if(!rec)return;rec.fr++;if(dt>.022)rec.s22++;if(dt>.04)rec.s40++;
+ if(S.t>=rec.nt){rec.nt=S.t+.25;rec.tr.push([f2(S.t),f2(B.x),f2(B.y),deg(B.a),f2(B.vx),f2(B.vy),B.up?f2(B.bal):-1,deg(cam.off),B.in?B.in.i:-1])}
+ if(S.t>rec.ns){rec.ns=S.t+20;recSave('running')}}
+async function recSave(end){const q=rec;if(!q||!db||(S.t<3&&!q.st.length))return;if(end)q.end=end;let ok=true;
+ const doc={ver:VER,rapid:R.L.name,lv:q.lv,at:q.at,end:q.end,time:f2(S.t),total:f2(S.t+S.pen),penalty:S.pen,gates:S.n,of:R.gates.length,splits:S.sp.join(),gateAt:R.gates.map(q=>[q.x,f2(q.y),q.w,q.st||'-',q.tc?'touch':''].join()).join(';'),flips:S.flips,swims:S.swims,x:f2(B.x),feelSpeed:q.fb.speed||'',feelTurn:q.fb.turn||'',
+  screen:W+'x'+H+(rot?' rotated':''),dpr:devicePixelRatio||1,quality:ql,frames:q.fr,fps:f2(q.fr/max(.1,S.t)),drawMs:f2(q.js/max(1,q.fr)),capped,over22ms:q.s22,over40ms:q.s40,tune:JSON.stringify({U:R.L.U,...T}),setting:JSON.stringify(tun),pondCurrent:R.L.pond?pondFl:'',tuned:!!(tunAll||R.L.pond),
+  strokes:q.st.map(a=>a.join()).join(';'),track:q.tr.map(a=>a.join()).join(';'),events:q.ev.map(a=>a.join()).join(';')};
+ if(q.busy){q.next=doc;return}q.busy=true;for(let d=doc;d;d=q.next){q.next=null;try{await db.doc('runs/'+q.id).set(d);ok=true}catch(e){ok=false}}
+ q.busy=false;if(rec===q&&S.mode==='end')$('sv').textContent=ok?(ownDb?'Run saved on this phone':'Run saved for tuning'):'This run couldn’t be saved';}
+function recUI(){const b=$('bR');b.hidden=!db;b.classList.toggle('on',recOn);b.lastChild.textContent=recOn?'Recording runs for tuning':'Not recording runs'}
+$('bR').onclick=()=>{recOn=!recOn;try{localStorage.eddyRec=recOn?'1':'0'}catch(e){}recUI()};
+$('fb').innerHTML=[['speed','River',['Too slow','Right','Too fast']],['turn','Turning',['Too stiff','Right','Too spinny']]].map(([k,l,o])=>`<div class="fq"><span>${l}</span>${o.map(t=>`<button data-k="${k}">${t}</button>`).join('')}</div>`).join('');
+$('fb').onclick=e=>{const b=e.target.closest('button');if(!b||!rec)return;rec.fb[b.dataset.k]=b.textContent;for(const o of b.parentNode.children)o.classList?.toggle('on',o===b);recSave()};
+/* outside Claude there is no database, so the last 60 runs stay in this browser until they are sent as a file */
+let kept={};const keptN=()=>Object.keys(kept).length;
+const keep=()=>{const k=Object.keys(kept).sort((a,b)=>kept[a].at<kept[b].at?-1:1);while(k.length>60)delete kept[k.shift()];for(;;){try{localStorage.eddyRuns=JSON.stringify(kept);return}catch(e){if(k.length<2)throw e;delete kept[k.shift()]}}};
+(async()=>{try{db=await window.claude?.use?.('db')||null}catch(e){db=null}
+ if(!db&&!window.claude){ownDb=true;try{kept=JSON.parse(localStorage.eddyRuns||'{}')||{}}catch(e){}db={doc:p=>({set:async d=>{kept[p.slice(5)]=d;keep();if(d.end!=='running')setTimeout(upload,50)}})};upload()}recUI();if(S.mode==='menu'&&page<0)mapUI()})();
+/* with a Firebase project named in the page, each finished run also goes to Firestore under this player's own random code.
+   The code is made on the phone and is never part of the page; whoever holds it can read these runs. */
+const FB=document.querySelector('meta[name="eddy:firebase"]')?.content||'';let pc='',sent={},upB=false,upErr=false;
+if(FB)try{pc=localStorage.eddyCode||'';if(!/^[a-z0-9]{24}$/.test(pc)){pc=[...crypto.getRandomValues(new Uint8Array(24))].map(v=>'abcdefghjkmnpqrstuvwxyz23456789'[v%31]).join('');localStorage.eddyCode=pc}sent=JSON.parse(localStorage.eddySent||'{}')||{}}catch(e){}
+const fv=v=>typeof v==='boolean'?{booleanValue:v}:typeof v==='number'?(Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v}):{stringValue:String(v??'')};
+const waiting=()=>Object.keys(kept).filter(k=>sent[k]!==kept[k].end+kept[k].time+kept[k].feelSpeed+kept[k].feelTurn);
+async function upload(){if(!FB||!pc||upB||!ownDb)return;upB=true;upErr=false;for(const id of waiting()){const d=kept[id],k=d.end+d.time+d.feelSpeed+d.feelTurn;if(rec&&rec.id===id&&d.end==='running')continue;
+  try{const q=await fetch(`https://firestore.googleapis.com/v1/projects/${FB}/databases/(default)/documents/players/${pc}/runs/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:Object.fromEntries(Object.entries(d).map(([a,v])=>[a,fv(v)]))})});if(!q.ok)throw 0;sent[id]=k;for(const i in sent)if(!kept[i])delete sent[i];try{localStorage.eddySent=JSON.stringify(sent)}catch(e){}}catch(e){upErr=true;break}}
+ upB=false;if(S.mode==='end'&&rec)$('sv').textContent=waiting().includes(rec.id)?'Run saved on this phone. It will upload later':'Run uploaded'}
+addEventListener('online',()=>upload());
+async function sendRuns(){const t=Object.entries(kept).map(([id,data])=>JSON.stringify({id,data})).join('\n'),f=new File([t],'eddy-out-runs.txt',{type:'text/plain'});
+ try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+/* progress as a short code, to carry medals and best times between copies of the game (ghosts stay behind) */
+const code=()=>'EDDY1:'+btoa(JSON.stringify({b:Object.fromEntries(Object.entries(best).map(([i,q])=>[i,{rv:q.rv,t:q.t,sp:q.sp}])),l:log,k:pc}));
+function takeCode(t){let q;try{q=JSON.parse(atob(t.trim().replace(/^EDDY1:/,'').replace(/\s/g,'')))}catch(e){return false}if(!q||typeof q.b!=='object'||typeof q.l!=='object')return false;
+ for(const i in q.b){const l=LV[i],n=q.b[i];if(l&&Number.isFinite(n?.t)&&(n.rv||1)===(l.rev||1)&&(!best[i]||n.t<best[i].t))best[i]={rv:n.rv,t:n.t,sp:Array.isArray(n.sp)?n.sp.map(Number):[],gp:[]}}
+ for(const i in q.l.k||{})if(LV[i]&&[0,1,2].includes(q.l.k[i]))log.k[i]=min(log.k[i]??9,q.l.k[i]);
+ for(const k of['f','n'])for(const i in q.l[k]||{})if(LV[i]&&Number.isFinite(q.l[k][i]))log[k][i]=max(log[k][i]||0,q.l[k][i]);
+ for(const i in q.l.d||{})if(LV[i]&&!log.d[i]&&!isNaN(new Date(q.l.d[i])))log.d[i]=new Date(q.l.d[i]).toISOString();
+ try{localStorage.eddySlalom=JSON.stringify(best)}catch(e){}logSave();if(FB&&/^[a-z0-9]{24}$/.test(q.k||'')&&q.k!==pc){pc=q.k;sent={};try{localStorage.eddyCode=pc;localStorage.eddySent='{}'}catch(e){}upload()}return true}
+
+/* ---------- PARTICLES ---------- */
+let foam=[],drops=[],ring=null;const NF=330;let mist=[],trail=[],rings=[],trT=0,brT=0;
+function drop(x,y,v){const a=random()*7,k=random()*v;drops.push({x,y,z:.1,vz:1+random()*v,vx:cos(a)*k,vy:sin(a)*k,t:0,l:.35+random()*.35,r:.04+random()*.08});if(drops.length>220)drops.shift()}
+function puff(x,y,z,r,l=.7){if(mist.length<46)mist.push({x,y,z,r,t:0,l:l*(.7+random()*.6),vx:(random()-.3)*.7,vy:(random()-.5)*.7,vz:.5+random()*.6})}
+function splash(i){const s=i?1:-1,c=cos(B.a),n=sin(B.a),x=B.x+c*.6-n*s*.8,y=B.y+n*.6+c*s*.8;for(let k=0;k<7;k++)drop(x,y,1.3);rings.push({x,y,t:0,l:1.1,r:.12});if(rings.length>14)rings.shift()}
+/* wake behind the hull, spray where the bow meets a wave, breath of mist off the ledges */
+function sprayStep(dt){const c=cos(B.a),n=sin(B.a),m=met(B.x,B.y);
+ if(S.mode==='run'&&S.go&&B.up){flow(B.x,B.y);const ru=B.vx-F.u,rv=B.vy-F.v,rel=hypot(ru,rv);trT-=dt;if(trT<=0){trT=.055;trail.push({x:B.x-c*1.05/m,y:B.y-n*1.05,nx:-n,ny:c,w:.16,q:ss(.35,2.4,rel),t:0})}
+  const lift=rise(B.x+c*1.1/m,B.y+n*1.1)-rise(B.x-c*.4/m,B.y-n*.4),sp=hypot(B.vx,B.vy);brT-=dt;if(lift>.14&&sp>2&&brT<=0){brT=.05;for(let k=0;k<4;k++){const sd=k%2?1:-1;drops.push({x:B.x+c*1.15/m,y:B.y+n*1.15,z:.25,vz:1.4+random()*1.8,vx:B.vx*.55+(c*.6-n*sd)*random()*1.6,vy:B.vy*.55+(n*.6+c*sd)*random()*1.6,t:0,l:.4+random()*.4,r:.05+random()*.09})}if(random()<.4)puff(B.x+c*1.1/m,B.y+n*1.1,.3,.35,.5)}}
+ for(const t of trail){t.t+=dt;flow(t.x,t.y);t.x+=F.u*dt/met(t.x,t.y);t.y+=F.v*dt;t.w+=dt*.62}while(trail.length&&trail[0].t>1.7)trail.shift();
+ for(const q of rings){q.t+=dt;q.r+=dt*.85;flow(q.x,q.y);q.x+=F.u*dt/met(q.x,q.y);q.y+=F.v*dt}rings=rings.filter(q=>q.t<q.l);
+ for(const o of R.holes)if(abs(o.x-B.x)<44&&random()<dt*(o.led?5:2.5)){const y=o.y+(random()*2-1)*o.w*.8;puff(o.x+1.2+random()*1.6,y,.12,.5+random()*.45,1.3);if(random()<.35)drops.push({x:o.x+1.1,y,z:.15,vz:.5+random()*.6,vx:random()*1.2-.2,vy:random()*.6-.3,t:0,l:.3+random()*.25,r:.025+random()*.035})}
+ for(const q of mist){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;q.r+=dt*.7}mist=mist.filter(q=>q.t<q.l)}
+function seedFoam(p,V,edge){for(let i=0;i<6;i++){p.x=V.x0+random()*(V.x1-V.x0);const c=R.c(p.x),h=R.h(p.x);p.y=c+(random()*2-1)*h;flow(p.x,p.y);if(random()<F.f+.16)break}p.t=edge?random()*2:0;p.l=1.2+random()*2;p.k=F.f;if(p.lf)p.l=5+random()*5}
+function foamStep(dt,V){while(foam.length<NF){const p={lf:foam.length%24===0?1+foam.length%3:0,sp:random()*6};seedFoam(p,V,1);foam.push(p)}
+ for(const p of foam){flow(p.x,p.y);p.u=F.u;p.v=F.v;p.x+=F.u*dt/met(p.x,p.y);p.y+=F.v*dt;p.k=F.f;p.t+=dt;p.sp+=dt*.8;if(p.t>p.l||p.x>V.x1+1||p.x<V.x0-1)seedFoam(p,V)}
+ for(const d of drops){d.t+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z=max(0,d.z+d.vz*dt);d.vz-=7*dt}drops=drops.filter(d=>d.t<d.l);if(ring){ring.t+=dt;if(ring.t>1)ring=null}}
+
+const L=[],LP=[];let LN=0;const ent=(d,k,o,i)=>{const e=LP[LN]||(LP[LN]=[0,0,null,0,0]);LN++;e[0]=d;e[1]=k;e[2]=o;e[3]=i;L.push(e)};
+/* ---------- DRAW: camera above and behind the boat, looking downstream ----------
+   world x runs downstream (up the screen), y runs to river right, z is height        */
+const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,D=1,V={x0:0,x1:30},cam={x:0,y:0,h:9,g:0,H:9,b:9.6,o:.5,yaw:0,off:0,rv:0,ot:0,ha:0,sc:0,v:{}},clock=0,FL=1,CS=1,SN=0;
+/* spring that eases in and out and never overshoots; t is roughly the lag in seconds */
+const ease=(k,to,t,dt)=>{const w=2/t,x=cam[k]-to,v=cam.v[k]||0,q=(v+w*x)*dt,z=exp(-w*dt);cam.v[k]=(v-w*q)*z;cam[k]=to+(x+q)*z};
+const Q=[0,0,1],A3=[0,0,0];let CY=1,SY=0,look=false;const calmFx=matchMedia('(prefers-reduced-motion:reduce)').matches,wrap=a=>{a=(a+PI)%(2*PI);return(a<0?a+2*PI:a)-PI};
+function PW(X,Y,z=0){const ex=X-cam.x,ey=Y-cam.wy,dx=ex*CY+ey*SY,dy=ey*CY-ex*SY,dz=z-cam.H,d=max(.6,dx*CS-dz*SN),k=FL/d;Q[0]=W*cam.o+dy*k;Q[1]=H/2-(dx*SN+dz*CS)*k;Q[2]=k;return Q}
+function PA(x,y,z){at(x,y,R,A3);return PW(A3[0],A3[1],z)}/* z above sea level */
+function P(x,y,z=0){at(x,y,R,A3);return PW(A3[0],A3[1],z+lvl(x))}/* screen x, y, pixels per metre */
+const mv=(x,y,z)=>{P(x,y,z);g.moveTo(Q[0],Q[1])},ln=(x,y,z)=>{P(x,y,z);g.lineTo(Q[0],Q[1])};
+function stand(a,s=1){const w=a.w*Q[2]*s,h=a.h*Q[2]*s;let im=a.c;if(a.mip){const z=a.c.width/(w*D);im=a.mip[z<1.6?0:z<3.2?1:z<5.6?2:3]}g.drawImage(im,Q[0]-w/2,Q[1]-h*a.ay,w,h)}
+function draw(dt){clock+=dt;
+ const me=S.mode==='menu',first=S.cx==null;if(first){S.cx=1;cam.v={}}
+ cam.sw=look; // looking downstream also lifts the camera
+ const up=(1-cos(cam.off))/2,h=cam.sw?T.camH*1.3:T.camH,b=(cam.sw?T.camBack*1.2:T.camBack)+2.6*up,ty=lerp(R.c(B.x+7),B.y,me?1:lerp(1,.55,max(0,cos(cam.off))));cam.o=me?.73:.5;
+ const gz=lvl(B.x+1.5);if(first){cam.h=h;cam.b=b;cam.fx=B.x;cam.y=ty;cam.g=gz}else{ease('g',gz,.45,dt);ease('h',h,.9,dt);ease('b',b,.9,dt);ease('fx',B.x,.3,dt);ease('y',ty,.55,dt)}cam.H=cam.h+cam.g;
+ {const ya=at(cam.fx+7*cos(cam.off),0,R,A3)[2],dz=T.follow*PI/180;
+  // follow the smoothed heading, not the wag of each stroke
+  if(first){cam.ha=wrap(B.a);cam.off=cam.ot=0;cam.rv=ya}
+  cam.ha=wrap(cam.ha+wrap(B.a-cam.ha)*(1-exp(-dt*4.5)));
+  // the camera may rest anywhere between lo and hi; both slide to zero as the bow comes back downstream
+  const a=cam.ha,m=abs(a),lo=max(0,m-dz),hi=m+dz*ss(.3,1.2,m),mid=(lo+hi)/2*Math.sign(a),half=(hi-lo)/2;
+  cam.ot=me?0:wrap(mid+clamp(wrap(cam.ot-mid),-half,half));
+  if(!first){ease('rv',ya,.45,dt);ease('off',cam.off+wrap((look?0:cam.ot)-cam.off),look?.3:.5,dt);cam.off=wrap(cam.off)}
+  cam.yaw=cam.rv+cam.off;at(cam.fx,cam.y,R,A3);CY=cos(cam.yaw);SY=sin(cam.yaw);cam.x=A3[0]-CY*cam.b;cam.wy=A3[1]-SY*cam.b}
+ // rough water rattles the view: a little in waves, more in a ledge, a knock on a hit
+ {const q=S.mode==='run'&&S.go&&!calmFx?min(1,(.10*ss(2.5,5,hypot(B.vx,B.vy))*ss(.3,1.2,R.fl*R.U(B.x)/2)+.55*max(0,B.bob-.06))*(.4+.3*(R.L.dif??-.3))+.55*B.hit*(.6+.2*(R.L.dif??-.5)))*T.shake:0;cam.sh=lerp(cam.sh||0,q,min(1,dt*7));const k=cam.sh*.0085,c=clock;
+  cam.sp=k*(sin(c*31)+.6*sin(c*47.3+1));cam.yaw+=k*.8*(sin(c*27.1+2)+.6*sin(c*41.7));CY=cos(cam.yaw);SY=sin(cam.yaw)}
+ const th=T.pitch*PI/180+cam.sp;CS=cos(th);SN=sin(th);FL=H/2/Math.tan(T.fov*PI/360);
+ {const f=(1+cos(cam.off))/2;V.x0=B.x-6-27*(1-f);V.x1=V.x0+39}
+ if(gl){const c=$('gl'),q=c.width/W;gl.viewport(0,0,c.width,c.height);gl.uniform2f(un.res,c.width,c.height);gl.uniform2f(un.org,R.x0-G/2,-YH-G/2);gl.uniform2f(un.dim,R.w*G,GH*G);gl.uniform4f(un.cam,cam.x,cam.wy,cam.H,cam.g);gl.uniform3fv(un.th,TH[R.th].c);gl.uniform1f(un.wall,R.wall);gl.uniform4f(un.lens,FL*q,cam.o,th,0);gl.uniform1f(un.yaw,cam.yaw);gl.uniform1f(un.time,clock%1000);gl.uniform1f(un.U,R.L.Uref||R.L.U);gl.uniform1f(un.fl,R.fl);gl.disable(gl.DEPTH_TEST);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);const i0=clamp((B.x-58-R.m0)*2|0,0,R.mn-1),i1=min(R.mn,i0+236);gl.drawElements(gl.TRIANGLES,(i1-i0)*R.mi,gl.UNSIGNED_SHORT,(6+i0*R.mi)*2);drawRocks(th,q,c.width,c.height)}
+ g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
+ drawSurface();
+ if(ring){g.beginPath();for(let a=0;a<=24;a++){const A=a/24*PI*2,r=1+ring.t*2.6;ln(ring.x+cos(A)*r,ring.y+sin(A)*r)}g.strokeStyle=`rgba(25,195,192,${1-ring.t})`;g.lineWidth=5;g.stroke()}
+ // turned around: arrows on the water show which way the river runs
+ {const f=S.mode==='run'?ss(.7,1.3,abs(cam.off)):0;if(f>0)for(let i=0;i<3;i++){const x=B.x+2.3+((clock*.9+i)%3)*.75,q=((clock*.9+i)%3)/3;g.globalAlpha=f*sin(PI*q)*.95;g.beginPath();mv(x-.45,B.y-.75);ln(x+.15,B.y);ln(x-.45,B.y+.75);g.strokeStyle='#04282a';g.lineWidth=.34*Q[2];g.stroke();g.strokeStyle='#5ff0ea';g.lineWidth=.18*Q[2];g.stroke()}g.globalAlpha=1}
+ // everything that stands up, far to near
+ L.length=0;LN=0;const far=B.x+58,near=B.x-56;
+ for(const t of R.trees){if(t.x>far+6)break;if(t.x<near-5)continue;PW(t.X,t.Y,t.z);const d=FL/Q[2];if(d>4&&Q[0]>-110*H/390&&Q[0]<W+110*H/390)ent(d,0,t)}for(const k of R.rocks)if(k.x<far&&k.x>near)ent(k.x,1,k);
+ for(const w of R.waves)for(let i=0;i<w.k;i++){const x=w.x+1+i*2.1;if(x<far&&x>near)ent(x,2,w,i)}
+ for(const o of R.holes)if(o.x<far&&o.x>near)ent(o.x+.6,3,o);ent(B.x,4);if(R.len<far&&R.len>near&&!R.L.pond)ent(R.len,5);for(const q of R.gates)if(q.x<far&&q.x>near)ent(q.x,6,q);
+ const gb=S.mode==='run'&&S.go?best[S.lv]?.gp:null;let gh=null;if(gb){const f=S.t*10,i=f|0;if(i+1<gb.length){const a=gb[i],b=gb[i+1],t=f-i;gh={x:lerp(a[0],b[0],t),y:lerp(a[1],b[1],t),a:lerp(a[2],b[2],t)};if(gh.x<far&&gh.x>near)ent(gh.x,7,gh)}}
+ for(const l of L)if(l[1]){const x=l[0];P(x,l[1]===4?B.y:l[1]===5?R.c(x):l[2].y);l[4]=x;l[0]=FL/Q[2];if(l[1]<5&&l[0]<3)l[0]=-1}
+ L.sort((a,b)=>b[0]-a[0]);const bd=FL/P(B.x,B.y)[2],bX=Q[0],bY=Q[1];
+ for(const[d,k,o,i,x]of L){if(d<0)continue;
+  if(k===0){PW(o.X,o.Y,o.z);const hid=d<bd&&abs(Q[0]-bX)<1.6*Q[2]&&bY<Q[1]&&bY>Q[1]-4.6*Q[2];g.globalAlpha=clamp((d-5)/3,0,1)*clamp((58-d)/12,0,1)*(hid?.35:1);if(g.globalAlpha>.01)stand(o.a,o.s);g.globalAlpha=1}
+  else if(k===1){P(x,o.y);const hid=d<bd&&bd-d<o.R*2&&abs(Q[0]-bX)<(o.R+.5)*Q[2];o.al=lerp(o.al??1,hid?.5:1,min(1,dt*7));g.globalAlpha=o.al;wipeRock(o);g.globalAlpha=1;
+  }
+  else if(k===2)wave(o,i,x);else if(k===3)hole(o);else if(k===4)boat(dt);else if(k===6)gate(o,dt);else if(k===7)ghost(o);
+  else{const a=R.c(x)-R.h(x)+.3,b=R.c(x)+R.h(x)-.3;g.beginPath();mv(x,a,.1);ln(x,b,.1);g.strokeStyle='#1d0e06';g.lineWidth=2;g.stroke();for(let j=0;j<15;j++){P(x,lerp(a,b,j/14),.16+.05*sin(clock*3+j));g.fillStyle=j%2?'#fff3d9':'#ff6a2b';g.beginPath();g.arc(Q[0],Q[1],.24*Q[2],0,7);g.fill()}}}
+ for(const q of mist){const t=q.t/q.l;const ma=seen(q.x,q.z+q.r*.5);if(ma<=0)continue;P(q.x,q.y,q.z);const k=q.r*Q[2]*1.6;g.globalAlpha=.24*sin(PI*min(1,t*.8+.2))*ma;g.drawImage(puffArt,Q[0]-k,Q[1]-k*.8,k*2,k*1.6)}
+ g.fillStyle='#fffdf2';for(const d of drops){g.globalAlpha=min(1,(1-d.t/d.l)*1.6);if(hid(d.x,d.z))continue;P(d.x,d.y,d.z);const k=d.r*Q[2];g.beginPath();g.ellipse(Q[0],Q[1],k*.8,k*(1+min(.8,abs(d.vz)*.2)),0,0,7);g.fill()}g.globalAlpha=1;
+ // ghost thumbs act out the current lesson
+ if(S.mode==='run'&&S.rope&&S.ls>=0&&S.ls<5&&!S.ok&&B.up){const c=S.lt,l=S.ls,k=(c/[1.1,1.7,.85,.85,1.6][l])%1;for(let i=0;i<2;i++){if(inp[i].on)continue;let on=false,f=0,dy=0;
+   if(l<2){const h=k*2-i;on=h>0&&h<1;f=clamp(h/(l?.8:.35),0,1);on=on&&h<(l?.85:.5)}else if(l===2||l===3){on=i===(l===2?1:0)&&k<.75;f=clamp(k/.7,0,1)}else{on=k<.9;f=1;dy=-34*ss(.1,.4,k)}
+   const need=l<2||l===4||i===(l===2?1:0),x=W*(i?.84:.16),y=H*.62;g.globalAlpha=need?.45:.12;g.lineWidth=5;g.strokeStyle='#fff3d9';g.beginPath();g.arc(x,y,40,0,7);g.stroke();if(!on)continue;
+   g.globalAlpha=.9;g.fillStyle='#fff3d9';g.beginPath();g.arc(x,y+dy,21,0,7);g.fill();g.strokeStyle=l===4?'#ff6a2b':'#19c3c0';g.lineWidth=8;g.beginPath();g.arc(x,y,40,-PI/2,-PI/2+PI*2*f);g.stroke();
+   if(l===4){g.beginPath();g.moveTo(x-13,y-58);g.lineTo(x,y-71);g.lineTo(x+13,y-58);g.stroke()}}g.globalAlpha=1}
+ // thumb ring: fills over a full stroke, turns gold while the held blade turns you, orange when backing
+ if(S.mode==='run')for(let i=0;i<2;i++){const p=inp[i];if(!p.on||p.key||!p.st)continue;const col={pull:'#19c3c0',rud:'#ffc93a',back:'#ff6a2b'}[p.st],y=p.ly;g.lineWidth=7;g.strokeStyle='#1a0c0599';g.beginPath();g.arc(p.lx,y,46,0,7);g.stroke();
+  g.strokeStyle=col;g.beginPath();g.arc(p.lx,y,46,-PI/2,-PI/2+PI*2*(p.st==='pull'?p.t/T.stroke:1));g.stroke();
+  if(p.st!=='pull'){g.font='800 17px "Baloo 2",system-ui,sans-serif';g.textAlign='center';const t=p.st==='rud'?'Turn':'Back',ty=y>70?y-60:y+76;g.lineWidth=5;g.strokeStyle='#1a0c05';g.strokeText(t,p.lx,ty);g.fillStyle=col;g.fillText(t,p.lx,ty)}}
+}
+const puffArt=(()=>{const c=mk(64,64),q=c.getContext('2d'),d=q.createRadialGradient(32,32,2,32,32,31);d.addColorStop(0,'#fffdf4ff');d.addColorStop(.45,'#fffdf4a0');d.addColorStop(1,'#fffdf400');q.fillStyle=d;q.fillRect(0,0,64,64);return c})();
+/* everything lying on the water: bubbles, drifting leaves, the boat's wake, paddle rings */
+/* water, spray and foam below a drop are out of sight behind its lip */
+function hid(x,z){return seen(x,z)<=0}
+function seen(x,z){let a=1;const c=cam.fx-cam.b;for(const l of R.ledges)if(x>l.x+.2&&c<l.x-1)a=min(a,1+(cam.H+(lvl(x)+z-cam.H)*(l.x-c)/(x-c)-lvl(l.x-.5))/.22);return clamp(a,0,1)}
+function drawSurface(){
+ for(let q=0;q<2;q++){g.beginPath();for(const p of foam){if(p.u===undefined||p.lf||p.k<.16||(p.k<.42?0:1)!==q)continue;const z=rise(p.x,p.y)+.02;if(hid(p.x,z))continue;P(p.x,p.y,z);if(Q[2]>FL/4)continue;g.moveTo(Q[0],Q[1]);ln(p.x-p.u*.07-.02,p.y-p.v*.07,z)}g.strokeStyle=q?'#fffaeab8':'#eef4e688';g.lineWidth=(q?2.2:1.5)*H/390;g.stroke()}
+ for(const p of foam){if(!p.lf||p.u===undefined||hid(p.x,0))continue;P(p.x,p.y,rise(p.x,p.y));const k=Q[2]*.62;if(Q[2]>FL/4||k<8)continue;const f=min(1,p.t*2,(p.l-p.t)*2);if(f<=0)continue;g.save();g.translate(Q[0],Q[1]);g.scale(1,.62);g.rotate(p.sp);g.globalAlpha=f*.8;g.fillStyle=['#b9822f','#a04a22','#c2a24a'][p.lf-1];g.beginPath();g.moveTo(-.16*k,0);g.quadraticCurveTo(0,-.12*k,.17*k,0);g.quadraticCurveTo(0,.12*k,-.16*k,0);g.fill();g.restore()}g.globalAlpha=1;
+ g.lineCap='butt';for(const sd of[-1,1]){for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],f=(1-b.t/1.7)**1.4*b.q;if(f<.03)continue;g.beginPath();mv(a.x+a.nx*sd*a.w/met(a.x,a.y),a.y+a.ny*sd*a.w,rise(a.x,a.y)+.03);ln(b.x+b.nx*sd*b.w/met(b.x,b.y),b.y+b.ny*sd*b.w,rise(b.x,b.y)+.03);g.globalAlpha=f*.75;g.strokeStyle='#f4fbf2';g.lineWidth=(.05+.06*f)*Q[2];g.stroke()}}g.lineCap='round';
+ for(let i=2;i<trail.length;i+=1){const b=trail[i],f=(1-b.t/1.1)*b.q;if(f<=.05)continue;P(b.x+sin(i*7.3)*.12,b.y+cos(i*5.1)*.16,rise(b.x,b.y)+.02);g.globalAlpha=f*.4;const r=(.10+b.t*.16)*Q[2];g.drawImage(puffArt,Q[0]-r*1.5,Q[1]-r*.8,r*3,r*1.6)}
+ for(const q of rings){const f=1-q.t/q.l;for(const e of[1,.6]){g.beginPath();for(let i=0;i<=18;i++){const A=i/18*PI*2;ln(q.x+cos(A)*q.r*e,q.y+sin(A)*q.r*e,.03)}g.globalAlpha=f*.6*e;g.strokeStyle='#f0faf4';g.lineWidth=max(1,.045*Q[2]);g.stroke()}}g.globalAlpha=1}
+/* a slalom gate: two striped poles hung from a wire, numbered; the next one glows on the water */
+function gate(q,dt){const nx=S.mode==='run'&&q.i===S.next,done=q.st!=='',x=q.x,c=R.c(x),h=R.h(x);q.sw=max(0,(q.sw||0)-dt*.6);
+ if(FL/P(x,q.y)[2]<3)return;const K=Q[2],al=done?.38:1;
+ if(nx){g.beginPath();mv(x-.35,q.y-q.w/2);ln(x-.35,q.y+q.w/2);ln(x+.35,q.y+q.w/2);ln(x+.35,q.y-q.w/2);g.closePath();g.fillStyle=`rgba(120,255,150,${.3+.14*sin(clock*5)})`;g.fill()}
+ g.globalAlpha=al*.8;g.beginPath();mv(x,c-h-1.3,3.1);ln(x,q.y,2.85);ln(x,c+h+1.3,3.1);g.strokeStyle='#1a0c05';g.lineWidth=max(1,.045*K);g.stroke();
+ for(const e of[-1,1]){const y=q.y+e*q.w/2,w=q.hit===e?q.sw*.5*sin(clock*13):0,g1=q.st==='miss'?'#e0402c':nx?'#17c257':'#14934a';
+  g.globalAlpha=al;P(x,y);g.fillStyle='#04141488';g.beginPath();g.ellipse(Q[0],Q[1],.24*K,.12*K,0,0,7);g.fill();
+  g.beginPath();mv(x+w,y+w,.25);ln(x,y,2.86);g.strokeStyle='#0d1f16';g.lineWidth=.23*K;g.stroke();
+  for(let i=0;i<6;i++){const a=.25+i*.435,b=a+.435,v=z=>w*(1-(z-.25)/2.6);g.beginPath();mv(x+v(a),y+v(a),a);ln(x+v(b),y+v(b),b);g.lineCap='butt';g.strokeStyle=i%2?'#fff8e8':g1;g.lineWidth=.16*K;g.stroke();g.lineCap='round'}}
+ P(x,q.y,2.95);const u=clamp(.52*K,15,30),n2=R.gates[q.i+1],wd=n2&&!done?1.12:.62;g.fillStyle=nx?'#17c257':done?(q.st==='miss'?'#e0402c':q.tc?'#c98a1a':'#2b5a45'):'#fff8e8';g.strokeStyle='#0d1f16';g.lineWidth=2;g.beginPath();g.rect(Q[0]-u*wd,Q[1]-u*.5,u*wd*2,u);g.fill();g.stroke();
+ g.fillStyle=nx||!done?'#0d1f16':'#fff8e8';g.font=`800 ${u*.86}px "Baloo 2",system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';{const X=Q[0],Y=Q[1];g.fillText(q.i+1,X-(wd>1?u*.5:0),Y+u*.07);
+  if(wd>1){// which way the next gate lies from here: ahead, half over, or hard over
+   if(q.dir===undefined){const a=at(x,q.y,R,[0,0,0]),b=at(n2.x,n2.y,R,[0,0,0]),t=wrap(Math.atan2(b[1]-a[1],b[0]-a[0])-a[2]);q.dir=Math.sign(t)*(abs(t)<.09?0:abs(t)<.36?.85:1.35)}
+   g.save();g.translate(X+u*.5,Y);g.rotate(q.dir);g.beginPath();g.moveTo(0,-u*.4);g.lineTo(u*.34,u*.02);g.lineTo(u*.12,u*.02);g.lineTo(u*.12,u*.38);g.lineTo(-u*.12,u*.38);g.lineTo(-u*.12,u*.02);g.lineTo(-u*.34,u*.02);g.closePath();g.fill();g.restore()}}
+ g.textBaseline='alphabetic';g.globalAlpha=1}
+/* your best run, as a pale boat */
+function ghost(o){const c=cos(o.a),s=sin(o.a),m=met(o.x,o.y),d=hypot((o.x-B.x)*m,o.y-B.y);g.globalAlpha=.16+.34*ss(.8,3,d);for(const[z,f]of[[.05,'#9fc6c6'],[.25,'#f4fffd']]){soft(g,HULL.map(([l,a])=>{P(o.x+(c*l-s*a)/m,o.y+s*l+c*a,z+.13*l*l);return[Q[0],Q[1]]}));g.fillStyle=f;g.fill()}
+ P(o.x-.1*c/m,o.y-.1*s,.6);g.beginPath();g.ellipse(Q[0],Q[1],.24*Q[2],.3*Q[2],0,0,7);g.fill();P(o.x-.1*c/m,o.y-.1*s,1);g.beginPath();g.arc(Q[0],Q[1],.18*Q[2],0,7);g.fill();g.globalAlpha=1}
+/* the crest of a standing wave tumbling back on itself; the wave body is real geometry in the shader */
+function wave(w,i,x){for(let j=0;j<9;j++){const h=hs(j,i+w.x),t=(clock*(1+h*.8)+h*7)%1,Y=w.y+(((j+h)/9)*2-1)*w.w*1.2+w.s*(x-w.x),c=crest(w,i,Y);if(c.h<.6)continue;const X=c.x-.05-t*.45;P(X,Y,rise(X,Y)+.03+.07*sin(PI*t));const r=(.03+.045*h)*sin(PI*t)*Q[2];if(r<.4||hypot(X-B.x,Y-B.y)<1.1)continue;const al=seen(X,rise(X,Y));if(al<=0)continue;g.globalAlpha=.7*al;g.fillStyle='#fffcf0';g.beginPath();g.ellipse(Q[0],Q[1],r*1.4,r*.8,0,0,7);g.fill()}g.globalAlpha=1}
+/* a ledge's pile: churn thrown up along the boil line */
+function hole(o){if(o.led&&o.first){const l=o.led,c=R.c(l.x),w=R.h(l.x)-.15,near2=l.x-B.x,q=S.mode==='run'&&!l.w?ss(26,14,near2)*ss(-.5,1,near2):0;
+  if(q>0)for(let i=0;i<9;i++){const y0=lerp(c-w,c+w,i/9+.02),y1=lerp(c-w,c+w,(i+1)/9-.02);g.beginPath();mv(l.x-3.3,y0,.05);ln(l.x-3.3,y1,.05);ln(l.x-1.25,y1,.03);ln(l.x-1.25,y0,.03);g.closePath();g.fillStyle=`rgba(255,201,58,${q*(.22+.10*sin(clock*6))})`;g.fill()}
+  g.beginPath();for(let i=0;i<=30;i++){const y=lerp(c-w,c+w,i/30);PA(l.x-.2+lipOff(l.x,y),y,lvl(l.x-.35)+rise(l.x-.2,y)+.03);hs(i,l.x)<.28?g.moveTo(Q[0],Q[1]):g.lineTo(Q[0],Q[1])}g.strokeStyle='#eafaf58c';g.lineWidth=max(1,.05*Q[2]);g.stroke()}const n=o.w*9|0;for(let i=0;i<n;i++){const h=hs(i,o.x),h2=hs(i+50,o.x),t=(clock*(.7+h*.7)+h*9)%1,y=o.y+((i+h2)/n*2-1)*o.w*(o.led?.92:.68),x=o.x+(o.led?lipOff(o.led.x,y):1.25*((y-o.y)/o.w)**2)+1+h2*1.5-t*.7,z=rise(x,y)+.02+.07*sin(PI*t),al=seen(x,z)*ss(46,30,x-B.x);if(al<=0)continue;P(x,y,z);const r=(.05+.10*h*h)*sin(PI*t)*Q[2];g.globalAlpha=.62*al;g.fillStyle=i%3?'#fbfaf0':'#d3e2dc';g.beginPath();g.ellipse(Q[0],Q[1],r*1.7,r*.75,0,0,7);g.fill()}g.globalAlpha=1}
+const HULL=[[1.28,0],[1.05,.14],[.7,.28],[.25,.37],[-.25,.37],[-.75,.29],[-1.05,.15],[-1.2,0],[-1.05,-.15],[-.75,-.29],[-.25,-.37],[.25,-.37],[.7,-.28],[1.05,-.14]];
+let pad=[[.3,-1,.75],[.3,1,.75]];
+/* hull stations: along, half width, deck height, deck crown, keel depth */
+const STN=[[-1.26,.02,.31,.0,.24],[-1.12,.13,.27,.03,.06],[-.85,.255,.225,.055,-.04],[-.5,.33,.205,.05,-.07],[-.1,.355,.20,.04,-.08],[.3,.34,.205,.075,-.08],[.65,.275,.225,.10,-.06],[.95,.18,.26,.08,.0],[1.2,.075,.315,.04,.14],[1.33,.015,.36,.0,.30]];
+const RIB=[[0,1],[.55,.72],[1,0],[.86,-.55],[.4,-1],[0,-1.08]];/* across, up (1 crown, 0 gunwale, -1 keel) */
+const VERT=[],FACE=[];{const n=RIB.length*2-2;for(const[l,w,d,cr,k]of STN)for(let i=0;i<n;i++){const m=i<RIB.length,q=RIB[m?i:n-i],a=q[0]*w*(m?1:-1),z=q[1]>=0?d+cr*q[1]:d+(d-k)*q[1];VERT.push([l,a,z])}
+ for(let j=0;j<STN.length-1;j++)for(let i=0;i<n;i++){const u=i<n/2?i:n-1-i;FACE.push({v:[j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i],deck:u<2,j})}}
+const PJ=VERT.map(()=>[0,0,0,0,0,0]),SUN=[.55,-.58,.6];let rollA=0;
+const tone=(c,k,sp=0)=>{const f=v=>clamp(v*k+sp*255,0,255)|0;return`rgb(${f(c[0])},${f(c[1])},${f(c[2])})`};
+function boat(dt){const c=cos(B.a),s=sin(B.a),m=met(B.x,B.y),lz=(x,y)=>rise(x,y)+lvl(x),h0=lz(B.x,B.y),hb=lz(B.x+c*.9/m,B.y+s*.9),hs=lz(B.x-c*.9/m,B.y-s*.9),e6=min(1,dt*9);
+ // ride the surface: heave and pitch follow the water under bow and stern
+ B.hz=lerp(B.hz??h0,(h0+hb+hs)/3,e6);B.pt=lerp(B.pt||0,clamp((hb-hs)/1.8,-.4,.4)+.09*B.bob*sin(clock*7)-.35*B.sink,e6);
+ if(B.fly>0){const t=B.ft;B.hz=B.z0+.1+B.vz*t-4.9*t*t;B.pt=lerp(B.pt,B.bf?.30-.45*t/B.fT:-.75,min(1,dt*12))}
+ rollA=lerp(rollA,B.up?B.lean*.42+.06*B.bob*sin(clock*5):PI*(rollA<0?-1:1),min(1,dt*(B.up?7:6)));const cr=cos(rollA),sr=sin(rollA),bz=B.hz+.05*B.bob*sin(clock*9)-.22*B.sink;
+ const loc=(l,a,z)=>{const q=z-.12,A=a*cr+q*sr,Z=.12+q*cr-a*sr;return[B.x+(c*l-s*A)/m,B.y+s*l+c*A,Z+bz+B.pt*l]},w=(l,a,z)=>{const p=loc(l,a,z);return PA(p[0],p[1],p[2])};
+ const L=(l,a,z)=>{w(l,a,z);g.lineTo(Q[0],Q[1])};
+ // light and view in camera space
+ const hd=at(B.x,B.y,R,A3)[2]+B.a-cam.yaw,ch=cos(hd),sh=sin(hd),dir=(l,a,z)=>{const A=a*cr+z*sr,Z=z*cr-a*sr;return[l*ch-A*sh,l*sh+A*ch,Z]};
+ // shadow on the water
+ g.beginPath();soft(g,HULL.map(([l,a])=>{P(B.x+(c*l*1.06-s*a*1.15+.06)/m,B.y+s*l*1.06+c*a*1.15+.26,h0-lvl(B.x)+.01);return[Q[0],Q[1]]}));g.fillStyle='#02101480';g.fill();
+ VERT.forEach((v,i)=>{w(v[0],v[1],v[2]);const q=PJ[i];q[0]=Q[0];q[1]=Q[1];q[2]=FL/Q[2]});
+ const vis=[];for(const f of FACE){const[a,b,d,e]=f.v.map(i=>PJ[i]),ar=(d[0]-a[0])*(e[1]-b[1])-(d[1]-a[1])*(e[0]-b[0]);if(ar>=0)continue;f.d=a[2]+b[2]+d[2]+e[2];vis.push(f)}
+ vis.sort((a,b)=>b.d-a.d);g.lineWidth=.8;
+ for(const f of vis){const[a,b,d,e]=f.v.map(i=>VERT[i]),u=[d[0]-a[0],d[1]-a[1],d[2]-a[2]],v=[e[0]-b[0],e[1]-b[1],e[2]-b[2]];let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const q=hypot(...n)||1,md=[(a[0]+d[0])/2-0,(a[1]+d[1])/2,(a[2]+d[2])/2-.1];if(n[1]*md[1]+n[2]*md[2]<0)n=n.map(x=>-x);
+  const N=dir(n[0]/q,n[1]/q,n[2]/q),di=max(0,N[0]*SUN[0]+N[1]*SUN[1]+N[2]*SUN[2]),sp=max(0,N[0]*-.05+N[1]*-.36+N[2]*.93)**26;
+  const col=!f.deck?[13,116,124]:f.j===1||f.j===7?[255,243,217]:[26,200,196];g.fillStyle=g.strokeStyle=tone(col,.42+.72*di,f.deck?sp*.34:0);g.beginPath();f.v.forEach((i,k)=>k?g.lineTo(PJ[i][0],PJ[i][1]):g.moveTo(PJ[i][0],PJ[i][1]));g.closePath();g.fill();g.stroke()}
+ if(cr<.1){for(let i=0;i<9;i++){const l=.8*sin(i*2+clock*3),a=.5*cos(i*3+clock*4);PA(B.x+(c*l-s*a)/m,B.y+s*l+c*a,B.hz+.04);g.fillStyle='#fffdf2b0';g.beginPath();g.arc(Q[0],Q[1],(.05+.04*sin(i+clock*7))*Q[2],0,7);g.fill()}return}
+ const el=(l,a,rl,ra,z,col)=>{g.beginPath();for(let i=0;i<18;i++){const A=i/18*PI*2;L(l+cos(A)*rl,a+sin(A)*ra,z)}g.closePath();g.fillStyle=col;g.fill()};
+ // cockpit rim and spray deck
+ el(-.08,0,.47,.275,.262,'#0a2a2e');el(-.08,0,.42,.235,.285,'#20262c');el(-.05,-.03,.30,.15,.31,'#333b43');
+ // paddle: the pulling blade enters by the feet and leaves by the hip
+ const ai=inp.findIndex(p=>p.st&&(p.st!=='back'||p.pull>0)),ap=inp[ai],sd=ap?(ai?1:-1):0;let l=0;if(ap)l=ap.st==='rud'?-.95:ap.st==='back'?-.45+1.35*clamp(ap.ph/.65,0,1):.95-1.4*min(1,ap.t/T.stroke);
+ const goal=sd?[0,1].map(i=>(i?1:-1)===sd?[l,sd*(ap.st==='rud'?.6:.78),.02]:[.45-l*.4,-sd*.85,ap.st==='rud'?1.05:1.35]):[[.3,-1.02,.72+.1*sin(clock*2)],[.3,1.02,.72-.1*sin(clock*2)]],e=min(1,dt*22);pad.forEach((p,i)=>p.forEach((_,j)=>{const v=lerp(p[j],goal[i][j],e);p[j]=Number.isFinite(v)?v:[.3,i?1:-1,.75][j]}));
+ const mid=f=>[0,1,2].map(j=>lerp(pad[0][j],pad[1][j],f)),pt=v=>{w(v[0],v[1],v[2]);g.lineTo(Q[0],Q[1])},tw=clamp(Math.atan2(pad[1][0]-pad[0][0],max(.4,pad[1][1]-pad[0][1])),-.7,.7)*-.55,ct=cos(tw),st=sin(tw),bl=-B.lean*.12,fw=.05;
+ // torso: rings from hips to shoulders, turned with the stroke
+ const tor=(l,a,z)=>{const k=(z-.3)/.55;return[-.1+l*ct+a*st*-1+fw*k,a*ct+l*st+bl*k*2,z]};
+ const rgs=[[.30,.15,.20],[.46,.165,.225],[.62,.175,.25],[.74,.15,.25],[.82,.09,.15]],K=14,col=[[205,72,20],[255,104,38],[255,112,46],[255,138,76]];
+ const body=[];for(let r=0;r<4;r++)for(let i=0;i<K;i++){const A=(i+.5)/K*PI*2,a0=i/K*PI*2,a1=(i+1)/K*PI*2,N=dir(cos(A+tw),sin(A+tw),r===3?.9:.12),nl=hypot(...N);if(r<3&&N[0]*.77-N[2]*.6>.25)continue;const q=[[r,a0],[r,a1],[r+1,a1],[r+1,a0]].map(([R2,t])=>{const o=rgs[R2],p=tor(cos(t)*o[1],sin(t)*o[2],o[0]);w(...p);return[Q[0],Q[1],FL/Q[2]]});body.push([q[0][2]+q[2][2]-r*.05,q,tone(r===1&&abs(sin(A))<.5?[255,214,92]:col[r],.66+.62*max(0,(N[0]*SUN[0]+N[1]*SUN[1]+N[2]*SUN[2])/nl))])}
+ body.sort((a,b)=>b[0]-a[0]);const torso=()=>{for(const[,q,f]of body){g.fillStyle=g.strokeStyle=f;g.lineWidth=.8;g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.stroke()}};
+ // arms: shoulder, elbow, hand on the shaft
+ const limb=(a,b,wd,c1,c2)=>{for(const[k,q,o]of[[1,c1,0],[.45,c2,-.02]]){g.beginPath();w(a[0],a[1]+o,a[2]-o);g.moveTo(Q[0],Q[1]);w(b[0],b[1]+o,b[2]-o);g.lineTo(Q[0],Q[1]);g.strokeStyle=q;g.lineWidth=wd*k*Q[2];g.stroke()}};
+ const arm=(a,f)=>{const sh=tor(.02,a*.23,.74),hn=mid(f),eb=[(sh[0]+hn[0])/2-.06,(sh[1]+hn[1])/2+a*.13,(sh[2]+hn[2])/2-.1];limb(sh,eb,.14,'#0c3f49','#1d6674');limb(eb,hn,.115,'#0c3f49','#1d6674');w(...hn);g.fillStyle='#d99a6c';g.beginPath();g.arc(Q[0],Q[1],.07*Q[2],0,7);g.fill()};
+ const pd=()=>{g.beginPath();pt(pad[0]);pt(pad[1]);g.strokeStyle='#0d1114';g.lineWidth=.065*Q[2];g.stroke();g.beginPath();pt(mid(.2));pt(mid(.8));g.strokeStyle='#59636b';g.lineWidth=.022*Q[2];g.stroke();
+  for(const i of[0,1]){const a=pad[i],b=mid(i?.80:.20),x=[a[0]-b[0],a[1]-b[1],a[2]-b[2]],q=hypot(...x)||1,o=[.115,0,.05*(i?1:-1)],sh=[[0,.12],[.25,.75],[.6,1],[.9,.8],[1.08,.25]];
+   for(const[k,f]of[[1,'#d8931a'],[.72,'#ffc93a']]){const v=[];for(const[t,h]of sh)v.push([b[0]+x[0]*t+o[0]*h*k,b[1]+x[1]*t,b[2]+x[2]*t+o[2]*h*k]);for(const[t,h]of sh.slice().reverse())v.push([b[0]+x[0]*t-o[0]*h*k,b[1]+x[1]*t,b[2]+x[2]*t-o[2]*h*k]);g.beginPath();soft(g,v.map(p=>{w(...p);return[Q[0],Q[1]]}));g.fillStyle=f;g.fill()}
+   g.beginPath();pt(b);pt([b[0]+x[0]*.9,b[1]+x[1]*.9,b[2]+x[2]*.9]);g.strokeStyle='#fff1b8';g.lineWidth=.03*Q[2];g.stroke()}};
+ const head=()=>{const p=tor(.03,0,.95);w(p[0],p[1],.86);let r=.13*Q[2];g.fillStyle='#b9764c';g.beginPath();g.arc(Q[0],Q[1],r,0,7);g.fill();w(p[0],p[1],1.0);r=.195*Q[2];const x=Q[0],y=Q[1],q=g.createRadialGradient(x-r*.42,y-r*.5,r*.08,x,y,r*1.08);q.addColorStop(0,'#fff6cf');q.addColorStop(.3,'#ffd04a');q.addColorStop(.75,'#eda31c');q.addColorStop(1,'#a8690c');g.fillStyle=q;g.beginPath();g.ellipse(x,y,r,r*.95,0,0,7);g.fill();
+  g.strokeStyle='#7a4a08';g.lineWidth=max(1,r*.13);for(const o of[-.32,.32]){const f=[cos(hd+tw),sin(hd+tw)],nx=-f[1]*o*r,ny=0;g.beginPath();g.moveTo(x+f[1]*r*.55+f[0]*o*r,y-f[0]*r*.5+f[1]*o*r*.5-r*.12);g.lineTo(x-f[1]*r*.3+f[0]*o*r,y+f[0]*r*.28+f[1]*o*r*.5-r*.12);g.stroke()}
+  if(ch<.2){w(p[0]+.16,p[1],.93);g.fillStyle='#22303a';g.beginPath();g.ellipse(Q[0],Q[1],r*.6,r*.26,0,0,7);g.fill()}};
+ // draw order depends on which way the paddler faces
+ if(ch>0){pd();arm(-1,.32);arm(1,.68);torso();head()}else{torso();head();arm(-1,.32);arm(1,.68);pd()}
+}
+
+/* ---------- SOUND ---------- */
+let A=null,mute=false;try{mute=localStorage.eddyMute==='1'}catch(e){}
+function audio(){if(A){A.c.resume?.();return}try{const c=new(window.AudioContext||webkitAudioContext)(),o=c.createGain();o.gain.value=mute?0:.8;const lim=c.createDynamicsCompressor();o.connect(lim);lim.connect(c.destination);
+ const b=c.createBuffer(1,c.sampleRate*3,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.96+(random()*2-1)*.2;d[i]=l}for(let i=0;i<4000;i++){const t=i/4000;d[i]=d[i]*t+d[d.length-4000+i]*(1-t)}
+ const s=c.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=3-4000/c.sampleRate;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=700;const v=c.createGain();v.gain.value=0;s.connect(f);f.connect(v);v.connect(o);s.start();A={c,o,b,f,v}}catch(e){}}
+function snd(n,k=1){if(!A||mute)return;const c=A.c,t=c.currentTime,v=c.createGain();v.connect(A.o);
+ if(n==='catch'){for(const[i,f]of[523,784].entries()){const o=c.createOscillator(),e=c.createGain();o.type='triangle';o.frequency.value=f;o.connect(e);e.connect(v);e.gain.setValueAtTime(0,t+i*.12);e.gain.linearRampToValueAtTime(.22,t+i*.12+.02);e.gain.exponentialRampToValueAtTime(.001,t+i*.12+.4);o.start(t+i*.12);o.stop(t+i*.12+.45)}return}
+ if(n==='hit'){const o=c.createOscillator();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(50,t+.16);v.gain.setValueAtTime(min(.6,.2*k),t);v.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(v);o.start(t);o.stop(t+.22);return}
+ const s=c.createBufferSource(),f=c.createBiquadFilter();s.buffer=A.b;f.type='bandpass';f.frequency.value=n==='flip'?420:1100+random()*500;f.Q.value=.8;s.connect(f);f.connect(v);const L=n==='flip'?.7:.26;v.gain.setValueAtTime(.001,t);v.gain.linearRampToValueAtTime(n==='flip'?1.4:.55,t+.05);v.gain.exponentialRampToValueAtTime(.001,t+L);s.start(t,random()*2);s.stop(t+L)}
+function soundIcon(){$('bS').innerHTML=`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8.5v5h3.5L11 17V5L6.5 8.5z" fill="currentColor" stroke-linejoin="round"/>${mute?'<path d="M15 9l4 4M19 9l-4 4"/>':'<path d="M14.5 8q2 3 0 6M17.500 6q3.500 5 0 10"/>'}</svg>`}
+
+/* ---------- FLOW OF PLAY ---------- */
+const MED=['#ffc93a','#d5dde0','#d98a4e'],MN=['Gold','Silver','Bronze'],medal=(l,t)=>l.med.findIndex(m=>t<=m);
+const coin=(k,s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="${k<0?'none':MED[k]}" stroke="#2a160c" stroke-width="2"${k<0?' stroke-dasharray="4 3.500"':''}/>${k<0?'':'<circle cx="13" cy="13" r="6.500" fill="none" stroke="#2a160c" stroke-opacity=".45" stroke-width="1.800"/>'}</svg>`;
+let best={};try{best=JSON.parse(localStorage.eddySlalom||'{}')||{};LV.forEach((l,i)=>{if(best[i]&&(best[i].rv||1)!==(l.rev||1))delete best[i]})}catch(e){}
+/* the logbook: best medal per run (kept even when a course changes), flips, runs finished, and the day a river was finished */
+let log={k:{},f:{},n:{},d:{}};try{Object.assign(log,JSON.parse(localStorage.eddyLog||'{}'))}catch(e){}
+for(const i in best){const k=LV[i]?medal(LV[i],best[i].t):-1;if(k>=0)log.k[i]=min(log.k[i]??9,k)}
+const logSave=()=>{try{localStorage.eddyLog=JSON.stringify(log)}catch(e){}},won=i=>log.k[i]!==undefined;
+const riverOf=i=>CIRC.findIndex(c=>c.runs&&(c.runs.includes(i)||c.fin===i)),finOpen=c=>won(c.fin)||c.runs.every(won),riverOpen=n=>n===0||!!CIRC[n].early||!!(CIRC[n-1].fin&&won(CIRC[n-1].fin));
+const logRun=()=>{if(riverOf(S.lv)<0||tunAll||S.logged)return;S.logged=true;if(S.flips)log.f[S.lv]=(log.f[S.lv]||0)+S.flips;logSave()};
+const fmt=t=>{t=floor(t*10+.001);return floor(t/600)+':'+String(floor(t%600/10)).padStart(2,'0')+'.'+t%10};
+/* short coloured callout under the clock: splits and penalties */
+let dT=0;function delta(t,bad){const e=$('dl');e.textContent=R.L.tut||R.L.pond?t.replace(/ \+\d+.*/,''):t;e.className='on'+(bad?' bad':'');dT=1.5}
+let sayT=0;function say(t,s){$('msg').textContent=t;$('msg').classList.add('on');sayT=s}
+let page=0,atR=-1;/* page: -1 the map, or a river */
+function menu(to=-1){if(S.mode==='pause'){recSave('quit');logRun()}rec=null;recUI();applyTune(false);page=to;const lv=to>=0&&CIRC[to].runs?CIRC[to].runs[1]:1;if(atR!==lv||S.mode!=='menu'){S={mode:'menu',lv:0,t:0,n:0,tip:99,cx:null};R=build(LV[lv]);atR=lv;const x=LV[lv].wall?26:27;put(x,R.c(x)-1.8,.35);foam=[]}
+ for(const p of['hud','end','pause','log'])$(p).hidden=true;$('menu').hidden=to>=0;$('river').hidden=to<0;to<0?mapUI():riverUI()}
+function mapUI(){const q=c=>c.pin,line=CIRC.map((c,i)=>(i?'L':'M')+q(c)).join('');
+ $('map').innerHTML=`<svg viewBox="20 0 930 596" aria-hidden="true"><path d="${USA[0]}" fill="#6b3f1e" stroke="#f6e6c4" stroke-width="4" stroke-linejoin="round"/><path d="${USA[1]}" fill="none" stroke="#2a160c" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/><path d="${line}" fill="none" stroke="#19c3c0" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/></svg>`+
+  CIRC.map((c,i)=>{const o=c.runs&&riverOpen(i),d=c.fin&&won(c.fin);return`<button class="pin ${c.lab}${o?' open':''}${d?' done':''}" data-i="${i}" style="left:${(c.pin[0]-20)/9.3}%;top:${c.pin[1]/5.96}%" aria-label="${c.name}, ${c.place}"><b>${i+1}</b><span>${c.name}</span></button>`}).join('');
+ let seen=false;try{seen=localStorage.eddyTut==='1'}catch(e){}$('lvT').classList.toggle('new',!seen);{const f=ownDb&&!navigator.standalone&&!matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&matchMedia('(pointer:coarse)').matches;$('fsn').hidden=!f;$('mn').style.minHeight=f?'48px':''}$('mn').textContent='Six rivers. Medal your way down each one to reach the next.'}
+$('map').onclick=e=>{const b=e.target.closest('.pin');if(!b)return;const i=+b.dataset.i,c=CIRC[i];if(c.runs&&riverOpen(i))menu(i);else $('mn').textContent=c.runs?`${c.name}, ${c.place}. Opens with a medal in the ${CIRC[i-1].name} final.`:`${c.name}, ${c.place}. Not built yet.`};
+function riverUI(){const c=CIRC[page],lock='<svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 12V9a5 5 0 0 1 10 0v3" fill="none" stroke="#2a160c" stroke-width="2.500"/><rect x="5.500" y="11.500" width="15" height="11" rx="2.500" fill="#2a160c"/></svg>';
+ $('rn').textContent=c.name;$('rp').textContent=c.place+(c.early&&!won(CIRC[page-1].fin??-1)?', stop '+(page+1)+', open early':', stop '+(page+1));
+ $('lvs').innerHTML=c.runs.concat(c.fin).map(i=>{const l=LV[i],b=best[i],o=!l.final||finOpen(c),left=c.runs.filter(j=>!won(j)).length;return`<button class="lv${l.final?' fin':''}" data-i="${i}"${o?'':' disabled'}><span>${l.final?'Final: ':''}${l.name}<small>${o?l.cls+', '+l.gates.length+' gates':`Medal in ${left===3?'all 3 runs':left===1?'1 more run':left+' more runs'} to open`}</small></span><span class="tb">${b?fmt(b.t)+'<small>best</small>':o?fmt(l.med[0])+'<small>gold</small>':''}</span>${o?coin(log.k[i]??-1,30):lock}</button>`}).join('')}
+$('lvs').onclick=e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)start(+b.dataset.i)};
+function logUI(){$('lgs').innerHTML=CIRC.filter((c,i)=>c.runs&&riverOpen(i)).map(c=>{const a=c.runs.concat(c.fin),fl=a.reduce((q,i)=>q+(log.f[i]||0),0),n=a.reduce((q,i)=>q+(log.n[i]||0),0),d=log.d[c.fin];
+  return`<div class="pg"><div class="ph"><b>${c.name}</b><small>${c.place}</small></div>${a.map(i=>`<div class="pl">${coin(log.k[i]??-1,22)}<span>${LV[i].name}</span><em>${best[i]?fmt(best[i].t):'–'}</em></div>`).join('')}<div class="pf">${n} ${n===1?'run':'runs'} finished, ${fl} ${fl===1?'flip':'flips'}</div>${d?`<div class="stamp">Finished<b>${new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</b></div>`:''}</div>`}).join('');$('lgC').hidden=!ownDb||!FB;$('lgS').hidden=!ownDb||!keptN()||(FB&&!waiting().length);$('lgS').textContent='Send runs ('+(FB?waiting().length:keptN())+')';$('log').hidden=false}
+function start(i){if(S.mode==='pause'||S.mode==='run'){recSave('restarted');logRun()}atR=-1;audio();applyTune(LV[i].pond||tunAll);R=build(LV[i]);look=false;$('bL').classList.remove('on');S={mode:'run',go:false,lv:i,t:0,pen:0,next:0,sp:[],gp:[],flips:0,swims:0,n:0,tip:0,save:null,cx:null};put(0,R.c(0),R.dc(0));foam=[];drops=[];mist=[];trail=[];rings=[];ring=null;inp=[side(),side()];for(const p of['menu','river','log','mov','end','pause','roll'])$(p).hidden=true;$('hud').hidden=false;$('msg').classList.remove('on');$('dl').className='';recNew(i);const L=R.L,sp=L.tut||L.pond;S.go=!!sp;$('tm').hidden=$('pn').hidden=!!sp;$('bT').hidden=!L.pond;S.c={alt:0,full:0,bk:0};S.rope=L.rope||0;S.ls=-1;$('les').hidden=true;if(sp)B.vx=0;if(L.tut)lesson(0);else say(L.pond?'Play here. Tap Tune to change how the boat handles':'Tap left or right to start the clock',L.pond?5:99)}
+function finish(){if(S.mode!=='run')return;if(R.L.pond){const y=clamp(B.y,-6,6);B.x-=R.len+4;B.y=y;B.in=null;S.next=0;S.cx=null;for(const q of R.gates){q.st='';q.tc=false;q.hit=0}return}$('stars').hidden=!!R.L.tut;[0,1].forEach(recLift);S.mode='end';$('sv').textContent=rec?'Saving run…':'';$('fb').hidden=!rec;for(const b of $('fb').querySelectorAll('.on'))b.classList.remove('on');recSave('finished');$('roll').hidden=true;$('hud').hidden=true;$('end').hidden=false;[0,1].forEach(letgo);snd('catch');
+ const L=R.L,b=best[S.lv],tt=f2(S.t+S.pen),pb=!b||tt<b.t,k=medal(L,tt);for(const q of R.gates)if(!q.st)q.st='miss';
+ if(R.L.tut){try{localStorage.eddyTut='1'}catch(e){}$('eh').textContent='You’re ready';$('es').textContent='Root Beer Riffle is next. Same strokes, faster water.';$('ew').hidden=true;$('eR').textContent='Do it again';$('eN').textContent='Root Beer Riffle';$('eN').hidden=false;$('fb').hidden=true;return}$('eR').textContent='Run it again';$('eR').className='';$('eN').className='q';
+ if(!tunAll){const c=CIRC[riverOf(S.lv)],was=finOpen(c),had=won(S.lv);log.n[S.lv]=(log.n[S.lv]||0)+1;if(k>=0)log.k[S.lv]=min(log.k[S.lv]??9,k);S.news='';if(L.final&&k>=0&&!had){log.d[S.lv]=new Date().toISOString();S.news=`${c.name} finished. It’s stamped in your logbook`}else if(!was&&finOpen(c))S.news='The final is open: '+LV[c.fin].name;logRun()}
+ {const c=CIRC[riverOf(S.lv)],a=c.runs.concat(c.fin),j=a[a.indexOf(S.lv)+1],o=j!==undefined&&(j!==c.fin||finOpen(c));S.nx=o?j:-1;$('eN').textContent=j===c.fin?'Run the final':'Next rapid';if(S.news&&o){$('eR').className='q';$('eN').className=''}}
+ if(pb&&!tunAll){best[S.lv]={rv:L.rev||1,t:tt,sp:S.sp,gp:S.gp};try{localStorage.eddySlalom=JSON.stringify(best)}catch(e){}}
+ $('eh').textContent=fmt(tt)+(pb&&b&&!tunAll?', new best':'');
+ $('es').textContent=(S.pen?`${fmt(S.t)} on the water, ${S.pen} seconds in penalties`:'Clean run, no penalties')+(b?(pb?`. ${(b.t-tt).toFixed(1)} faster`:`. ${(tt-b.t).toFixed(1)} off your best`):'')+(tunAll?'. Your pond settings are on, so times aren’t saved':'');$('ew').textContent=S.news||'';$('ew').hidden=!S.news;$('fb').hidden=!rec||!!S.news;
+ $('stars').innerHTML=L.med.map((m,i)=>`<div class="${tt<=m?'':'no'}">${coin(tt<=m?i:-1,28)}${MN[i]} ${fmt(m)}</div>`).join('');$('eN').hidden=S.nx<0}
+/* ---------- LEARN TO PADDLE: the still-water lessons; the moving water is taught by tips along the river ---------- */
+const LES=[
+ ['Tap left, then right. Keep switching sides',()=>S.c.alt>=6],
+ ['Now press longer. A full ring is a full stroke',()=>S.c.full>=4],
+ ['Press the right side again and again. You turn left',()=>B.a<S.a0-.75],
+ ['Now the left side, again and again. You turn right',()=>B.a>S.a0+.75],
+ ['Press and push your thumb up to back-paddle. Stop the boat',()=>S.c.bk>.45&&hypot(B.vx,B.vy)<.5],
+ ['Everyone flips. Tap when the marker is in the blue to roll up',()=>S.fl&&B.up],
+ ['Now paddle through the green gate',()=>S.next>0]];
+function lesson(i){S.ls=i;S.lt=0;S.c={alt:0,full:0,bk:0};S.a0=B.a;S.fl=false;S.ok=0;$('les').textContent=LES[i][0];$('les').className='';$('les').hidden=false;if(i===LES.length-1)S.rope=0}
+function teach(dt){S.lt+=dt;if(S.ls===5&&!S.fl&&S.lt>2.2){S.fl=true;B.up=false;B.rt=B.miss=B.air=0;snd('flip');$('rt').textContent='Tap when the marker is in the blue';$('roll').hidden=false}
+ if(S.ok){S.ok-=dt;if(S.ok<=0){S.ok=0;lesson(S.ls+1)}return}
+ if(S.lt>.4&&LES[S.ls][1]()){if(S.ls>=LES.length-1){S.ls=-1;$('les').hidden=true;return}S.ok=1.1;snd('catch');$('les').textContent=['Good','That’s it','Nice','Got it'][S.ls%4];$('les').className='ok'}}
+/* ---------- TEST POND: live handling settings, kept as a percentage of the standard boat ---------- */
+const TUN=[['power','Stroke power',['thrust']],['glide','Glide',['dragF','dragF2'],-1],['turn','Turn per stroke',['turn']],['same','Drive when repeating a side',['sweepPush']],['hold','Hold-to-turn',['rudTurn']],['back','Back-paddle',['backPush']],
+ ['grip','Sideways grip',['dragS']],['spin','Spin damping',['spinDrag']],['line','Eddy-line spin',['lineSpin']],['len','Full stroke length',['stroke']],['tip','Tippiness',['tipRate']],['shake','Camera shake',['shake']]];
+function applyTune(on){Object.assign(T,T0);if(on)for(const[k,,ks,d]of TUN){const m=(tun[k]??100)/100;for(const q of ks)T[q]=d<0?T0[q]/m:T0[q]*m}}
+function saveTun(){try{localStorage.eddyTune=JSON.stringify({tun,all:tunAll,fl:pondFl})}catch(e){}}
+function tuneUI(){$('tg').innerHTML=TUN.map(([k,l])=>[k,l,(tun[k]??100)+'%',(tun[k]??100)!==100]).concat([['fl','Pond current',pondFl.toFixed(2)+' m/s',pondFl!==0]]).map(([k,l,v,c])=>`<div class="tr${c?' ch':''}"><span>${l}</span><button data-k="${k}" data-d="-1" aria-label="Less ${l}">−</button><b>${v}</b><button data-k="${k}" data-d="1" aria-label="More ${l}">+</button></div>`).join('');$('tA').textContent=tunAll?'Used on rapids: on':'Used on rapids: off';$('tA').classList.toggle('on',tunAll)}
+function tuneOpen(v){tunOpen=v;$('tune').hidden=!v;if(v){[0,1].forEach(letgo);tuneUI()}else{applyTune(true);R.fl=pondFl;recSave('tuned');say('Settings on. Try them',1.8)}}
+let spd=0,trn=0;function pondRead(){flow(B.x,B.y);spd=lerp(spd,hypot(B.vx-F.u,B.vy-F.v),.12);trn=lerp(trn,abs(B.w)*57.3,.12);return`${spd.toFixed(1)} m/s through the water, turning ${Math.round(trn/5)*5}°/s`}
+function pause(p){if(p&&S.mode==='run'){S.mode='pause';$('pause').hidden=false;recSave('paused');[0,1].forEach(letgo)}else if(!p&&S.mode==='pause'){S.mode='run';$('pause').hidden=true;audio()}}
+{const b=$('bL'),f=v=>e=>{if(look!==v)ev('look',v?1:0);look=v;b.classList.toggle('on',v)};b.addEventListener('pointerdown',f(true));for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,f(false))}
+$('bP').onclick=()=>pause(1);$('bT').onclick=()=>tuneOpen(true);$('tC').onclick=()=>tuneOpen(false);
+$('tR').onclick=()=>{tun={};pondFl=0;saveTun();tuneUI()};$('tA').onclick=()=>{tunAll=!tunAll;saveTun();tuneUI()};
+$('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;if(k==='fl')pondFl=clamp(+(pondFl+d*.25).toFixed(2),0,3);else{const v=clamp((tun[k]??100)+d*10,k==='shake'?0:30,300);if(v===100)delete tun[k];else tun[k]=v}saveTun();tuneUI()};$('pG').onclick=()=>pause(0);$('pR').onclick=()=>start(S.lv);$('pM').onclick=$('eM').onclick=()=>menu(riverOf(S.lv));$('lvT').onclick=()=>start(tutI);$('lvP').onclick=()=>start(pondI);$('lvL').onclick=logUI;$('lgS').onclick=sendRuns;let mvK=false;$('lgC').onclick=()=>{mvK=true;$('mvh').textContent='Run code';$('mvt').value=pc;$('mvp').textContent='Send this code to Claude once, so it can read your runs. Anyone who has it can read them too.';$('mvL').hidden=true;$('mov').hidden=false};$('lgM').onclick=()=>{mvK=false;$('mvh').textContent='Move progress';$('mvL').hidden=false;$('mvt').value=code();$('mvp').textContent='Copy this code, then paste it into the other copy of the game. Or paste a code here and load it.';$('mov').hidden=false};$('mvX').onclick=()=>{$('mvt').blur();$('mov').hidden=true;logUI()};
+$('mvC').onclick=async()=>{const t=$('mvt');t.value=mvK?pc:code();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.setSelectionRange(0,1e6);try{ok=document.execCommand('copy')}catch(e){}}$('mvp').textContent=ok?(mvK?'Copied. Paste it into your chat with Claude.':'Copied. Paste it into the other copy of the game.'):'Select the code and copy it by hand.'};
+$('mvL').onclick=()=>{$('mvp').textContent=takeCode($('mvt').value)?'Loaded. The better of the two is kept for each run.':'That code didn’t work. Copy all of it and try again.'};$('lgX').onclick=()=>{$('log').hidden=true};$('rB').onclick=()=>menu();$('eR').onclick=()=>start(S.lv);$('eN').onclick=()=>start(R.L.tut?0:S.nx);
+$('bG').onclick=()=>start(S.lv);$('bS').onclick=()=>{mute=!mute;audio();if(A)A.o.gain.value=mute?0:.8;try{localStorage.eddyMute=mute?'1':'0'}catch(e){}soundIcon()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause(1);A?.c.suspend?.()}else if(A)A.c.resume?.()});
+
+/* ---------- INPUT ---------- */
+const st=$('stage');let rot=false,ox=0,oy=0;const loc=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX-ox,e.clientY-oy];
+st.addEventListener('pointerdown',e=>{if(e.target.closest('button')||S.mode!=='run'||tunOpen)return;e.preventDefault();audio();if(!B.up){tapRoll();return}
+ const[x,y]=loc(e),i=x<W/2?0:1,p=inp[i];if(p.on&&p.id!==undefined&&p.id!==e.pointerId)return;Object.assign(p,{id:e.pointerId,y0:y,lx:x,ly:y,key:false});press(i,false);try{st.setPointerCapture(e.pointerId)}catch(_){}});
+st.addEventListener('pointermove',e=>{const p=inp.find(p=>p.on&&p.id===e.pointerId);if(!p)return;const[x,y]=loc(e);p.lx=x;p.ly=y;
+ // push the thumb up to back-paddle; bring it back down to stop
+ const i=inp.indexOf(p);if(!p.back){p.y0=max(p.y0,y);if(p.y0-y>18){p.y0=y;if(p.st==='pull'&&p.t<.2){[lastS,lastT]=p.was;if(rec&&rec.st.at(-1)===p.re){rec.st.pop();p.re=null}}press(i,true)}}else{p.y0=min(p.y0,y);if(y-p.y0>18){p.y0=y;recLift(i);p.back=false;p.st=''}}});
+const up=e=>inp.forEach((p,i)=>{if(p.id===e.pointerId){letgo(i);p.id=undefined}});st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+for(const n of['touchstart','touchmove','gesturestart','contextmenu','dblclick'])st.addEventListener(n,e=>{if(!e.target.closest?.('button'))e.preventDefault()},{passive:false});
+const K={KeyA:[0,0],ArrowLeft:[0,0],KeyD:[1,0],ArrowRight:[1,0],KeyZ:[0,1],KeyC:[1,1]};
+addEventListener('keydown',e=>{if(e.code==='Escape'){pause(S.mode==='run');return}if(e.repeat||S.mode!=='run')return;if(e.code==='KeyS'){look=true;return}if(!B.up&&(K[e.code]||e.code==='Space')){tapRoll();return}const k=K[e.code];if(k){e.preventDefault();inp[k[0]].key=true;press(k[0],!!k[1])}});
+addEventListener('keyup',e=>{if(e.code==='KeyS')look=false;const k=K[e.code];if(k)letgo(k[0])});addEventListener('blur',()=>inp.forEach((p,i)=>{letgo(i);p.id=undefined}));
+
+/* ---------- FIT: always landscape. On an upright phone the whole game turns sideways ---------- */
+let ql=0;/* quality steps down: 0 full, 2 lightest */
+function fit(){const w=innerWidth,h=innerHeight,touch=matchMedia('(pointer:coarse)').matches;rot=h>w&&touch;st.classList.toggle('rot',rot);
+ if(rot){W=h;H=w;st.style.cssText=`left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0;transform:translateX(${w}px) rotate(90deg)`;ox=oy=0}
+ else{W=w;H=min(h,w*.62);oy=(h-H)/2;ox=0;st.style.cssText=`left:0;top:${oy}px;width:${W}px;height:${H}px`}
+ st.style.setProperty('--sh',H+'px');D=min(devicePixelRatio||1,[2,1.6,1.3][ql]);cv.width=W*D;cv.height=H*D;const q=min(D,[1.5,1.15,.85][ql]);$('gl').width=W*q;$('gl').height=H*q}
+addEventListener('resize',fit);
+
+/* ---------- LOOP ---------- */
+let last=0,sdt=1/60,slow=0,cool=2,tried=0,capped=false;const STEP=1/120;
+function tick(dt){if(S.mode==='run'&&S.go&&!tunOpen){const n=max(1,Math.ceil(dt/STEP-.05));for(let i=0;i<n&&S.mode==='run';i++)step(dt/n)}
+ else if(S.mode==='menu'){B.vx=B.vy=0;B.bob=.3;B.a=.35+.06*sin(clock*1.3)}
+ if(S.mode!=='pause'){foamStep(dt,V);sprayStep(dt)}draw(S.mode==='pause'?0:dt);
+ if(S.mode==='run'){if(dT>0&&(dT-=dt)<=0)$('dl').className='';if(sayT>0&&(sayT-=dt)<=0)$('msg').classList.remove('on');$('bal').firstChild.style.transform=`scaleX(${B.bal})`;$('bal').firstChild.style.background=B.bal<.35?'#ff6a2b':'#19c3c0';
+  const e=S.rope?`Lesson ${S.ls+1} of ${LES.length}`:R.L.pond?pondRead():`Gate ${min(S.next+1,R.gates.length)}/${R.gates.length}`,t=fmt(S.t),pn=S.pen?'+'+S.pen:'';if($('pn').textContent!==pn)$('pn').textContent=pn;if($('ed').textContent!==e)$('ed').textContent=e;if($('tm').textContent!==t)$('tm').textContent=t;const tn=S.mode==='run'&&B.up&&(abs(cam.off)>.8||look);if($('bL').hidden===tn){$('bL').hidden=!tn;if(tn&&S.lv===0&&!S.lk){S.lk=1;say('Teal arrows point downstream. Hold the button to look that way',4.5)}}if(tn)$('bL').firstChild.style.transform=`rotate(${-cam.off}rad)`;
+  if(!B.up)$('bar').lastChild.style.left=mark()*100+'%'}
+ if(A){flow(B.x,B.y);const q=S.mode==='run'?.35+.5*F.f+.1*hypot(F.u,F.v):.2;A.v.gain.value=lerp(A.v.gain.value,S.mode==='pause'?0:q,.06);A.f.frequency.value=lerp(A.f.frequency.value,450+900*F.f+120*hypot(F.u,F.v),.06)}}
+function loop(t){const dt=min(.05,(t-last)/1000||0);last=t;
+ // even out timer noise, and drop resolution a notch if the phone can't keep up
+ sdt=abs(dt-sdt)<.007?lerp(sdt,dt,.15):dt;cool-=dt;slow=lerp(slow,dt>.0215?1:0,.03);if(S.mode==='run'&&!capped&&cool<0){if(tried&&slow>.6){capped=true;ql=tried-1;tried=0;fit()}else if(slow>.6&&ql<2){ql++;tried=ql;cool=3;slow=0;fit()}else tried=0}
+ if(!window.__hold){const t0=performance.now();tick(sdt);if(S.mode==='run'&&S.go){recTick(dt);if(rec)rec.js+=performance.now()-t0}}requestAnimationFrame(loop)}
+{const c=mk(180,180),q=c.getContext('2d');q.fillStyle='#4a2612';q.fillRect(0,0,180,180);q.strokeStyle='#f6e6c4';q.lineWidth=13;q.lineCap='round';q.beginPath();for(let a=0;a<13;a+=.1)q.lineTo(90+cos(a)*(8+a*4.600),90+sin(a)*(8+a*4.600));q.stroke();q.fillStyle='#19c3c0';q.beginPath();q.ellipse(128,52,38,13,-.7,0,7);q.fill();const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL();if(!document.querySelector('link[rel=apple-touch-icon]'))document.head.append(l)}
+window.__eddy={vee,lesson,tuneOpen,get T(){return T},recTick,get pad(){return pad},get cam(){return cam},set look(v){look=v},press,letgo,met,get B(){return B},get S(){return S},get R(){return R},get inp(){return inp},start,step,tick,wake,flow,tapRoll,mark};
+soundIcon();fit();menu();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
