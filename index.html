@@ -196,11 +196,32 @@ const LV=[
   rocks:[[28,.5,1.4,1],[54,-1,2.3,1],[70,-.5,1.4,1],[89,1,2.3,1],[156,.5,1.4,1],[176,-1,2.3,1],[195,1,2.2,1]],
   waves:[[62,0,2.8,5],[168,0,2.8,5]],holes:[],tongues:[[199,0,2,6.5]],ledges:[[45,1],[105,1],[117,1],[129,1.1],[215,2.6]],
   tips:[[1,'A drop, the stairs, then Husum Falls'],[88,'Stairs. One long stroke each'],[194,'Husum Falls. Straight, and hold that stroke']]}
+, // the Nantahala: big smooth rocks with pillows. A sixth number after the eddy flag marks a pillow
+ {name:"Patton’s Run",dif:.8,amp:.42,cls:'Class II+',th:'nanta',U:2.7,len:198,w:3.5,seed:83,mx:.6,h:x=>5.8+.4*sin(x*.06+2),med:[49,58,72],
+  bends:[[10,38,-55],[54,44,95],[104,42,-90],[152,38,60]],gates:[[18,-.2],[38,.3],[59,-.2],[80,.35],[101,-.3],[121,.25],[141,-.3],[162,.3],[183,0]],
+  rocks:[[49,.33,2.0,1,1],[69,-1,2.3,1],[91,.33,2.0,1,1],[111,1,2.3,1],[131,.33,2.0,1,1],[152,-.33,1.9,1,1],[173,-1,2.3,1]],
+  waves:[[62,.05,3,4],[113,0,3,4],[165,.2,3,4]],tongues:[],holes:[],
+  tips:[[1,'Cold, clear and fast. Watch for the big smooth rocks'],[34,'Water piled on a rock is a pillow. It slides you off, so skim its shoulder'],[80,'Skim the next one on its left']]},
+ {name:"Delebar’s Rock",dif:1,amp:.45,cls:'Class II+',th:'nanta',U:2.75,len:212,w:3.4,seed:97,mx:.6,h:x=>5.9+.45*sin(x*.05+1),med:[54,65,80],
+  bends:[[8,36,60],[50,42,-95],[108,42,90],[156,40,-60]],gates:[[18,.25],[38,-.25],[59,.3],[78,-.1],[97,-.45],[124,-.35],[144,.3],[163,-.25],[181,.2],[199,-.05]],
+  rocks:[[28,.33,1.9,1,1],[49,-1,2.3,1],[68,.33,1.9,1,1],[107,.14,2.7,1,1],[135,1,2.3,1],[154,.33,2.0,1,1],[172,-.33,1.7,1,1],[190,1,2.2,1]],
+  waves:[[62,-.1,3,4],[124,.1,3,5]],tongues:[[80,-.35,1.9,7]],holes:[],
+  tips:[[1,'More pillows, closer together'],[84,'Delebar’s Rock. Left side, close to the pillow']]},
+ {name:'The Bump',dif:1.2,amp:.52,cls:'Class II+',th:'nanta',U:2.85,len:226,w:3.4,seed:109,mx:.6,h:x=>5.8+.4*sin(x*.06),med:[50,60,76],
+  bends:[[8,38,-60],[52,42,95],[104,40,-90],[178,36,50]],gates:[[19,-.2],[39,.2],[60,-.25],[81,.25],[102,-.2],[123,0],[142,0],[166,-.05],[185,-.35],[209,.1]],
+  rocks:[[30,-.33,1.9,1,1],[50,1,2.3,1],[71,-.33,1.9,1,1],[92,.33,2.0,1,1],[112,-1,2.3,1],[197,-.33,1.9,1,1],[176,1,2.2,1]],
+  waves:[[42,0,3,4],[126,0,3.3,9],[150,.05,3.2,8]],tongues:[],holes:[[190,.42,2.1]],
+  tips:[[1,'Pillows up top, big waves below'],[116,'The Bump. Bow first, straight through the waves'],[168,'Hole at the bottom. Go left']]},
+ {name:'Nantahala Falls',dif:1.6,amp:.5,cls:'Class III',final:true,th:'nanta',U:2.85,len:234,w:3.4,seed:127,mx:.6,h:x=>5.7+.4*sin(x*.06+3),med:[54,65,82],
+  bends:[[8,38,60],[52,44,-95],[104,42,95],[152,30,-40]],gates:[[19,.2],[39,-.2],[60,.25],[80,-.25],[101,.2],[121,-.15],[142,.15],[162,.15],[180,.25],[203,-.2]],
+  rocks:[[29,.33,1.9,1,1],[50,1,2.3,1],[70,.33,2.0,1,1],[90,-.33,1.9,1,1],[111,-1,2.3,1],[131,-.33,1.9,1,1],[152,-1,2.2,1]],
+  waves:[[42,.1,3,4],[104,.05,3,5],[144,.1,3,5],[215,0,3.2,5]],tongues:[[179,.25,2,6],[203,-.2,2,6]],holes:[],ledges:[[186,.9,.25,2],[210,1.2,-.2,2]],
+  tips:[[1,'Pillows, waves, then the falls'],[158,'Nantahala Falls is two drops. Right on the first, then left'],[187,'Now left']]}
 ];
 const tutI=3,pondI=4;
 /* The circuit, in order. A river with no runs yet is still to be built */
 const CIRC=[{"name": "Wolf", "town": "White Lake, Wisconsin", "place": "Wisconsin", "runs": [0, 1, 2], "fin": 5, "pin": [616, 157], "lab": "t"},
- {"name": "Nantahala", "town": "Bryson City, North Carolina", "place": "North Carolina", "pin": [711, 371], "lab": "b"},
+ {"name": "Nantahala", "town": "Bryson City, North Carolina", "place": "North Carolina", "runs": [10, 11, 12], "fin": 13, "early": true, "pin": [711, 371], "lab": "b"},
  {"name": "Arkansas", "town": "Buena Vista, Colorado", "place": "Colorado", "pin": [321, 293], "lab": "b"},
  {"name": "White Salmon", "town": "Husum, Washington", "place": "Washington", "runs": [6, 7, 8], "fin": 9, "early": true, "pin": [99, 89], "lab": "b"},
  {"name": "Colorado", "town": "Marble Canyon, Arizona", "place": "Arizona", "pin": [190, 355], "lab": "b"},
@@ -218,12 +239,12 @@ function build(L){
  r.k=x=>{let k=0;for(const[a,l,d]of L.bends){const t=(x-a)/l;if(t>0&&t<1)k+=d*PI/180/l*(1-cos(2*PI*t))}return k};
  // the centreline laid out in the world: X, Y and heading every quarter metre
  r.sx=-45;const nc=(L.len+150)/G|0;r.CX=new Float32Array(nc);r.CY=new Float32Array(nc);r.CA=new Float32Array(nc);r.ZB=new Float32Array(nc);{let X=r.sx,Y=0,A=0;for(let i=0;i<nc;i++){r.CX[i]=X;r.CY[i]=Y;r.CA[i]=A;r.ZB[i]=-(L.ledges||[]).reduce((q,l)=>q+l[1]*(.2*ss(-4,-.2,r.sx+i*G-l[0])+.8*ss(-.25,.75,r.sx+i*G-l[0])),0);const A2=A+r.k(r.sx+(i+.5)*G)*G;X+=cos((A+A2)/2)*G;Y+=sin((A+A2)/2)*G;A=A2}}
- r.rocks=L.rocks.map(([x,n,R,e],i)=>{const bank=abs(n)===1;const y=r.c(x)+n*r.h(x);return{x,y,m:1-r.k(x+R)*y*.85,R,e:!!e,bank,len:R*(bank?5.2:6.2),s:r.dc(x+R),got:false,hold:0,i}});
+ r.rocks=L.rocks.map(([x,n,R,e,pl],i)=>{const bank=abs(n)===1;const y=r.c(x)+n*r.h(x);return{x,y,m:1-r.k(x+R)*y*.85,R,e:!!e,pl:!!pl,bank,len:R*(bank?5.2:6.2),s:r.dc(x+R),got:false,hold:0,i}});
  r.holes=L.holes.map(([x,n,w])=>({x,y:r.c(x)+n*r.h(x),w}));
  r.ledges=(L.ledges||[]).map(([x,d,n,w])=>({x,d,w:w||0,y:r.c(x)+(n||0)*r.h(x)}));for(const l of r.ledges){const a=r.c(l.x)-r.h(l.x)-.4,b=r.c(l.x)+r.h(l.x)+.4;(l.w?[[a,l.y-l.w],[l.y+l.w,b]]:[[a,b]]).forEach(([p,q],i)=>r.holes.push({x:l.x+.35,y:(p+q)/2,w:(q-p)/2,led:l,first:!i}))}r.wall=L.wall||0;
  r.tongues=(L.tongues||[]).map(([x,n,w,l])=>({x,y:r.c(x)+n*r.h(x),w,l,s:r.dc(x+l/2)}));
  r.waves=L.waves.map(([x,n,w,k])=>({x,y:r.c(x)+n*r.h(x),w,k,s:r.dc(x+4)}));
- r.eddies=r.rocks.filter(k=>k.e);
+ r.eddies=r.rocks.filter(k=>k.e);r.pil=r.rocks.filter(k=>k.pl);
  const N=r.w*GH;r.u=new Float32Array(N);r.v=new Float32Array(N);r.f=new Float32Array(N);
  for(let i=0;i<r.w;i++){const x=r.x0+i*G,c=r.c(x),h=r.h(x),dc=r.dc(x),dh=r.dh(x),U=r.U(x),kp=r.k(x);
   for(let j=0;j<GH;j++){const y=-YH+j*G,n=clamp((y-c)/h,-1.3,1.3);
@@ -231,6 +252,7 @@ function build(L){
    for(const k of r.rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d2=dx*dx+dy*dy;if(d2>900)continue;
     const q=k.R*k.R/max(d2,k.R*k.R*.8),fade=dx>0?exp(-dx/k.R):1;
     u-=u0*q*(dx*dx-dy*dy)/max(d2,.1)*.8*fade;v-=u0*q*2*dx*dy/max(d2,.1)*fade;
+    if(k.pl&&dx<k.R*.5){const d=Math.sqrt(d2),m=ss(k.R+1.6,k.R+.2,d);if(m){v+=(dy<0?-1:1)*U*.75*m*ss(0,.5,abs(dy));u+=U*.22*m*ss(.5,.95,abs(dy)/d)}}
     if(dx<0&&d2<(k.R+.7)**2)f+=.55*ss(k.R+.7,k.R,Math.sqrt(d2));}
    for(const k of r.rocks){const z=wake(k,x,y);if(z.m>0){const rel=z.n,L1=z.l,U1=U*(k.R<1.2?.7:1);
      const ue=-.42*U1*cos(PI*min(abs(rel),1)*.8),ve=.24*U1*sin(PI*clamp(rel,-1,1))*cos(PI*L1);
@@ -268,6 +290,7 @@ function relief(r){const N=r.w*GH;r.z=new Float32Array(N);r.fx=new Float32Array(
    if(!o.led){const q=ss(-7,-3,dx)*ss(-.4,-2,dx)*ss(1.5,.7,abs(u)),c=sin(x*2.6+.8*sin(y*1.4))*(.6+.4*sin(y*2.2+o.x));z+=.11*am*1.4*q*c;f+=.34*q*ss(.45,.95,c)}
    const st=.5+.5*sin(y*4.1+o.x+.6*sin(x*.9));f+=a*(.30*st*ss(-1.8,-.1,dx)+ss(.15,1.35,dx+.32*sin(y*5.7+o.x)+.18*sin(y*11))*(ss(2.5,1.1,dx)*(.55+.45*v)+.62*ss(9.5,1.5,dx)*(.35+.65*(.5+.5*sin(y*2.3+x*.7+o.x)))))}
   for(const k of r.rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>2.5)continue;const up=ss(.3,-.8,dx/k.R);z+=.14*up*exp(-((q/.4)**2));f+=ss(.42,.06,abs(q-.05))*(.38+.5*up);sh=max(sh,ss(1.1,0,q-(dx*.1+dy*.35)/k.R))}
+  for(const k of r.pil){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>1.9||dx>k.R*.7)continue;const up=ss(k.R*.7,-k.R*.5,dx),b=exp(-(((q-.35)/.55)**2));z+=.42*b*up;f*=1-.75*b*up;f+=up*ss(.5,.05,q)*.75+up*exp(-(((q-1.05)/.16)**2))*(.35+.3*sin(y*6+x*3))}
   for(const k of r.eddies||[]){const t=wake(k,x,y);z-=.15*t.m}
   const q=j*r.w+i;r.z[q]=clamp(z,-.48,.98);r.fx[q]=clamp(f,0,1);r.sh[q]=sh;r.sl[q]=sl;if(sl)r.fx[q]*=1-.85*sl*(1-min(1,f))}}}
 function rise(x,y){const a=clamp((x-R.x0)/G,0,R.w-2),b=clamp((y+YH)/G,0,GH-2),i=a|0,j=b|0,s=a-i,t=b-j,p=j*R.w+i,q=p+R.w;return((R.z[p]*(1-s)+R.z[p+1]*s)*(1-t)+(R.z[q]*(1-s)+R.z[q+1]*s)*t)*(1+.14*sin(clock*2.4+x*3))*min(1,R.fl)}
@@ -372,8 +395,10 @@ function treeArt(k,seed,pal,hz='236,196,142'){const q=rng(seed),sm=k>3,w=sm?2.2:
 /* river position (x along, y across) to a place in the world, plus heading */
 function at(x,y,r,o){const f=clamp((x-r.sx)/G,0,r.CX.length-2),i=f|0,t=f-i,A=lerp(r.CA[i],r.CA[i+1],t);o[0]=lerp(r.CX[i],r.CX[i+1],t)-sin(A)*y;o[1]=lerp(r.CY[i],r.CY[i+1],t)+cos(A)*y;o[2]=A;return o}
 const FIR=[[14,24,22],[26,42,34],[42,66,48],[68,94,66],[106,128,92]],GOLD=[[62,50,20],[108,86,30],[156,124,46],[196,162,72],[224,198,118]],DRY=[[44,42,24],[76,72,40],[112,104,60],[148,138,86],[184,174,122]],FERN=[[22,40,20],[40,66,30],[66,96,44],[104,134,68],[156,180,108]];
+const LEAF=[[16,36,14],[36,70,22],[66,106,34],[106,146,56],[156,186,96]],LEAF2=[[24,38,14],[54,76,22],[92,114,36],[138,152,58],[186,190,100]],HEM=[[10,24,20],[20,42,30],[36,66,44],[58,92,60],[96,130,86]],RHO=[[10,28,16],[22,50,26],[42,80,40],[74,114,60],[128,160,104]];
 const WOODS={};/* per river: tall(t) gives [tree, size], low is the growth by the water. Two rivers' trees are kept at a time */
 const WMAKE={wolf(){const A=(k,n,o)=>Array.from({length:n},(_,i)=>treeArt(k,k*131+i*17+o)),S=A(0,3,5),B2=A(1,2,5),M=A(2,2,5),O=A(3,1,5);return{tall:t=>t<.46?[S[t*97%3|0],1]:t<.68?[B2[t*89%2|0],1]:t<.87?[M[t*83%2|0],1]:[O[0],1],low:[treeArt(4,529),treeArt(4,546),treeArt(4,563)]}},
+ nanta(){const h='204,222,214',P=[treeArt(3,610,LEAF,h),treeArt(2,633,LEAF,h),treeArt(3,655,LEAF2,h)],M=[treeArt(0,701,HEM,h),treeArt(0,722,HEM,h)];return{tall:t=>t<.68?[P[t*97%3|0],1.22]:[M[t*89%2|0],1.2],low:[treeArt(4,802,RHO,h),treeArt(4,825,RHO,h),treeArt(5,840,FERN,h)]}},
  white(){const h='190,214,208',F=[0,1,2].map(i=>treeArt(0,i*19+300,FIR,h)),M=treeArt(2,400,GOLD,h);return{tall:t=>t<.90?[F[t*97%3|0],1.55]:[M,.92],low:[treeArt(5,500,FERN,h),treeArt(4,511,DRY,h),treeArt(4,523,DRY,h),treeArt(4,537,GOLD,h)]}}};
 function woods(th){const k=WMAKE[th]?th:'wolf';if(WOODS[k])return WOODS[k];const o=Object.keys(WOODS);if(o.length>1)delete WOODS[o[0]];return WOODS[k]=WMAKE[k]()}
 function ledL(x,y,r){const l=r.ledges.find(l=>abs(x-l.x)<5);return l?lvl(x-lipOff(l.x,y)*ss(5,1.5,abs(x-l.x)),r):lvl(x,r)}
@@ -395,7 +420,8 @@ function paint(r){
 /* the look of each river: water, stone, ground and light */
 const TH={
  wolf:{c:[.085,.185,.135, .035,.115,.145, .58,.42,.27, .86,.68,.46, .25,.195,.16, .70,.63,.56, .25,.245,.085, .60,.50,.17, .80,.36,.10, .93,.66,.20, .78,.34,.08, .90,.62,.18, .95,.77,.54, 1.9,2.6,3.6],rock:[1,1,1,1],hz:[.95,.77,.54]},
- white:{c:[.045,.285,.255, .020,.205,.250, .30,.36,.34, .62,.70,.64, .095,.10,.105, .33,.35,.35, .155,.150,.085, .40,.37,.20, .34,.24,.12, .50,.42,.20, .12,.26,.09, .30,.42,.14, .74,.84,.82, 3.0,1.7,1.6],rock:[.50,.55,.58,.35],hz:[.74,.84,.82]}};
+ white:{c:[.045,.285,.255, .020,.205,.250, .30,.36,.34, .62,.70,.64, .095,.10,.105, .33,.35,.35, .155,.150,.085, .40,.37,.20, .34,.24,.12, .50,.42,.20, .12,.26,.09, .30,.42,.14, .74,.84,.82, 3.0,1.7,1.6],rock:[.50,.55,.58,.35],hz:[.74,.84,.82]},
+ nanta:{c:[.050,.215,.165, .025,.150,.155, .40,.41,.34, .74,.75,.63, .155,.155,.140, .50,.50,.45, .095,.165,.050, .27,.37,.12, .40,.37,.15, .30,.42,.15, .10,.25,.08, .28,.45,.15, .80,.87,.84, 2.3,1.6,1.9],rock:[.80,.87,.88,.5],hz:[.80,.87,.84]}};
 /* ---------- WATER AND BANKS: one shader, driven by the same current field the boat feels ---------- */
 const gl=$('gl').getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});let un={};
 let WP=null;function waterBind(){gl.useProgram(WP.P);gl.bindBuffer(gl.ARRAY_BUFFER,WP.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,WP.ib);for(let i=0;i<4;i++)i===WP.a||i===WP.b?gl.enableVertexAttribArray(i):gl.disableVertexAttribArray(i);gl.vertexAttribPointer(WP.a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(WP.b,4,gl.FLOAT,false,32,16)}
@@ -520,6 +546,8 @@ function step(dt){
  B.gr=max(0,(B.gr||0)-dt);if(B.gr)drain=0;
  if(B.up)B.bal=clamp(B.bal+(drain>.02?-drain:T.recover*(B.in?3:1))*dt,0,1);
  if(air&&B.fly<=0)land();else if(!air)for(const l of R.ledges)if(px0<l.x&&B.x>=l.x)overLedge(l);
+ // a pillow is a cushion of water: it stops the boat short of the rock and slides it around
+ B.pi=max(0,(B.pi||0)-dt);if(!air&&B.up)for(const k of R.pil){const dx=(B.x-k.x)*m,dy=B.y-k.y,d=hypot(dx,dy),q=d-k.R-.3;if(q>1.35||dx>k.R*.55)continue;const e=1-max(0,q)/1.35,nx=dx/d,ny=dy/d,sd=abs(ny)>.12?Math.sign(ny):(s?Math.sign(s):1),vn=B.vx*nx+B.vy*ny,sp=hypot(B.vx,B.vy),lat=clamp(1.15-abs(ny),0,1)*(12+9*max(0,3-sp))*e,a=9*e*e+(vn<0?-vn*3*e:0);B.vx+=(nx*a+abs(ny)*4*e)*dt;B.vy+=(ny*a+sd*lat)*dt;B.gr=max(B.gr||0,1);if(e>.45&&!B.pi){B.pi=2.5;ev('pillow',k.i);snd('stroke')}}
  // contact
  for(const o of[1.05,.35,-.35,-1.05]){const px=B.x+c*o/m,py=B.y+s*o;
   for(const k of R.rocks){const dx=(px-k.x)*m,dy=py-k.y,d=hypot(dx,dy),lim=k.R*.97+.27;if(d<lim&&d>0){bump(dx/d,dy/d,lim-d,px,py,m);if(dx<k.R*.6){const sd=k.bank?(k.y<R.c(k.x)?1:-1):(B.y>k.y?1:-1);B.vy+=sd*max(0,1.8-hypot(B.vx,B.vy))*3*dt}}}
@@ -557,7 +585,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=30;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
+const VER=31;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;$('rd').hidden=!rec};
 const ev=(k,v='')=>{if(rec&&S.mode==='run')rec.ev.push([f2(S.t),k,f2(B.x),f2(B.y),v===''?'':f2(v)])};
