@@ -508,6 +508,9 @@ function png(w,h,px){const row=w*4+1,len=row*h,nb=Math.ceil(len/65535),z=new Uin
  return new Blob([new Uint8Array([137,80,78,71,13,10,26,10]),ch('IHDR',hd),ch('sRGB',new Uint8Array(1)),ch('IDAT',z.subarray(0,o)),ch('IEND',new Uint8Array(0))],{type:'image/png'})}
 let pics=Promise.resolve(),picN=0;/* one at a time, to keep memory low */
 const picture=blob=>new Promise((ok,no)=>{const u=URL.createObjectURL(blob),m=new Image();m.onload=()=>{ok(m);setTimeout(()=>URL.revokeObjectURL(u),2000)};m.onerror=()=>{URL.revokeObjectURL(u);createImageBitmap(blob).then(ok,no)};m.src=u});
+/* a tree's shadow is its own outline laid over on the ground, falling to the lower right */
+let SHC=null;function castShade(e,m,f,a,b,ay,q2,w,by,snowy){const c=SHC||(SHC=mk(8,8)),n=c.getContext('2d');c.width=a;c.height=b;n.drawImage(m,f%4*a,ay+(f/4|0)*b,a,b,0,0,a,b);n.globalCompositeOperation='source-in';n.fillStyle=snowy?'#33456e':'#0c0703';n.fillRect(0,0,a,b);
+ const s=TPX/q2,x0=w/2*s,y0=(by-.03)*s;e.save();e.globalAlpha=snowy?.34:.46;e.transform(.94,.03,-.24,-.15,x0,y0);e.drawImage(c,-x0,-y0);e.restore()}
 function treeArt(k,seed,pal,hz='236,196,142'){const q=rng(seed),sm=k>3,w=(sm?160:264)/TPX,h=(sm?128:368)/TPX,by=sm?1.3:4.45,P4=pal||PAL[k===4?[1,2,3][seed%3]:k],B0=[],bark=(x,y,z,r,v,c)=>B0.push(x,y,z,r,0,0,0,v,c,0,0,1,1,0),leaf=(x,y,z,r,nx,ny,nz,v,tx,ty,tz,l)=>B0.push(x,y,z,r,nx,ny,nz,v,0,tx,ty,tz,l,(q()-.5)*26);
  // colours: 0 leaves, 1 dark bark, 2 birch bark
  const LUT=[P4,[[34,24,17],[70,50,36],[112,86,64],[150,122,96]],[[96,88,78],[168,160,148],[226,220,208],[250,246,238]]].map(p=>{const o=new Uint8Array(192);for(let i=0;i<64;i++){const v=i/63.01*(p.length-1),a=v|0,f=v-a;for(let c=0;c<3;c++)o[i*3+c]=lerp(p[a][c],p[a+1][c],f)}return o});
@@ -536,9 +539,9 @@ function treeArt(k,seed,pal,hz='236,196,142'){const q=rng(seed),sm=k>3,w=(sm?160
     for(let c=0;c<3;c++){const v=(src[e+c]*A0+src[e+4+c]*A1+src[e2+c]*A2+src[e2+4+c]*A3)/A;out[t+c]=v;at[u+c]=v+(HZ[c]-v)*hz2}out[t+3]=at[u+3]=A/4}
    src=out;sw=dw;sh=dh}}
  // one small picture per side: phones draw these much faster than pieces of a large sheet
- const mip=LV4.map(q2=>Array.from({length:TN},()=>mk(cw2/q2,ch2/q2))),blob=png(AW,AH,at);picN++;
+ const snowy=hz==='220,230,238',mip=LV4.map(q2=>Array.from({length:TN},()=>mk(cw2/q2,ch2/q2))),blob=png(AW,AH,at);picN++;
  pics=pics.then(()=>picture(blob)).then(m=>{LV4.forEach((q2,l)=>mip[l].forEach((c,f)=>{const a=cw2/q2,b=ch2/q2,e=c.getContext('2d'),sr=(k===0?1.05:sm?.62:1.3)*TPX;e.save();e.scale(1/q2,1/q2);e.translate((w/2+(sm?.1:.32))*TPX,(by-.02)*TPX);e.scale(1,.42);const g2=e.createRadialGradient(0,0,sr*.1,0,0,sr);
-   if(sty===2){e.fillStyle='#0c070378';e.beginPath();e.arc(0,0,sr*.86,0,7);e.fill()}else{g2.addColorStop(0,'#0c0703a8');g2.addColorStop(.6,'#0c070362');g2.addColorStop(1,'#0c070300');e.fillStyle=g2;e.fillRect(-sr,-sr,sr*2,sr*2)}e.restore();e.drawImage(m,f%4*a,AY[l]+(f/4|0)*b,a,b,0,0,a,b)}));m.close?.()}).catch(()=>{}).then(()=>{picN--});
+   if(sty===2){}else{g2.addColorStop(0,'#0c0703a8');g2.addColorStop(.6,'#0c070362');g2.addColorStop(1,'#0c070300');e.fillStyle=g2;e.fillRect(-sr,-sr,sr*2,sr*2)}e.restore();if(sty===2)castShade(e,m,f,a,b,AY[l],q2,w,by,snowy);e.drawImage(m,f%4*a,AY[l]+(f/4|0)*b,a,b,0,0,a,b)}));m.close?.()}).catch(()=>{}).then(()=>{picN--});
  return{w,h,ay:by/h,cw:cw2,mip}}
 /* river position (x along, y across) to a place in the world, plus heading */
 function at(x,y,r,o){const f=clamp((x-r.sx)/G,0,r.CX.length-2),i=f|0,t=f-i,A=lerp(r.CA[i],r.CA[i+1],t);o[0]=lerp(r.CX[i],r.CX[i+1],t)-sin(A)*y;o[1]=lerp(r.CY[i],r.CY[i+1],t)+cos(A)*y;o[2]=A;return o}
@@ -817,7 +820,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=41;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
+const VER=42;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;$('rd').hidden=!rec};
 /* ---------- HAPTICS ----------
