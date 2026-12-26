@@ -134,7 +134,7 @@ const T={
  turn:2.75,sweep:1.7,sweepPush:.9, // yaw per stroke; repeating a side turns more, drives less
  rudTurn:1.7,rudDrag:.4,     // blade held in after the stroke (stern draw): keeps turning away from it, slows you a little
  backPush:1.6,backTurn:3.4,backTime:.8, // press and push up
- dragF:.26,dragF2:.115,dragS:2.6,  // hull drag: along (linear, squared), sideways
+ dragF:.26,dragF2:.115,dragS:3.4,  // hull drag: along (linear, squared), sideways
  spinDrag:2.9,lineSpin:.72,               // how hard the water resists rotation, and how much an eddy line spins you
  half:1.05,                  // hull half-length sampled for current
  surf:4.5,broach:1.7,tipAt:1.4,tipRate:.75,     // sideways water speed that starts tipping, and how fast
@@ -151,15 +151,15 @@ const T0={...T};let tun={},tunAll=false,tunOpen=false,pondFl=0;try{const q=JSON.
  tongues: [x, n, half width, length]  a V of fast water, wide end upstream
  waves: [x, n, width, crests]  holes: [x, n, half-width]                         */
 const LV=[
- {name:'Root Beer Riffle',dif:0,cls:'Class I–II',U:2.6,rev:5,len:172,w:3.7,med:[38,44,54],gates:[[20,.3],[46,-.2],[68,-.45],[90,.35],[107,.22],[123,-.08],[141,-.1],[161,-.3]],seed:3,mx:.7,bends:[[12,40,50],[56,46,-88],[106,44,80],[152,40,-50]],
+ {name:'Root Beer Riffle',wd:[7.1,0.9,0.9,0.8],dif:0,cls:'Class I–II',U:2.6,rev:5,len:172,w:3.7,med:[41,48,59],gates:[[20,.3],[46,-.2],[68,-.45],[90,.35],[107,.22],[123,-.08],[141,-.1],[161,-.3]],seed:3,mx:.7,bends:[[12,40,50],[56,46,-88],[106,44,80],[152,40,-50]],
   rocks:[[34,-1,2.6,1],[56,1,2.6,1],[76,-.1,1.6,1],[98,-1,2.7,1],[121,.68,1.5,1],[144,1,2.7,1]],
   waves:[[62,-.1,3,4],[128,-.35,3,4]],tongues:[[51,-.22,2.3,6.8],[71,.42,1.9,7.4],[145,-.15,2,6.8]],holes:[],
   tips:[[1,'Longer presses pull longer strokes. Same side twice turns you'],[11,'Go between the green poles. A touch counts, but costs 2 seconds'],[26,'A missed gate adds 10. Set up early for the next one'],[42,'A smooth, dark V is a tongue: the fastest, cleanest water. Ride it']]},
- {name:'Boulder Alley',dif:1,cls:'Class II–III',U:2.8,rev:4,len:212,w:3.4,med:[50,59,75],gates:[[18,-.35],[37,.35],[57,-.3],[73,-.35],[91,0],[106,.1],[123,-.2],[139,.3],[156,.05],[178,.05],[204,-.3]],seed:11,mx:.8,bends:[[6,36,-58],[46,44,100],[92,40,-92],[134,44,100],[182,42,-70]],
+ {name:'Boulder Alley',wd:[6.5,1.5,1.0,0.8],dif:1,cls:'Class II–III',U:2.8,rev:4,len:212,w:3.4,med:[52,61,78],gates:[[18,-.35],[37,.35],[57,-.3],[73,-.35],[91,0],[106,.1],[123,-.2],[139,.3],[156,.05],[178,.05],[204,-.3]],seed:11,mx:.8,bends:[[6,36,-58],[46,44,100],[92,40,-92],[134,44,100],[182,42,-70]],
   rocks:[[30,1,2.6,1],[44,-.25,1.5,1],[52,.82,1.1],[64,-1,2.7,1],[74,.3,1.7,1],[92,1,2.6,1],[102,-.5,1.5,1],[108,.2,1],[115,.62,1.6,1],[134,-1,2.8,1],[143,-.42,.9],[150,.8,1.4,1],[178,1,2.7,1],[187,-.62,1]],
   waves:[[36,.1,3,4],[112,-.2,2.8,5],[166,.3,3,5]],tongues:[[102,-.1,1.9,6.2],[121,-.5,1.7,7.4],[155,.15,2,6.8]],holes:[[128,.1,1.5]],
   tips:[[1,'Faster water. Look one gate ahead'],[29,'Waves are fast if you hit them bow first. Sideways, they stop you'],[112,'That white pile is a hole. Go around it']]},
- {name:'Three Ledges',dif:2,cls:'Class III–IV',U:2.95,rev:3,len:236,w:3.2,med:[53,64,80],gates:[[20,.35],[45,-.5],[63,-.25],[81,.4],[96,.35],[112,.5],[130,.05],[149,-.25],[172,.4],[192,.1],[208,.3],[224,-.3]],seed:29,mx:.8,bends:[[8,38,62],[50,46,-108],[100,42,100],[146,44,-105],[194,46,95]],
+ {name:'Three Ledges',wd:[6.9,1.1,1.6,0.9],dif:2,cls:'Class III–IV',U:2.95,rev:3,len:236,w:3.2,med:[54,66,82],gates:[[20,.35],[45,-.5],[63,-.25],[81,.4],[96,.35],[112,.5],[130,.05],[149,-.25],[172,.4],[192,.1],[208,.3],[224,-.3]],seed:29,mx:.8,bends:[[8,38,62],[50,46,-108],[100,42,100],[146,44,-105],[194,46,95]],
   rocks:[[32,-1,2.8,1],[37,.3,1.5,1],[62,1,2.8,1],[76,-.35,1.6,1],[85,-.12,.9],[96,-1,2.8,1],[100,-.25,1.6,1],[124,1,2.9,1],[134,-.4,1.2],[142,.25,1.6,1],[156,-1,2.9,1],[165,-.32,1.5,1],[174,-.15,.9],[194,1,2.9,1],[205,-.62,1.4,1]],
   waves:[[56,0,3.2,4],[118,0,3,5],[184,.1,3.2,6],[212,.2,3,5]],tongues:[[44,-.55,1.8,8.7],[106,.56,1.7,8.7],[173,.56,1.7,8.7],[205,.3,1.8,5]],holes:[[52,.35,2.6],[114,-.35,2.7],[181,-.35,2.8]],
   tips:[[1,'Each ledge has one clean tongue. The gate above it shows the way'],[36,'Ledge ahead. Stay left'],[98,'Next ledge. Stay right'],[162,'Last one. Stay right']]},
@@ -173,61 +173,61 @@ const LV=[
  {name:'Test pond',cls:'',pond:true,U:1,Uref:2.2,len:128,w:4,seed:8,mx:0,med:[1,1,1],h:x=>8.6,prof:x=>1,
   gates:[[22,.25],[40,-.25],[84,.3],[104,-.3]],bends:[],rocks:[[60,0,1.7,1],[72,-1,2.4,1]],waves:[],tongues:[[86,.3,1.9,7.4]],holes:[],tips:[]},
  // the Wolf's final: a piece of each run, then the falls, no longer than the runs themselves. The falls have one clean chute
- {name:'Big Smokey Falls',dif:2,cls:'Class III–IV',final:true,U:2.85,rev:2,len:232,w:3.4,seed:17,mx:.8,med:[50,62,80],
+ {name:'Big Smokey Falls',wd:[6.4,1.0,1.4,2.0],dif:2,cls:'Class III–IV',final:true,U:2.85,rev:2,len:232,w:3.4,seed:17,mx:.8,med:[50,62,80],
   bends:[[8,38,58],[50,44,-100],[100,44,100],[150,42,-80]],
   gates:[[20,.3],[43,-.45],[63,-.2],[82,.3],[101,.1],[121,.45],[142,.05],[162,-.3],[182,.15],[205,-.3]],
   rocks:[[33,-1,2.6,1],[73,-.45,1.5,1],[92,1,2.7,1],[110,-.5,1.4,1],[152,1,2.7,1],[172,.6,1.4,1],[193,1,2.6,1]],
   waves:[[65,0,3,4],[146,.05,3,5],[184,0,3,4]],holes:[[51,.4,2.6],[129,-.35,2.7]],
   tongues:[[43,-.5,1.8,8],[121,.5,1.7,8],[207,-.3,2.2,7]],ledges:[[214,1.7,-.3,1.9]],
   tips:[[1,'A piece of each run, then the falls'],[30,'Ledge ahead. Stay left'],[106,'Ledge. Stay right'],[186,'Big Smokey Falls. Left of center, on the smooth V']]},
- {name:'Maytag',dif:.7,cls:'Class II–III',th:'white',wall:3.4,U:2.6,len:196,w:3.5,seed:41,mx:.6,h:x=>5.5+.4*sin(x*.07+1),med:[45,53,66],
+ {name:'Maytag',wd:[5.2,0.8,0.7,1.2],dif:.7,cls:'Class II–III',th:'white',wall:3.4,U:2.6,len:196,w:3.5,seed:41,mx:.6,h:x=>5.5+.4*sin(x*.07+1),med:[43,50,63],
   bends:[[8,34,-50],[62,40,85],[112,40,-85],[158,36,55]],gates:[[18,.25],[36,0],[60,-.3],[78,.3],[96,0],[118,.3],[137,0],[160,-.3],[182,.2]],
   rocks:[[27,-1,2.2,1],[70,-1,2.3,1],[87,.55,1.3],[110,-.45,1.4,1],[128,1,2.3,1],[170,.5,1.4,1]],waves:[[64,.1,2.8,4],[172,-.15,2.8,4]],holes:[],tongues:[[80,-.2,1.8,6.5],[150,.1,1.8,6]],ledges:[[46,.8],[104,1],[145,1.1]],
   tips:[[1,'White Salmon has drops across the whole river'],[22,'Drop ahead. Press as you reach the yellow band, and hold'],[52,'A long stroke over the edge is a boof. It carries you past the pile'],[92,'Next drop. Press on the yellow, and hold']]},
- {name:'Stairstep',dif:1.3,cls:'Class III',th:'white',wall:3.6,U:2.75,len:222,w:3.3,seed:53,mx:.6,h:x=>5.4+.4*sin(x*.08+2),med:[49,59,76],
+ {name:'Stairstep',wd:[5.4,0.7,0.8,1.0],dif:1.3,cls:'Class III',th:'white',wall:3.6,U:2.75,len:222,w:3.3,seed:53,mx:.6,h:x=>5.4+.4*sin(x*.08+2),med:[50,61,78],
   bends:[[6,36,60],[48,40,-85],[140,42,90],[184,36,-60]],gates:[[17,-.3],[35,.3],[54,0],[74,-.3],[92,0],[128,.1],[146,-.2],[166,.1],[184,0],[208,-.1]],
   rocks:[[26,.55,1.3],[45,-1,2.2,1],[72,.5,1.4,1],[137,1,2.3,1],[156,-.4,1.4,1],[175,-1,2.2,1],[214,.5,1.3,1]],waves:[[40,.1,2.8,4],[148,0,2.8,4]],holes:[[84,-.6,1.4]],tongues:[[78,.2,1.8,5.5]],ledges:[[61,1],[99,.9],[111,1],[123,1.1],[192,1.3]],
   tips:[[1,'One drop, then a staircase of three'],[84,'Stairs. Switch sides: one long stroke for each step'],[176,'One more drop']]},
- {name:'Waterspout',dif:1.8,cls:'Class III–IV',th:'white',wall:3.8,U:2.85,len:240,w:3.2,seed:67,mx:.6,h:x=>5.3+.4*sin(x*.07),med:[58,69,88],
+ {name:'Waterspout',wd:[5.2,0.8,0.7,1.0],dif:1.8,cls:'Class III–IV',th:'white',wall:3.8,U:2.85,len:240,w:3.2,seed:67,mx:.6,h:x=>5.3+.4*sin(x*.07),med:[60,72,92],
   bends:[[8,36,-65],[50,42,100],[104,40,-95],[152,42,95],[200,34,-55]],gates:[[18,.25],[37,.15],[58,.3],[76,-.3],[94,0],[116,.35],[136,-.3],[155,0],[178,-.3],[196,.1],[222,.2]],
   rocks:[[28,-.4,1.4,1],[52,-1,2.2,1],[67,.45,1.4,1],[85,1,2.3,1],[108,-.45,1.4,1],[126,.45,1.4,1],[146,-1,2.3,1],[170,.5,1.4,1],[186,-1,2.2,1],[214,-.5,1.3,1]],waves:[[60,-.1,2.8,5],[118,.1,2.8,5]],holes:[[72,.5,1.3],[132,.4,1.4]],tongues:[[142,-.2,1.7,6]],ledges:[[45,1.2],[101,1.3],[163,1.3],[204,1.5]],
   tips:[[1,'Boulders and four drops. Line up straight before each one']]},
- {name:'Husum Falls',dif:2,cls:'Class IV',final:true,th:'white',wall:3.8,U:2.85,rev:2,len:234,w:3.3,seed:73,mx:.6,h:x=>5.4+.4*sin(x*.06+1),med:[53,64,82],
+ {name:'Husum Falls',wd:[5.1,0.8,0.6,2.2],dif:2,cls:'Class IV',final:true,th:'white',wall:3.8,U:2.85,rev:2,len:234,w:3.3,seed:73,mx:.6,h:x=>5.4+.4*sin(x*.06+1),med:[52,63,81],
   bends:[[8,36,60],[56,42,-95],[136,44,90],[180,30,-40]],
   gates:[[18,-.25],[37,0],[60,.3],[79,-.2],[97,0],[146,.05],[166,-.3],[186,.2],[206,0]],
   rocks:[[28,.5,1.4,1],[54,-1,2.3,1],[70,-.5,1.4,1],[89,1,2.3,1],[156,.5,1.4,1],[176,-1,2.3,1],[195,1,2.2,1]],
   waves:[[62,0,2.8,5],[168,0,2.8,5]],holes:[],tongues:[[199,0,2,6.5]],ledges:[[45,1],[105,1],[117,1],[129,1.1],[215,2.6]],
   tips:[[1,'A drop, the stairs, then Husum Falls'],[88,'Stairs. One long stroke each'],[194,'Husum Falls. Straight, and hold that stroke']]}
 , // the Nantahala: big smooth rocks with pillows. A sixth number after the eddy flag marks a pillow
- {name:"Patton’s Run",dif:.8,amp:.42,cls:'Class II+',th:'nanta',U:2.7,len:198,w:3.5,seed:83,mx:.6,h:x=>5.8+.4*sin(x*.06+2),med:[49,58,72],
+ {name:"Patton’s Run",wd:[5.6,1.2,0.8,1.6],dif:.8,amp:.42,cls:'Class II+',th:'nanta',U:2.7,len:198,w:3.5,seed:83,mx:.6,h:x=>5.8+.4*sin(x*.06+2),med:[46,55,68],
   bends:[[10,38,-55],[54,44,95],[104,42,-90],[152,38,60]],gates:[[18,-.2],[38,.3],[59,-.2],[80,.35],[101,-.3],[121,.25],[141,-.3],[162,.3],[183,0]],
   rocks:[[49,.33,2.0,1,1],[69,-1,2.3,1],[91,.33,2.0,1,1],[111,1,2.3,1],[131,.33,2.0,1,1],[152,-.33,1.9,1,1],[173,-1,2.3,1]],
   waves:[[62,.05,3,4],[113,0,3,4],[165,.2,3,4]],tongues:[],holes:[],
-  tips:[[1,'Cold, clear and fast. Watch for the big smooth rocks'],[34,'Water piled on a rock is a pillow. It slides you off, so skim its shoulder'],[80,'Skim the next one on its left']]},
- {name:"Delebar’s Rock",dif:1,amp:.45,cls:'Class II+',th:'nanta',U:2.75,len:212,w:3.4,seed:97,mx:.6,h:x=>5.9+.45*sin(x*.05+1),med:[54,65,80],
+  tips:[[1,'Cold, clear and fast. Watch for the big smooth rocks'],[34,'Water piles up on that rock and parts around it. Pick a side early'],[80,'Next one, left side']]},
+ {name:"Delebar’s Rock",wd:[5.8,1.3,0.9,0.9],dif:1,amp:.45,cls:'Class II+',th:'nanta',U:2.75,len:212,w:3.4,seed:97,mx:.6,h:x=>5.9+.45*sin(x*.05+1),med:[53,63,78],
   bends:[[8,36,60],[50,42,-95],[108,42,90],[156,40,-60]],gates:[[18,.25],[38,-.25],[59,.3],[78,-.1],[97,-.45],[124,-.35],[144,.3],[163,-.25],[181,.2],[199,-.05]],
   rocks:[[28,.33,1.9,1,1],[49,-1,2.3,1],[68,.33,1.9,1,1],[107,.14,2.7,1,1],[135,1,2.3,1],[154,.33,2.0,1,1],[172,-.33,1.7,1,1],[190,1,2.2,1]],
   waves:[[62,-.1,3,4],[124,.1,3,5]],tongues:[[80,-.35,1.9,7]],holes:[],
-  tips:[[1,'More pillows, closer together'],[84,'Delebar’s Rock. Left side, close to the pillow']]},
- {name:'The Bump',dif:1.2,amp:.52,cls:'Class II+',th:'nanta',U:2.85,len:226,w:3.4,seed:109,mx:.6,h:x=>5.8+.4*sin(x*.06),med:[50,60,76],
-  bends:[[8,38,-60],[52,42,95],[104,40,-90],[178,36,50]],gates:[[19,-.2],[39,.2],[60,-.25],[81,.25],[102,-.2],[123,0],[142,0],[166,-.05],[185,-.35],[209,.1]],
+  tips:[[1,'More pillows, closer together'],[84,'Delebar’s Rock. Left side']]},
+ {name:'The Bump',wd:[5.7,1.1,1.1,1.0],dif:1.2,amp:.52,cls:'Class II+',th:'nanta',U:2.85,len:226,w:3.4,seed:109,mx:.6,h:x=>5.8+.4*sin(x*.06),med:[48,58,73],
+  bends:[[8,38,-60],[52,42,95],[104,40,-90],[178,36,50]],gates:[[19,-.05],[39,.12],[60,-.25],[81,.25],[102,-.2],[123,0],[142,0],[166,-.05],[185,-.35],[209,.1]],
   rocks:[[30,-.33,1.9,1,1],[50,1,2.3,1],[71,-.33,1.9,1,1],[92,.33,2.0,1,1],[112,-1,2.3,1],[197,-.33,1.9,1,1],[176,1,2.2,1]],
   waves:[[42,0,3,4],[126,0,3.3,9],[150,.05,3.2,8]],tongues:[],holes:[[190,.42,2.1]],
   tips:[[1,'Pillows up top, big waves below'],[116,'The Bump. Bow first, straight through the waves'],[168,'Hole at the bottom. Go left']]},
- {name:'Nantahala Falls',dif:1.6,amp:.5,cls:'Class III',final:true,th:'nanta',U:2.85,len:234,w:3.4,seed:127,mx:.6,h:x=>5.7+.4*sin(x*.06+3),med:[54,65,82],
+ {name:'Nantahala Falls',wd:[5.6,1.1,1.0,2.4],dif:1.6,amp:.5,cls:'Class III',final:true,th:'nanta',U:2.85,len:234,w:3.4,seed:127,mx:.6,h:x=>5.7+.4*sin(x*.06+3),med:[53,64,80],
   bends:[[8,38,60],[52,44,-95],[104,42,95],[152,30,-40]],gates:[[19,.2],[39,-.2],[60,.25],[80,-.25],[101,.2],[121,-.15],[142,.15],[162,.15],[180,.25],[203,-.2]],
   rocks:[[29,.33,1.9,1,1],[50,1,2.3,1],[70,.33,2.0,1,1],[90,-.33,1.9,1,1],[111,-1,2.3,1],[131,-.33,1.9,1,1],[152,-1,2.2,1]],
   waves:[[42,.1,3,4],[104,.05,3,5],[144,.1,3,5],[215,0,3.2,5]],tongues:[[179,.25,2,6],[203,-.2,2,6]],holes:[],ledges:[[186,.9,.25,2],[210,1.2,-.2,2]],
   tips:[[1,'Pillows, waves, then the falls'],[158,'Nantahala Falls is two drops. Right on the first, then left'],[187,'Now left']]}
 ];
 /* high water: the same rapid after rain. Faster, wider and browner, bigger waves, and some mid-river rocks are covered and leave a hole */
-const HW=(l,o)=>({...l,base:l.name,name:l.name+' (high water)',hw:true,rev:1,th:'wolfhi',U:l.U*1.15,amp:o.amp,med:o.med,h:x=>6.7+.55*sin(x*.06+l.seed*1.3)+.35*sin(x*.13+1),
+const HW=(l,o)=>({...l,base:l.name,name:l.name+' (high water)',hw:true,rev:1,th:'wolfhi',U:l.U*1.15,amp:o.amp,med:o.med,wd:[min(8.1,l.wd[0]+.8),l.wd[1]*.7,l.wd[2]*.8,l.wd[3]*.5],
  rocks:l.rocks.filter((k,i)=>!o.cover.includes(i)),holes:l.holes.map(([x,n,w])=>[x,n,w*1.05]).concat(o.cover.map(i=>[l.rocks[i][0],l.rocks[i][1],max(1.2,l.rocks[i][2]*.9)])),
  waves:l.waves.map(([x,n,w,k])=>[x,n,w*1.12,k+2]).concat(o.waves||[]),tongues:l.tongues.map(([x,n,w,t])=>[x,n,w,t*1.15]),tips:o.tips});
 LV.push(HW(LV[0],{amp:.5,cover:[2],med:[36,43,54],waves:[[92,.1,3,5]],tips:[[1,'High water: faster, browner, and bigger waves'],[60,'A rock hides under that white water. Go around it']]}),
  HW(LV[1],{amp:.62,cover:[1,7],med:[46,56,72],waves:[[82,-.1,3,4],[186,-.1,3,5]],tips:[[1,'High water. Start your turns sooner'],[30,'Covered rock ahead, left of center']]}),
  HW(LV[2],{amp:.74,cover:[4,12],med:[50,62,80],waves:[[30,0,3.2,5],[146,0,3.2,5]],tips:[[1,'High water. The ledges hit harder, so take the clean tongues'],[36,'Ledge ahead. Stay left'],[98,'Next ledge. Stay right'],[162,'Last one. Stay right']]}));
-const tutI=3,pondI=4;
+const tutI=3,pondI=4;LV.forEach(l=>{if(l.wd)l.rev=(l.rev||1)+1});/* v36: every river got its real width, so old best times no longer compare */
 /* The circuit, in order. A river with no runs yet is still to be built */
 const CIRC=[{"name": "Wolf", "town": "White Lake, Wisconsin", "place": "Wisconsin", "runs": [0, 1, 2], "fin": 5, "hw": [14, 15, 16], "hwEarly": true, "pin": [616, 157], "lab": "t"},
  {"name": "Nantahala", "town": "Bryson City, North Carolina", "place": "North Carolina", "runs": [10, 11, 12], "fin": 13, "early": true, "pin": [711, 371], "lab": "b"},
@@ -238,17 +238,21 @@ const CIRC=[{"name": "Wolf", "town": "White Lake, Wisconsin", "place": "Wisconsi
 const USA=["M780,466L787,486L795,500L806,514L807,522L820,544L823,554L824,575L820,586L807,590L801,578L792,575L785,563L778,557L766,543L771,533L762,533L764,517L759,505L746,498L740,491L727,487L714,501L707,500L706,494L696,488L681,486L664,490L656,488L653,482L652,490L646,489L636,490L625,495L619,499L627,507L626,513L632,514L634,522L620,515L613,521L608,515L601,523L590,517L584,508L579,506L571,513L554,508L541,510L522,517L524,509L518,511L520,519L510,530L492,539L480,548L477,547L469,564L468,576L471,592L474,595L452,592L434,584L428,570L428,559L420,552L412,541L405,522L390,506L366,505L357,522L337,511L330,504L328,492L323,480L316,475L296,452L264,448L263,458L247,456L208,450L142,412L145,407L99,402L97,382L86,370L82,369L82,362L70,357L65,349L49,344L46,340L50,328L42,313L35,296L40,286L31,274L33,261L38,270L36,257L29,255L27,243L20,229L24,209L18,197L31,173L33,160L33,140L45,121L57,92L65,71L71,70L64,65L67,51L66,23L70,20L77,27L90,33L97,39L92,52L96,52L98,42L102,38L102,21L100,14L140,25L184,36L198,39L233,46L265,52L303,57L340,62L377,66L404,68L445,70L479,71L511,71L511,62L516,64L520,77L540,78L563,87L566,91L577,86L578,89L588,88L596,91L582,98L559,119L560,121L576,115L585,123L601,116L619,101L624,100L615,112L628,114L633,121L644,121L652,115L670,111L670,118L683,115L684,121L694,128L674,131L663,127L638,140L632,153L629,157L628,166L642,148L635,165L635,174L631,195L634,212L634,217L640,230L652,228L659,216L659,198L652,184L652,175L655,168L655,160L664,148L664,156L668,153L667,146L674,142L670,138L675,133L687,138L697,140L701,147L702,162L694,177L699,180L705,171L710,168L715,172L722,191L721,200L716,199L715,207L708,222L726,227L738,223L748,213L756,209L768,200L780,186L775,176L784,172L800,172L809,169L819,161L815,146L820,141L832,124L858,118L886,111L891,102L900,86L898,83L899,67L906,48L912,52L923,46L930,50L939,80L945,80L946,87L952,88L957,95L950,106L936,118L931,110L930,123L918,131L913,138L910,150L909,155L914,158L909,166L922,178L931,177L920,183L918,179L913,186L911,183L910,182L907,181L908,191L902,193L885,198L874,208L891,204L895,200L900,202L886,213L872,219L869,216L869,217L867,221L871,222L873,237L865,257L849,246L849,246L850,244L849,249L855,258L861,263L864,270L863,280L858,288L857,301L853,301L855,284L852,285L846,271L839,266L842,252L837,254L836,269L844,284L835,282L827,274L825,279L846,287L849,305L846,310L855,308L859,316L859,323L847,333L863,329L866,335L860,344L843,343L854,347L850,356L859,354L856,361L844,365L834,377L833,384L823,386L816,392L814,404L801,419L792,424L793,427L786,435L783,442L781,454L778,460ZM826,267L828,270L826,267ZM616,351L615,352L616,351Z", "M646,489L642,455L644,386L642,384L689,380L702,427L710,440L706,450L711,469L661,474L666,486L664,490M145,407L149,407L148,392L152,389L154,380L163,374L157,356L160,331L173,331L176,313L239,324L265,328L247,456M711,469L714,475L766,471L770,476L769,466L780,466M689,380L713,377L735,374L732,382L741,385L748,396L771,414L774,423L786,435M652,228L686,224L686,225L693,284L694,292L683,295L684,298L677,305L674,313L669,309L666,314L661,313L655,319L647,315L639,320L638,317L647,298L643,288L645,284L640,230M394,272L465,275L510,275L516,278L514,286L522,295L523,344L489,344L433,343L390,341M910,150L905,145L891,102M910,182L905,176L899,178L871,184L871,168L884,165L903,161L909,155M560,121L556,122L556,136L551,139L548,147L551,150L549,166L564,175L572,182L576,193L549,194L491,195L491,154L484,147L489,140L486,123L485,102L481,89L481,78L479,71M850,244L851,241L861,231L850,221L850,214L855,204L870,209L869,216M713,377L713,371L721,363L726,362L738,350L751,346L756,334L780,331L812,326L859,316M823,386L798,368L778,371L772,365L749,367L735,374M489,140L460,139L412,137L371,134L377,66M523,344L523,355L527,381L526,421L512,413L499,415L492,420L481,414L476,419L467,413L454,409L452,411L438,404L429,403L424,398L426,354L372,351L372,339M768,200L769,206L800,201L841,192L850,202L855,204M851,241L845,245L782,257L765,260L761,239L756,209M491,195L491,204L488,212L491,218L476,210L466,212L457,206L404,204L365,201L369,156L371,134M526,421L535,423L535,435L535,458L545,476L542,490L543,502L541,510M296,452L295,447L363,453L371,351L372,351M365,201L361,247M277,237L333,244L361,247L395,249L394,272L390,341L372,339L315,334L265,328L277,237L244,232L247,210L256,154L258,142L298,148L339,153L369,156M899,178L902,193M874,208L871,184M510,275L502,262L545,261L571,260L576,265L578,280L590,290L591,297L601,298L598,313L614,326L614,333L621,340L620,349L617,351L616,351M615,352L612,363L600,364L605,357L604,352L550,355L523,355M782,257L784,269L794,257L800,258L805,253L814,260L813,265L803,259L803,266L797,277L794,275L790,286L784,283L777,309L761,318L750,319L747,313L741,311L734,302L733,295L738,293L741,280L744,283L746,273L754,269L758,263L761,239M576,265L581,258L584,248L582,241L593,236L596,224L587,215L634,212M639,320L639,327L632,330L632,337L624,334L621,340M612,363L613,367L605,378L607,383L603,387L598,393L592,415L588,420L589,433L535,435M33,160L100,179L83,246L157,356M864,270L853,273L845,245M576,193L580,211L587,215M502,262L497,234L491,218M693,284L699,283L704,290L721,292L727,288L733,295M747,313L735,325L729,334L720,339L704,341L672,343L645,346L641,350L617,351M863,280L855,284M827,274L828,270M826,267L814,260M708,222L686,225M632,153L627,147L628,140L623,135L590,128L585,123M603,387L642,384M625,495L618,485L619,477L583,479L584,467L595,448L591,445L589,433M256,154L253,148L250,151L237,148L225,149L224,142L219,139L215,118L208,123L205,120L213,96L209,96L201,80L195,74L197,69L193,62L198,39M884,165L882,163L881,146L883,133L882,128L888,122L886,111M858,118L862,134L864,149L867,150L871,168M71,70L80,80L79,87L86,91L98,91L103,95L112,94L139,95L171,102L176,112L157,137L162,143L158,150L149,191L100,179M720,339L756,334M176,313L198,201L247,210M184,36L171,92L171,102M198,201L149,191"];
 
 /* ---------- RIVER: a current field sampled everywhere ---------- */
+/* Half the river's width along a run, from wd: [usual, extra among boulders, squeeze at waves and drops, extra in the pool at the end].
+   Boulders sit where a river spreads out; waves and drops form where it is squeezed. Narrow water runs faster, wide water slower */
+function width(L){const mid=L.rocks.filter(k=>abs(k[1])<1).map(k=>k[0]),pin=L.waves.map(w=>w[0]+w[3]*.9).concat((L.ledges||[]).map(l=>l[0]),(L.tongues||[]).map(t=>t[0]+t[3]*.6)),[b,wi,sq,pool]=L.wd,near=(A,x,g)=>1-A.reduce((q,a)=>q*(1-exp(-(((x-a)/g)**2))),1);
+ return x=>{const p=near(pin,x,9),m=near(mid,x,9)*(1-p);return clamp(b+wi*m-sq*p+pool*ss(L.len-16,L.len+6,x)*(1-p)+.32*sin(x*.115+L.seed)+.16*sin(x*.27+L.seed*2),4.1,8.9)}}
 const G=.25,YH=11.5,GH=YH*2/G|0;let R=null;
 function build(L){
  const r={L,len:L.len,w:(L.len+50)/G|0,x0:-14};
  r.c=x=>L.mx*(sin(x*.045+L.seed)*.7+sin(x*.021+L.seed*2)*.5);
- r.h=L.h||(x=>5.9+.55*sin(x*.06+L.seed*1.3)+.35*sin(x*.13+1));r.fl=L.pond?pondFl:1;r.th=L.th||'wolf';
+ r.h=L.wd?width(L):L.h||(x=>5.9+.55*sin(x*.06+L.seed*1.3)+.35*sin(x*.13+1));r.fl=L.pond?pondFl:1;r.th=L.th||'wolf';
  r.dc=x=>(r.c(x+.2)-r.c(x-.2))/.4;r.dh=x=>(r.h(x+.2)-r.h(x-.2))/.4;
- r.U=x=>L.prof?L.U*L.prof(x):L.U*5.9/r.h(x);
+ r.U=x=>L.prof?L.U*L.prof(x):L.U*(5.9/r.h(x))**(L.wd?.75:1);
  r.k=x=>{let k=0;for(const[a,l,d]of L.bends){const t=(x-a)/l;if(t>0&&t<1)k+=d*PI/180/l*(1-cos(2*PI*t))}return k};
  // the centreline laid out in the world: X, Y and heading every quarter metre
  r.sx=-45;const nc=(L.len+150)/G|0;r.CX=new Float32Array(nc);r.CY=new Float32Array(nc);r.CA=new Float32Array(nc);r.ZB=new Float32Array(nc);{let X=r.sx,Y=0,A=0;for(let i=0;i<nc;i++){r.CX[i]=X;r.CY[i]=Y;r.CA[i]=A;r.ZB[i]=-(L.ledges||[]).reduce((q,l)=>q+l[1]*(.2*ss(-4,-.2,r.sx+i*G-l[0])+.8*ss(-.25,.75,r.sx+i*G-l[0])),0);const A2=A+r.k(r.sx+(i+.5)*G)*G;X+=cos((A+A2)/2)*G;Y+=sin((A+A2)/2)*G;A=A2}}
- r.rocks=L.rocks.map(([x,n,R,e,pl],i)=>{const bank=abs(n)===1;const y=r.c(x)+n*r.h(x);return{x,y,m:1-r.k(x+R)*y*.85,R,e:!!e,pl:!!pl,bank,len:R*(bank?5.2:6.2),s:r.dc(x+R),got:false,hold:0,i}});
+ r.rocks=L.rocks.map(([x,n,R,e,pl],i)=>{const bank=abs(n)===1;let y=r.c(x)+n*r.h(x);/* leave room for a boat between a rock and the bank */if(!bank){const lim=max(0,r.h(x)-R-2);y=r.c(x)+clamp(y-r.c(x),-lim,lim)}return{x,y,m:1-r.k(x+R)*y*.85,R,e:!!e,pl:!!pl,bank,len:R*(bank?5.2:6.2),s:r.dc(x+R),got:false,hold:0,i}});
  r.holes=L.holes.map(([x,n,w])=>({x,y:r.c(x)+n*r.h(x),w}));
  r.ledges=(L.ledges||[]).map(([x,d,n,w])=>({x,d,w:w||0,y:r.c(x)+(n||0)*r.h(x)}));for(const l of r.ledges){const a=r.c(l.x)-r.h(l.x)-.4,b=r.c(l.x)+r.h(l.x)+.4;(l.w?[[a,l.y-l.w],[l.y+l.w,b]]:[[a,b]]).forEach(([p,q],i)=>r.holes.push({x:l.x+.35,y:(p+q)/2,w:(q-p)/2,led:l,first:!i}))}r.wall=L.wall||0;
  r.tongues=(L.tongues||[]).map(([x,n,w,l])=>({x,y:r.c(x)+n*r.h(x),w,l,s:r.dc(x+l/2)}));
@@ -260,8 +264,7 @@ function build(L){
    let u=U*max(.12,1-.72*n**4)*clamp(1-kp*n*h*.9,.6,1.4),v=u*(dc+n*dh)-U*kp*1.2*max(0,1-n*n),f=.05+.12*ss(.8,1,abs(n));const u0=u;
    for(const k of r.rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d2=dx*dx+dy*dy;if(d2>900)continue;
     const q=k.R*k.R/max(d2,k.R*k.R*.8),fade=dx>0?exp(-dx/k.R):1;
-    u-=u0*q*(dx*dx-dy*dy)/max(d2,.1)*.8*fade;v-=u0*q*2*dx*dy/max(d2,.1)*fade;
-    if(k.pl&&dx<k.R*.5){const d=Math.sqrt(d2),m=ss(k.R+1.6,k.R+.2,d);if(m){v+=(dy<0?-1:1)*U*.75*m*ss(0,.5,abs(dy));u+=U*.22*m*ss(.5,.95,abs(dy)/d)}}
+    {const e=(dx*dx-dy*dy)/max(d2,.1);u-=u0*q*e*(e>0?.88:.26)*fade;v-=u0*q*2*dx*dy/max(d2,.1)*.8*fade}
     if(dx<0&&d2<(k.R+.7)**2)f+=.55*ss(k.R+.7,k.R,Math.sqrt(d2));}
    for(const k of r.rocks){const z=wake(k,x,y);if(z.m>0){const rel=z.n,L1=z.l,U1=U*(k.R<1.2?.7:1);
      const ue=-.42*U1*cos(PI*min(abs(rel),1)*.8),ve=.24*U1*sin(PI*clamp(rel,-1,1))*cos(PI*L1);
@@ -274,7 +277,7 @@ function build(L){
    for(const w of r.waves){const dx=x-w.x;u*=1+.15*ss(-1,2,dx)*ss(w.k*2.2+2,w.k*2.2-1,dx)*ss(w.w+.4,w.w*.4,abs(y-w.y-w.s*dx));f+=.2*ss(-1,1.5,dx)*ss(w.k*2.2+1,w.k*2.2-2,dx)*ss(w.w+.8,w.w*.3,abs(y-w.y-w.s*dx));}
    const id=j*r.w+i;r.u[id]=u;r.v[id]=v;r.f[id]=clamp(f,0,1);}}
 
- relief(r);
+ r.chop=L.pond?0:L.tut?.15:min(1,({'Class I–II':.24,'Class II+':.52,'Class II–III':.66,'Class III':.76,'Class III–IV':.90,'Class IV':1}[L.cls]??.3)+(L.hw?.14:0));relief(r);
  R=r;r.gates=L.gates.map(([x,n],i)=>{const c=r.c(x),h=r.h(x),lim=h-L.w/2-.8;let b=0,bs=1e9;for(let y=c-lim;y<=c+lim;y+=.1){let q=abs(y-c-n*h);
    for(const k of r.rocks){const dx=(x-k.x)*k.m,gap=hypot(dx,y-k.y)-k.R-L.w/2-.5;if(gap<0&&dx>-k.R-3)q+=20-gap*9;const z=wake(k,x,y);q+=z.m*5+z.edge*3}
    for(const o of r.holes)if(abs(x-o.x)<4&&abs(y-o.y)<o.w+.8)q+=20;if(q<bs){bs=q;b=y}}return{x,y:b,w:L.w,i,st:'',tc:false,t:0}});
@@ -301,6 +304,10 @@ function relief(r){const N=r.w*GH;r.z=new Float32Array(N);r.fx=new Float32Array(
   for(const k of r.rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>2.5)continue;const up=ss(.3,-.8,dx/k.R);z+=.14*up*exp(-((q/.4)**2));f+=ss(.42,.06,abs(q-.05))*(.38+.5*up);sh=max(sh,ss(1.1,0,q-(dx*.1+dy*.35)/k.R))}
   for(const k of r.pil){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy),q=d-k.R;if(q>1.9||dx>k.R*.7)continue;const up=ss(k.R*.7,-k.R*.5,dx),b=exp(-(((q-.35)/.55)**2));z+=.42*b*up;f*=1-.75*b*up;f+=up*ss(.5,.05,q)*.75+up*exp(-(((q-1.05)/.16)**2))*(.35+.3*sin(y*6+x*3))}
   for(const k of r.eddies||[]){const t=wake(k,x,y);z-=.15*t.m}
+  // riffles: short, broken standing waves lying across the current, in patches, higher in harder water. The boat rides these too
+  if(r.chop){const e=abs(y-r.c(x))/r.h(x);if(e<1){let ed=0;for(const k of r.rocks){if(abs(x-k.x)<14)ed=max(ed,wake(k,x,y).m)}
+   const wx=x+.55*sin(y*1.25+x*.31)+.30*sin(y*2.7-x*.5+1.7),pt=ss(-.55,.75,sin(x*.37+y*.55+1.3*sin(y*.4+x*.13))+.45*sin(x*.83-y*.9)),c1=sin(wx*2.75),c2=sin(wx*4.3+y*.8+2),h2=(c1>0?c1**1.6:c1*.65)*.72+c2*.28,g=r.chop*(1-ed*.9)*ss(1,.72,e)*(1-sl*.75)*(.35+.65*pt);
+   z+=.165*g*h2;f+=g*ss(.62-.30*r.chop,1.02-.22*r.chop,h2*(.6+.4*pt))*(.20+.75*r.chop)}}
   const q=j*r.w+i;r.z[q]=clamp(z,-.48,.98);r.fx[q]=clamp(f,0,1);r.sh[q]=sh;r.sl[q]=sl;if(sl)r.fx[q]*=1-.85*sl*(1-min(1,f))}}}
 function rise(x,y){const a=clamp((x-R.x0)/G,0,R.w-2),b=clamp((y+YH)/G,0,GH-2),i=a|0,j=b|0,s=a-i,t=b-j,p=j*R.w+i,q=p+R.w;return((R.z[p]*(1-s)+R.z[p+1]*s)*(1-t)+(R.z[q]*(1-s)+R.z[q+1]*s)*t)*(1+.14*sin(clock*2.4+x*3))*min(1,R.fl)}
 /* a tongue at a point: m = how far inside the smooth V, e = the breaking edge, n = across it */
@@ -464,7 +471,7 @@ function glInit(){if(!gl)return;const sh=(t,c)=>{const o=gl.createShader(t);gl.s
 void main(){vec2 d=a.xy-cam.xy;float c=cos(yaw),s=sin(yaw),fx=d.x*c+d.y*s,ry=-d.x*s+d.y*c,z=(b.x>5.?b.x-10.:b.x*min(fl,1.)*(1.+.14*sin(time*2.4+a.z*3.)))+(b.w<-500.?cam.w:b.w),cs=cos(lens.z),sn=sin(lens.z),dz=z-cam.z,w=fx*cs-dz*sn,h=fx*sn+dz*cs;
  wl=b.x>5.?b.x-10.:0.;wp=a.xy;sp=a.zw;rot=vec2(b.y*c+b.z*s,b.z*c-b.y*s);eye=vec3(fx,ry,-dz);gl_Position=vec4((2.*lens.y-1.)*w+2.*lens.x/res.x*ry,2.*lens.x/res.y*h,w-3.,w);}`));
  gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;
-uniform vec2 org,dim;uniform float time,U,fl;uniform vec3 th[14];uniform float wall,sty;uniform sampler2D fld,sur;varying vec2 wp,sp,rot;varying vec3 eye;varying float wl;
+uniform vec2 org,dim;uniform float time,U,fl;uniform vec3 th[14];uniform float wall,sty,chop;uniform sampler2D fld,sur;varying vec2 wp,sp,rot;varying vec3 eye;varying float wl;
 float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13+p.y*3.7);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return ns(p)*.6+ns(p*2.3+7.)*.4;}
@@ -495,15 +502,17 @@ void main(){
   vec3 deep=mix(th[0],th[1],1.-calm);
   c=mix(deep,bed,exp(-dep*th[13]));
   float hz=(su.r*1.5-.5)*am*1.7,face=clamp(sl.x,-1.,1.);c*=mix(.80+.42*n.x,1.,calm*.7);c*=1.-.45*smoothstep(.0,-.22,hz);c+=vec3(.045,.20,.19)*smoothstep(.05,.62,hz)*(.55+.6*max(face,0.)); // troughs sink into shade, raised water glows green
+  if(sty<1.5){
   // off the surface: sky overhead, the autumn woods near the banks
   vec3 sky=mix(vec3(.80,.83,.78),vec3(.40,.62,.76),smoothstep(.05,.75,R.z));float fn=ns(wp*.55+N.xy*2.2),bk=smoothstep(-4.2,-.4,e)*smoothstep(.85,.35,R.z);
   sky=mix(sky,mix(vec3(.10,.17,.09),mix(th[10],th[11],ns(wp*.4+40.)),smoothstep(.42,.62,fn)),bk*.85);
   c=mix(c,sky,fr);
   float sp1=max(dot(R,S),0.);c+=vec3(1.,.93,.78)*(pow(sp1,70.)*.42+pow(sp1,10.)*.10*(1.-still*.7))*(1.-fo*.6)*(.4+.6*fade);
   {float gs=ns(vec2(p.x*.22-time*.75,p.y*1.9)),g2=ns(vec2(p.x*.5-time*1.4,p.y*4.2+9.));vec3 tc=th[1]*.95+vec3(0.,.01,.02)+vec3(.22,.36,.40)*smoothstep(.46,.80,gs*.7+g2*.3)*.6;c=mix(c,tc,smoothstep(.05,.9,slk)*.62);} // a tongue: black glass with long reflections drawn downstream
+  }
   c*=1.-su.b*.42;
   // foam: a torn net riding the current, thickening to solid white in the pile
-  float la=mix(lace(pa*vec2(1.15,1.9)),lace(pb*vec2(1.15,1.9)+7.),w),fi=mix(ns(pa*vec2(3.,6.)),ns(pb*vec2(3.,6.)+41.),w);
+  float la=sty>1.5?.42:mix(lace(pa*vec2(1.15,1.9)),lace(pb*vec2(1.15,1.9)+7.),w),fi=mix(ns(pa*vec2(3.,6.)),ns(pb*vec2(3.,6.)+41.),w);
   float q=fo*1.25+(.5-la)*.55+(fi-.5)*.6+(n.x-.5)*.5,m=smoothstep(.56,.84,q)*smoothstep(.06,.22,fo)*(.55+.45*fade)+smoothstep(.72,1.15,q)*.3;
   float lap=smoothstep(.16,.02,abs(e+.16+.1*sin(time*1.7+wp.x*1.3+wp.y*1.7)))*smoothstep(.35,.65,fi)*.65;
   m=clamp(max(m,lap*fade),0.,1.);vec3 fc=mix(vec3(.50,.62,.62),vec3(1.,.985,.93),clamp(.18+.62*dot(N,S)+(fi-.5)*.75+(la-.35)*.55+hz*.35,0.,1.));
@@ -517,11 +526,18 @@ void main(){
     {float tw=.010+.0011*dist,th1=smoothstep(.050+tw,.018,a1),th2=smoothstep(.034+tw,.010,a2);c=mix(c,vec3(.74,.88,.85),max(th1*.62,th2*.42)*br*smoothstep(.08,.40,s)*(.45+.55*fade));}
     c=mix(c,vec3(.66,.84,.82),smoothstep(.20,.34,fm)*.75);c=mix(c,vec3(.97,.985,.94),smoothstep(.40,.52,fm+.12*(r2-.5)));
    }else{
-    float bq=mix(r1,t0,.6)*1.7-.35+up*.8,b=.5*(AA(.333,bq)+AA(.667,bq));vec3 lo=mix(th[0],th[1],.5)*1.35+vec3(.01,.035,.05);
-    c=mix(lo,lo*1.55+vec3(.05,.10,.12),b);c=mix(c,mix(th[2],th[3],.35)*.9,AA(.42,shl)*.55);
-    {float aw=.006+.0009*dist,q1=smoothstep(aw,0.,a1-.032)*step(.45,br),q2=smoothstep(aw,0.,a2-.014)*step(.55,br);c=mix(c,vec3(.70,.86,.90),max(q1,q2*.8)*smoothstep(.10,.25,s));
-     c=mix(c,vec3(.05,.10,.13),smoothstep(aw*1.4,0.,abs(a1-.050))*step(.62,br)*smoothstep(.15,.3,s)*fade*.6);}
-    float fw=ns(p*vec2(1.5,2.6)+vec2(ns(p*1.3+3.),ns(p*1.7+19.))*2.4),fe=fm*1.04+.10*(fi-.5)+.20*(fw-.5),ew=.05+.004*dist;c=mix(c,vec3(.05,.10,.13),smoothstep(.40-ew,.40-ew*.4,fe)*.85*(.35+.65*fade));c=mix(c,vec3(.98,.99,.97),AA(.40,fe));{float sf=fi*.5+fw*.5;c=mix(c,vec3(.74,.87,.90),AA(.44,fe)*(1.-AA(.44,sf)));}
+    // each wavelet is a short arc across the current, riding along with it: lit on the upstream face, dark behind the crest
+    float lv=(.30+.70*smoothstep(.10,.75,s))*mix(1.,.35,calm)*(1.-.7*slk)*min(1.,fl),ch=mix(.30,1.,chop)*lv;
+    vec2 q0=pa+vec2(.45*sin(pa.y*1.7+pa.x*.4),0.),q9=pb+vec2(.45*sin(pb.y*1.7+pb.x*.4+2.),0.),kw=vec2(2.05,.80);
+    float w1=mix(ns(q0*kw+3.),ns(q9*kw+31.),w),w2=mix(ns((q0-vec2(.20,0.))*kw+3.),ns((q9-vec2(.20,0.))*kw+31.),w),sm=ns(vec2(p.x*.34-time*.30*s,p.y*.60)+23.);
+    float ds=(w1-w2)*1.9*(.55+.65*sm)*(.55+.45*fade)+clamp(sl.x*1.5,-.9,.9)*.62,hh=(w1-.5)*.55*ch+up*.95+(sm-.5)*.42;
+    vec3 lo=mix(th[0],th[1],.5)*1.35+vec3(.01,.035,.05),hi=lo*1.42+vec3(.05,.10,.12);
+    c=mix(lo*.80,lo*1.12,AA(-.10,hh));c=mix(c,hi,AA(.11,hh));c=mix(c,mix(th[2],th[3],.35)*.9,AA(.42,shl)*.50);
+    float t9=mix(.46,.17,ch);c=mix(c,lo*.62,AA(t9,-ds)*(.30+.55*ch));c=mix(c,hi*1.22+vec3(.04,.07,.07),AA(t9*.95,ds)*(.35+.60*ch));
+    // broken water: crests tip over into foam, more of it the harder the rapid
+    float br9=chop*chop*lv,cap=(w1-.60)*1.5+(sm-.5)*.9+up*.55;
+    float fw=ns(p*vec2(1.5,2.6)+vec2(ns(p*1.3+3.),ns(p*1.7+19.))*2.4),fe=fm*1.10+.10*(fi-.5)+.20*(fw-.5)+max(0.,cap+.10)*br9*.95,ew=.05+.004*dist;
+    c=mix(c,lo*.45,smoothstep(.40-ew,.40-ew*.4,fe)*.70*(.35+.65*fade));c=mix(c,vec3(.70,.85,.88),AA(.40,fe));{float sf=fi*.45+fw*.35+w1*.20;c=mix(c,vec3(.98,.99,.97),AA(.40,fe)*AA(.50-.16*smoothstep(.45,.95,fe),sf));}
    }
    c*=1.-su.b*.40;
   }
@@ -553,7 +569,7 @@ void main(){
  c=mix(c,sty>.5?mix(th[12],vec3(.80,.88,.88),.45):th[12],far*.72);gl_FragColor=vec4(c,1.);}`));
  gl.linkProgram(P);WP={P,vb:gl.createBuffer(),ib:gl.createBuffer(),a:gl.getAttribLocation(P,'a'),b:gl.getAttribLocation(P,'b')};waterBind();
  for(const[i,n]of['fld','sur'].entries()){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.uniform1i(gl.getUniformLocation(P,n),i);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)}gl.depthFunc(gl.LEQUAL);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
- for(const n of['res','org','dim','cam','lens','time','U','yaw','fl','th','wall','sty'])un[n]=gl.getUniformLocation(P,n);rockInit()}
+ for(const n of['res','org','dim','cam','lens','time','U','yaw','fl','th','wall','sty','chop'])un[n]=gl.getUniformLocation(P,n);rockInit()}
 glInit();
 $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();pause(1)});$('gl').addEventListener('webglcontextrestored',()=>{glInit();paint(R)});
 
@@ -608,12 +624,14 @@ function step(dt){
  B.gr=max(0,(B.gr||0)-dt);if(B.gr)drain=0;
  if(B.up)B.bal=clamp(B.bal+(drain>.02?-drain:T.recover*(B.in?3:1))*dt,0,1);
  if(air&&B.fly<=0)land();else if(!air)for(const l of R.ledges)if(px0<l.x&&B.x>=l.x)overLedge(l);
- // a pillow is a cushion of water: it stops the boat short of the rock and slides it around
- B.pi=max(0,(B.pi||0)-dt);if(!air&&B.up)for(const k of R.pil){const dx=(B.x-k.x)*m,dy=B.y-k.y,d=hypot(dx,dy),q=d-k.R-.3;if(q>1.35||dx>k.R*.55)continue;const e=1-max(0,q)/1.35,nx=dx/d,ny=dy/d,sd=abs(ny)>.12?Math.sign(ny):(s?Math.sign(s):1),vn=B.vx*nx+B.vy*ny,sp=hypot(B.vx,B.vy),lat=clamp(1.15-abs(ny),0,1)*(12+9*max(0,3-sp))*e,a=9*e*e+(vn<0?-vn*3*e:0);B.vx+=(nx*a+abs(ny)*4*e)*dt;B.vy+=(ny*a+sd*lat)*dt;B.gr=max(B.gr||0,1);if(e>.45&&!B.pi){B.pi=2.5;ev('pillow',k.i);snd('stroke')}}
+ // a pillow is water piled up on the rock. It is higher than the river, so it slows the boat and leans it gently away; the current does the rest
+ B.pi=max(0,(B.pi||0)-dt);if(!air&&B.up)for(const k of R.pil){const dx=(B.x-k.x)*m,dy=B.y-k.y,d=hypot(dx,dy),q=d-k.R-.3;if(q>1.35||dx>k.R*.55)continue;const e=1-max(0,q)/1.35,nx=dx/d,ny=dy/d,vn=B.vx*nx+B.vy*ny,sp=hypot(B.vx,B.vy),sd=abs(ny)>.12?Math.sign(ny):(s?Math.sign(s):1),a=3*e*e+(vn<0?-vn*2.2*e:0),lat=sd*(1-abs(ny))*3.5*e*ss(1.6,.4,sp);B.vx+=nx*a*dt;B.vy+=(ny*a+lat)*dt;B.gr=max(B.gr||0,1);if(e>.45&&!B.pi){B.pi=2.5;ev('pillow',k.i);snd('stroke')}}
  // contact
- for(const o of[1.05,.35,-.35,-1.05]){const px=B.x+c*o/m,py=B.y+s*o;
-  for(const k of R.rocks){const dx=(px-k.x)*m,dy=py-k.y,d=hypot(dx,dy),lim=k.R*.97+.27;if(d<lim&&d>0){bump(dx/d,dy/d,lim-d,px,py,m);if(dx<k.R*.6){const sd=k.bank?(k.y<R.c(k.x)?1:-1):(B.y>k.y?1:-1);B.vy+=sd*max(0,1.8-hypot(B.vx,B.vy))*3*dt}}}
+ let pk=null;for(const o of[1.05,.35,-.35,-1.05]){const px=B.x+c*o/m,py=B.y+s*o;
+  for(const k of R.rocks){const dx=(px-k.x)*m,dy=py-k.y,d=hypot(dx,dy),lim=k.R*.97+.27;if(d<lim&&d>0){pk=k;bump(dx/d,dy/d,lim-d,px,py,m);if(dx<k.R*.6){const sd=k.bank?(k.y<R.c(k.x)?1:-1):(B.y>k.y?1:-1);B.vy+=sd*max(0,1.8-hypot(B.vx,B.vy))*3*dt}}}
   for(const e of[-1,1]){const lim=R.c(px)+e*(R.h(px)-.3),over=(py-lim)*e;if(over>0){const sl=R.dc(px)+e*R.dh(px),q=hypot(sl,1);bump(sl*e/q,-e/q,over,px,py,m,true)}}}
+ // pinned on a rock: after a second the water washes the boat off toward open river
+ if(pk)B.pg=.4;else B.pg=max(0,(B.pg||0)-dt);B.pn=B.pg>0&&hypot(B.vx,B.vy)<.8?(B.pn||0)+dt:max(0,(B.pn||0)-dt*2);if(B.pn>1)B.vy+=clamp(R.c(B.x)-B.y,-1,1)*5*dt;
  B.hit=max(0,B.hit-dt*3);
  if(B.up&&B.bal<=0){B.up=false;B.rt=0;B.miss=0;B.air=0;S.flips++;ev('flip',B.load);snd('flip');$('rt').textContent='Tap when the marker is in the blue';$('roll').hidden=false}
  if(!B.up){B.rt+=dt;B.air+=dt;if(B.air>7&&!S.rope)swim()}
@@ -647,7 +665,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=35;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
+const VER=36;let db=null,ownDb=false,recOn=true,rec=null;try{recOn=localStorage.eddyRec!=='0'}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;$('rd').hidden=!rec};
 /* ---------- HAPTICS ----------
@@ -754,7 +772,7 @@ function draw(dt){clock+=dt;
   cam.sp=k*(sin(c*31)+.6*sin(c*47.3+1));cam.yaw+=k*.8*(sin(c*27.1+2)+.6*sin(c*41.7));CY=cos(cam.yaw);SY=sin(cam.yaw)}
  const th=T.pitch*PI/180+cam.sp;CS=cos(th);SN=sin(th);FL=H/2/Math.tan(T.fov*PI/360);
  {const f=(1+cos(cam.off))/2;V.x0=B.x-6-27*(1-f);V.x1=V.x0+39}
- if(gl){const c=$('gl'),q=c.width/W;gl.viewport(0,0,c.width,c.height);gl.uniform2f(un.res,c.width,c.height);gl.uniform2f(un.org,R.x0-G/2,-YH-G/2);gl.uniform2f(un.dim,R.w*G,GH*G);gl.uniform4f(un.cam,cam.x,cam.wy,cam.H,cam.g);gl.uniform3fv(un.th,TH[R.th].c);gl.uniform1f(un.wall,R.wall);gl.uniform1f(un.sty,sty);gl.uniform4f(un.lens,FL*q,cam.o,th,0);gl.uniform1f(un.yaw,cam.yaw);gl.uniform1f(un.time,clock%1000);gl.uniform1f(un.U,R.L.Uref||R.L.U);gl.uniform1f(un.fl,R.fl);gl.disable(gl.DEPTH_TEST);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);const i0=clamp((B.x-58-R.m0)*2|0,0,R.mn-1),i1=min(R.mn,i0+236);gl.drawElements(gl.TRIANGLES,(i1-i0)*R.mi,gl.UNSIGNED_SHORT,(6+i0*R.mi)*2);drawRocks(th,q,c.width,c.height)}
+ if(gl){const c=$('gl'),q=c.width/W;gl.viewport(0,0,c.width,c.height);gl.uniform2f(un.res,c.width,c.height);gl.uniform2f(un.org,R.x0-G/2,-YH-G/2);gl.uniform2f(un.dim,R.w*G,GH*G);gl.uniform4f(un.cam,cam.x,cam.wy,cam.H,cam.g);gl.uniform3fv(un.th,TH[R.th].c);gl.uniform1f(un.wall,R.wall);gl.uniform1f(un.sty,sty);gl.uniform1f(un.chop,R.chop||0);gl.uniform4f(un.lens,FL*q,cam.o,th,0);gl.uniform1f(un.yaw,cam.yaw);gl.uniform1f(un.time,clock%1000);gl.uniform1f(un.U,R.L.Uref||R.L.U);gl.uniform1f(un.fl,R.fl);gl.disable(gl.DEPTH_TEST);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);const i0=clamp((B.x-58-R.m0)*2|0,0,R.mn-1),i1=min(R.mn,i0+236);gl.drawElements(gl.TRIANGLES,(i1-i0)*R.mi,gl.UNSIGNED_SHORT,(6+i0*R.mi)*2);drawRocks(th,q,c.width,c.height)}
  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
  drawSurface();
  if(ring){g.beginPath();for(let a=0;a<=24;a++){const A=a/24*PI*2,r=1+ring.t*2.6;ln(ring.x+cos(A)*r,ring.y+sin(A)*r)}g.strokeStyle=`rgba(25,195,192,${1-ring.t})`;g.lineWidth=5;g.stroke()}
@@ -795,7 +813,8 @@ function seen(x,z){let a=1;const c=cam.fx-cam.b;for(const l of R.ledges)if(x>l.x
 function drawSurface(){
  for(let q=0;q<2;q++){g.beginPath();for(const p of foam){if(p.u===undefined||p.lf||p.k<.16||(p.k<.42?0:1)!==q)continue;const z=rise(p.x,p.y)+.02;if(hid(p.x,z))continue;P(p.x,p.y,z);if(Q[2]>FL/4)continue;g.moveTo(Q[0],Q[1]);ln(p.x-p.u*.07-.02,p.y-p.v*.07,z)}g.strokeStyle=q?'#fffaeab8':'#eef4e688';g.lineWidth=(q?2.2:1.5)*H/390;g.stroke()}
  for(const p of foam){if(!p.lf||p.u===undefined||hid(p.x,0))continue;P(p.x,p.y,rise(p.x,p.y));const k=Q[2]*.62;if(Q[2]>FL/4||k<8)continue;const f=min(1,p.t*2,(p.l-p.t)*2);if(f<=0)continue;g.save();g.translate(Q[0],Q[1]);g.scale(1,.62);g.rotate(p.sp);g.globalAlpha=f*.8;g.fillStyle=['#b9822f','#a04a22','#c2a24a'][p.lf-1];g.beginPath();g.moveTo(-.16*k,0);g.quadraticCurveTo(0,-.12*k,.17*k,0);g.quadraticCurveTo(0,.12*k,-.16*k,0);g.fill();g.restore()}g.globalAlpha=1;
- g.lineCap='butt';for(const sd of[-1,1]){for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],f=(1-b.t/1.7)**1.4*b.q;if(f<.03)continue;g.beginPath();mv(a.x+a.nx*sd*a.w/met(a.x,a.y),a.y+a.ny*sd*a.w,rise(a.x,a.y)+.03);ln(b.x+b.nx*sd*b.w/met(b.x,b.y),b.y+b.ny*sd*b.w,rise(b.x,b.y)+.03);g.globalAlpha=f*.75;g.strokeStyle='#f4fbf2';g.lineWidth=(.05+.06*f)*Q[2];g.stroke()}}g.lineCap='round';
+ if(sty===2){g.globalAlpha=1;g.fillStyle='#e9f3f1';g.beginPath();for(let i=1;i<trail.length;i++){const b=trail[i],f=(1-b.t/1.7)*b.q;if(f<.06)continue;for(const sd of[-1,1]){const j=hs(b.x*9.1,sd+b.y),k2=hs(b.y*7.3,sd-b.x);if(j<.28)continue;P(b.x+b.nx*sd*b.w/met(b.x,b.y)+(k2-.5)*.25,b.y+b.ny*sd*b.w+(j-.5)*.22,rise(b.x,b.y)+.03);const q=(.035+.075*k2)*f*Q[2];g.moveTo(Q[0]+q*1.7,Q[1]);g.ellipse(Q[0],Q[1],q*1.7,q,0,0,7)}}g.fill()}
+ else{g.lineCap='butt';for(const sd of[-1,1]){for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],f=(1-b.t/1.7)**1.4*b.q;if(f<.03)continue;g.beginPath();mv(a.x+a.nx*sd*a.w/met(a.x,a.y),a.y+a.ny*sd*a.w,rise(a.x,a.y)+.03);ln(b.x+b.nx*sd*b.w/met(b.x,b.y),b.y+b.ny*sd*b.w,rise(b.x,b.y)+.03);g.globalAlpha=f*.75;g.strokeStyle='#f4fbf2';g.lineWidth=(.05+.06*f)*Q[2];g.stroke()}}g.lineCap='round'}
  for(let i=2;i<trail.length;i+=1){const b=trail[i],f=(1-b.t/1.1)*b.q;if(f<=.05)continue;P(b.x+sin(i*7.3)*.12,b.y+cos(i*5.1)*.16,rise(b.x,b.y)+.02);g.globalAlpha=f*.4;const r=(.10+b.t*.16)*Q[2];g.drawImage(puffArt,Q[0]-r*1.5,Q[1]-r*.8,r*3,r*1.6)}
  for(const q of rings){const f=1-q.t/q.l;for(const e of[1,.6]){g.beginPath();for(let i=0;i<=18;i++){const A=i/18*PI*2;ln(q.x+cos(A)*q.r*e,q.y+sin(A)*q.r*e,.03)}g.globalAlpha=f*.6*e;g.strokeStyle='#f0faf4';g.lineWidth=max(1,.045*Q[2]);g.stroke()}}g.globalAlpha=1}
 /* a slalom gate: two striped poles hung from a wire, numbered; the next one glows on the water */
@@ -835,7 +854,7 @@ function boat(dt){const c=cos(B.a),s=sin(B.a),m=met(B.x,B.y),lz=(x,y)=>rise(x,y)
  // ride the surface: heave and pitch follow the water under bow and stern
  B.hz=lerp(B.hz??h0,(h0+hb+hs)/3,e6);B.pt=lerp(B.pt||0,clamp((hb-hs)/1.8,-.4,.4)+.09*B.bob*sin(clock*7)-.35*B.sink,e6);
  if(B.fly>0){const t=B.ft;B.hz=B.z0+.1+B.vz*t-4.9*t*t;B.pt=lerp(B.pt,B.bf?.15-.27*t/B.fT:-.46,min(1,dt*12))}
- rollA=lerp(rollA,B.up?B.lean*.42+.06*B.bob*sin(clock*5):PI*(rollA<0?-1:1),min(1,dt*(B.up?7:6)));const cr=cos(rollA),sr=sin(rollA),bz=B.hz+.05*B.bob*sin(clock*9)-.22*B.sink;
+ rollA=lerp(rollA,B.up?B.lean*.42+.06*B.bob*sin(clock*5)+clamp((lz(B.x-s*.45/m,B.y+c*.45)-lz(B.x+s*.45/m,B.y-c*.45))*.9,-.3,.3):PI*(rollA<0?-1:1),min(1,dt*(B.up?7:6)));const cr=cos(rollA),sr=sin(rollA),bz=B.hz+.05*B.bob*sin(clock*9)-.22*B.sink;
  const loc=(l,a,z)=>{const q=z-.12,A=a*cr+q*sr,Z=.12+q*cr-a*sr;return[B.x+(c*l-s*A)/m,B.y+s*l+c*A,Z+bz+B.pt*l]},w=(l,a,z)=>{const p=loc(l,a,z);return PA(p[0],p[1],p[2])};
  const L=(l,a,z)=>{w(l,a,z);g.lineTo(Q[0],Q[1])};
  // light and view in camera space
