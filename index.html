@@ -23,6 +23,8 @@ body{color:var(--ink);font:500 16px/1.35 "Baloo 2",ui-rounded,system-ui,sans-ser
 #stage{position:absolute;overflow:hidden;touch-action:none;
  --l:max(18px,env(safe-area-inset-left,0px));--r:max(18px,env(safe-area-inset-right,0px));--t:max(10px,env(safe-area-inset-top,0px));--b:max(12px,env(safe-area-inset-bottom,0px))}
 #stage.rot{--l:max(18px,env(safe-area-inset-top,0px));--r:max(18px,env(safe-area-inset-bottom,0px));--t:max(10px,env(safe-area-inset-right,0px));--b:max(12px,env(safe-area-inset-left,0px))}
+/* the notch and home bar margins of an iPhone 12 Pro */
+#stage.ph{--l:47px;--r:47px;--b:21px}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--boat);outline-offset:2px}
@@ -67,12 +69,12 @@ h3{margin:2px 0 0;font-size:24px;font-weight:800;line-height:1.1;color:#5ff0ea}#
 #mov{background:#2a160cf7;align-items:center;justify-content:center;text-align:center}#mov>div{width:min(560px,100%)}#mvt{width:100%;height:92px;border:0;border-radius:12px;background:#120803;color:var(--ink);padding:10px;font:500 16px/1.3 "Baloo 2",system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text;touch-action:auto;margin-bottom:10px;word-break:break-all}
 #rp{display:block;font-size:14px;white-space:nowrap}.gw{flex:1}.rh .lb:disabled{background:#3a2415;color:#cdb692;font-size:13px;line-height:1.1;max-width:130px}.rh .lb{width:auto;height:46px;border-radius:14px;padding:0 16px;font-weight:800;font-size:16px}#fsn{margin:6px 0 4px;font-size:14px;font-weight:600;line-height:1.25;color:#5ff0ea}
 #ew{font-weight:800;font-size:19px;color:#7dffa0;margin:0 0 6px}
-h1.lg{margin:0 -4%}h1.lg img{display:block;width:min(100%,calc(var(--sh,390px)*1.15 - 150px));height:auto;margin:0 auto 4px;-webkit-user-drag:none;pointer-events:none}h1{white-space:nowrap;font-size:clamp(44px,15vh,60px);font-weight:800;line-height:.95;margin:0}
+h1.lg{margin:0 -4%}h1.lg img{display:block;width:min(100%,calc(var(--sh,390px)*1.15 - 150px));height:auto;margin:0 auto 4px;-webkit-user-drag:none;pointer-events:none}h1{white-space:nowrap;font-size:clamp(44px,calc(var(--sh,390px)*.15),60px);font-weight:800;line-height:.95;margin:0}
 .rot h1{font-size:clamp(44px,15vw,64px)}
 p{margin:6px 0 12px}
 .two{display:flex;gap:8px;margin-top:8px}.two button{flex:1;min-height:46px;border-radius:14px;background:#0b6f72;font-weight:800;font-size:17px}.two button.new{background:#19c3c0;color:var(--deep)}
 .lv{display:flex;align-items:center;width:100%;min-height:52px;margin-top:7px;padding:4px 16px;border-radius:14px;background:var(--foam);color:var(--deep);text-align:left;gap:10px;font-weight:800;font-size:18px;line-height:1.15}
-#river .lv{min-height:47px;margin-top:6px;padding:2px 16px}@media(max-height:360px){#river .lv{min-height:42px;margin-top:4px;font-size:16px}#river .lv small{font-size:12.500px}}
+#river .lv{min-height:47px;margin-top:6px;padding:2px 16px}.sm #river .lv{min-height:42px;margin-top:4px;font-size:16px}.sm #river .lv small{font-size:12.500px}
 .lv small{display:block;font-size:14px;font-weight:600}
 .lv span{flex:1}.lv .tb{flex:none;text-align:right;font-variant-numeric:tabular-nums}.lv svg{flex:none}
 .lv:active{background:#fff}
@@ -82,7 +84,7 @@ p{margin:6px 0 12px}
 #stars .no{opacity:.6}#stars .no circle{stroke:#fff3d9}#stars div{display:flex;align-items:center;gap:7px}#stars svg{flex:none}
 #tune{background:#2a160cf2;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:max(var(--t),12px)}#tune>div{width:100%;max-width:900px}.th{display:flex;gap:10px;align-items:center;margin-bottom:6px}.th b{flex:1;font-size:21px;font-weight:800;white-space:nowrap}.th button{min-height:46px;padding:0 14px;border-radius:14px;background:#6b3f1e;font-weight:700;font-size:15px}.th button.on,#tC{background:#19c3c0!important;color:#1a0c05}.th #tC{font-size:18px;font-weight:800;padding:0 26px}
 #tg{display:grid;grid-template-columns:repeat(3,1fr);column-gap:18px}.tr{display:flex;align-items:center;min-height:46px;border-top:1px solid #6b3f1e;font-size:14px;font-weight:600;line-height:1.1}.tr span{flex:1}.tr b{width:50px;text-align:center;font-variant-numeric:tabular-nums}.tr:last-child b{width:62px}.tr.ch b{color:#5ff0ea}.tr button{width:42px;height:42px;flex:none;border-radius:12px;background:#5a3420;font-weight:800;font-size:24px;line-height:1}
-.row{display:flex;gap:12px;justify-content:center}#mL .mt{margin-top:9px;pointer-events:auto;width:100%}#mL .mt button{flex:1;padding:0 6px;min-height:50px}#gn{margin:8px 0;font-size:16px;line-height:1.25}.gr{display:flex;align-items:center;gap:6px;margin-top:8px;width:max-content}.gr>svg{flex:none;margin-right:4px}.gr button{width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid #14181b;font-weight:800;font-size:17px;padding:0}.gr button.on{outline:3px solid #fff3d9;outline-offset:1px}.gr button:disabled{background:#3a2415;color:#cdb692;cursor:default}#fnb{text-align:center}#fnb h2{font-size:29px;white-space:nowrap}#fnb p{margin:3px 0 6px;font-weight:600;line-height:1.3}#fnb>svg{height:min(112px,28vh);width:auto}.rot #fnb>svg{height:min(112px,28vw)}.fm{display:flex;gap:6px;justify-content:center;align-items:center;font-size:20px;font-weight:800}.fm svg:not(:first-child){margin-left:12px}
+.row{display:flex;gap:12px;justify-content:center}#mL .mt{margin-top:9px;pointer-events:auto;width:100%}#mL .mt button{flex:1;padding:0 6px;min-height:50px}#gn{margin:8px 0;font-size:16px;line-height:1.25}.gr{display:flex;align-items:center;gap:6px;margin-top:8px;width:max-content}.gr>svg{flex:none;margin-right:4px}.gr button{width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid #14181b;font-weight:800;font-size:17px;padding:0}.gr button.on{outline:3px solid #fff3d9;outline-offset:1px}.gr button:disabled{background:#3a2415;color:#cdb692;cursor:default}#fnb{text-align:center}#fnb h2{font-size:29px;white-space:nowrap}#fnb p{margin:3px 0 6px;font-weight:600;line-height:1.3}#fnb>svg{height:min(112px,calc(var(--sh,390px)*.28));width:auto}.fm{display:flex;gap:6px;justify-content:center;align-items:center;font-size:20px;font-weight:800}.fm svg:not(:first-child){margin-left:12px}
 .row button{min-height:50px;padding:4px 24px;border-radius:14px;background:var(--foam);color:var(--deep);font-weight:800;font-size:18px}
 .row button.q{background:#6b3f1e;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){#msg{transition:none}}
@@ -1099,7 +1101,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=63;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
+const VER=64;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;0};
 /* ---------- HAPTICS ----------
@@ -2075,7 +2077,7 @@ $('circ').addEventListener('pointerdown',e=>{if(trip&&!e.target.closest('.home,#
 /* drag the logbook with a finger. Done by hand because the game turns its own screen when the phone is held upright, and blocks page scrolling */
 {const e=$('lgs');let d=null,v=0,raf=0;const glide=()=>{if(d||abs(v)<.3)return;const b=e.scrollLeft;e.scrollLeft+=v;v*=.95;if(e.scrollLeft!==b)raf=requestAnimationFrame(glide)};
  e.addEventListener('pointerdown',q=>{cancelAnimationFrame(raf);d=[q.clientX,q.clientY];v=0;try{e.setPointerCapture(q.pointerId)}catch(x){}});
- e.addEventListener('pointermove',q=>{if(!d)return;const a=q.clientX-d[0],b=q.clientY-d[1],dx=rot?b:a,dy=rot?-a:b;d=[q.clientX,q.clientY];e.scrollLeft-=dx;e.scrollTop-=dy;v=lerp(v,-dx,.5)});
+ e.addEventListener('pointermove',q=>{if(!d)return;const a=(q.clientX-d[0])/zm,b=(q.clientY-d[1])/zm,dx=rot?b:a,dy=rot?-a:b;d=[q.clientX,q.clientY];e.scrollLeft-=dx;e.scrollTop-=dy;v=lerp(v,-dx,.5)});
  for(const n of['pointerup','pointercancel'])e.addEventListener(n,()=>{if(d){d=null;raf=requestAnimationFrame(glide)}});
  e.addEventListener('wheel',q=>{e.scrollLeft+=abs(q.deltaX)>abs(q.deltaY)?q.deltaX:q.deltaY},{passive:true})}
 let going=false;function toRiver(i){if(going)return;hwOn=false;if(atR===i&&picN===0){menuNow(i,i);return}going=true;$('mld').hidden=false;const t0=performance.now();
@@ -2173,7 +2175,7 @@ $('bG').onclick=()=>R.L.free&&!exT&&S.mode==='run'?toSeg(segAt(B.x)):start(S.lv)
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause(1);A?.c.suspend?.()}else{if(A)A.c.resume?.();if(performance.now()-upT>6e4)upCheck()}});
 
 /* ---------- INPUT ---------- */
-const st=$('stage');let rot=false,ox=0,oy=0;const loc=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX-ox,e.clientY-oy];
+const st=$('stage');let rot=false,ox=0,oy=0,zm=1;const loc=e=>rot?[e.clientY,innerWidth-e.clientX]:[(e.clientX-ox)/zm,(e.clientY-oy)/zm];
 st.addEventListener('pointerdown',e=>{if(e.target.closest('button')||S.mode!=='run'||tunOpen||!$('ld').hidden)return;e.preventDefault();audio();if(!B.up){tapRoll();return}
  const[x,y]=loc(e),i=x<W/2?0:1,p=inp[i];if(p.on&&p.id!==undefined&&p.id!==e.pointerId)return;Object.assign(p,{id:e.pointerId,y0:y,lx:x,ly:y,key:false});press(i,false);if(e.target.id!=='hpL')try{st.setPointerCapture(e.pointerId)}catch(_){}});
 $('hpL').addEventListener('click',e=>{if(e.isTrusted&&e.target.id==='hpL')setTimeout(()=>{$('hpL').hidden=true},60)});
@@ -2190,14 +2192,16 @@ addEventListener('keyup',e=>{if(e.code==='KeyS')look=false;const k=K[e.code];if(
 {let q=null;$('tune').addEventListener('pointerdown',e=>{q=e.target.closest('button')});$('tune').addEventListener('pointerup',e=>{const b=e.target.closest('button');if(b&&b===q&&e.pointerType==='touch'){b.tp=performance.now();b.dispatchEvent(new CustomEvent('go',{bubbles:true}))}q=null});
  $('tune').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&performance.now()-(b.tp||-1e4)<700||performance.now()-tpT<400){e.stopPropagation();e.preventDefault()}},true);
  let tpT=-1e4;$('tune').addEventListener('go',e=>{tpT=performance.now();const b=e.target;if(b.dataset.k)tuneStep(b);else b.onclick()})}
-/* ---------- FIT: always landscape. On an upright phone the whole game turns sideways ---------- */
+/* ---------- FIT: always landscape. On an upright phone the whole game turns sideways.
+   On a computer it is laid out as an iPhone 12 Pro, 844 by 390 points at the phone's sharpness, and scaled to the window ---------- */
 /* Sharpness. The water shader is what a phone struggles with; the drawn art (paddler, trees, people, gates) costs far less, so it stays sharp and only the water gives way.
    QA is dots per point for the art, QW for the water. Each river keeps its own level, because walls and waves cost more on some than others. */
 const QA=[2.4,2.2,2,2,1.8,1.6,1.35],QW=[1.5,1.25,1.08,.94,.84,.76,.70],QN=6,QWM=2;let ql=3,gpu=0;
-function fit(){let w=innerWidth,h=innerHeight;if(navigator.standalone&&h>w&&screen.height>h&&screen.height-h<90){h=screen.height;for(const e of[document.documentElement,document.body]){e.style.height=h+'px';e.style.bottom='auto'}}const touch=matchMedia('(pointer:coarse)').matches;rot=h>w&&touch;st.classList.toggle('rot',rot);
+function fit(){let w=innerWidth,h=innerHeight;if(navigator.standalone&&h>w&&screen.height>h&&screen.height-h<90){h=screen.height;for(const e of[document.documentElement,document.body]){e.style.height=h+'px';e.style.bottom='auto'}}const touch=matchMedia('(pointer:coarse)').matches;rot=h>w&&touch;zm=1;st.classList.toggle('rot',rot);st.classList.toggle('ph',!touch);
  if(rot){W=h;H=w;st.style.cssText=`left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0;transform:translateX(${w}px) rotate(90deg)`;ox=oy=0}
+ else if(!touch){W=844;H=390;zm=min(w/W,h/H);ox=(w-W*zm)/2;oy=(h-H*zm)/2;st.style.cssText=`left:${ox}px;top:${oy}px;width:${W}px;height:${H}px;transform-origin:0 0;transform:scale(${zm})`}
  else{W=w;H=min(h,w*.62);oy=(h-H)/2;ox=0;st.style.cssText=`left:0;top:${oy}px;width:${W}px;height:${H}px`}
- st.style.setProperty('--sh',H+'px');D=min(devicePixelRatio||1,QA[ql]);cv.width=W*D;cv.height=H*D;const q=min(D,S.mode==='menu'?max(QWM,QW[ql]):QW[ql]);$('gl').width=W*q;$('gl').height=H*q}
+ st.style.setProperty('--sh',H+'px');st.classList.toggle('sm',H<=360);D=min(touch?devicePixelRatio||1:3,QA[ql]);cv.width=W*D;cv.height=H*D;const q=min(D,S.mode==='menu'?max(QWM,QW[ql]):QW[ql]);$('gl').width=W*q;$('gl').height=H*q}
 addEventListener('resize',fit);
 
 /* ---------- LOOP ---------- */
