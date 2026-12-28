@@ -34,7 +34,7 @@ button:focus-visible{outline:3px solid var(--boat);outline-offset:2px}
 #top{position:absolute;top:var(--t);left:var(--l);right:var(--r);display:flex;align-items:flex-start;gap:14px;font-weight:800;font-size:18px;text-shadow:0 1px 3px #1a0c05,0 0 8px #1a0c05}
 #bal{position:relative;width:168px;height:24px;border-radius:12px;flex:none;background:#1a0c05b0;overflow:hidden;border:2px solid #1a0c05}
 #bal span{position:absolute;inset:0;text-align:center;font-size:14px;line-height:21px;color:#fff;text-shadow:0 1px 2px #04282a,0 0 3px #04282a}#tm{position:absolute;left:0;top:0;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}#ed:empty{display:none}
-#les{position:absolute;left:50%;top:calc(var(--t) + 40px);transform:translateX(-50%);width:max-content;max-width:min(480px,66%);text-align:center;text-wrap:balance;font-weight:800;font-size:21px;line-height:1.15;padding:9px 20px;border-radius:16px;background:#fff3d9;color:#1a0c05}#les.ok{background:#7dffa0}
+#les{position:absolute;left:50%;top:calc(var(--t) + 50px);transform:translateX(-50%);width:max-content;max-width:min(560px,72%);text-align:center;text-wrap:balance;font-weight:800;font-size:21px;line-height:1.15;padding:9px 20px;border-radius:16px;background:#fff3d9;color:#1a0c05}#les.ok{background:#7dffa0}
 #dl{position:absolute;left:calc(var(--l) + 114px);top:calc(var(--t) + 4px);font-weight:800;font-size:20px;line-height:1.1;white-space:nowrap;color:#7dffa0;text-shadow:0 2px 4px #06130c,0 0 10px #06130c;opacity:0;transition:opacity .2s}#dl.on{opacity:1}#dl.bad{color:#ff9d72}
 #bal i{display:block;height:100%;width:100%;background:var(--boat);transform-origin:left;border-radius:6px}
 #top .sp{flex:1}#tm:not([hidden])~#bal{margin-top:36px}
@@ -193,7 +193,7 @@ const LV=[
   h:x=>6.4+.35*sin(x*.11),prof:x=>.55*ss(46,72,x)+.45*ss(132,152,x),
   gates:[[53,0],[78,.3],[98,-.3],[120,.25],[140,-.2],[168,.15],[196,-.1]],bends:[[68,34,28],[106,34,-44],[144,40,46]],
   rocks:[[108,.35,1.4,1],[154,-1,2.4,1],[182,1,2.4,1]],waves:[[156,.1,3,4],[184,-.15,3,4]],tongues:[[145,.1,2.1,6.8]],holes:[],
-  tips:[[60,'Now the river carries you. Aim for where you want to be, early'],[82,'The arrow on each gate points to the next one'],[100,'Calm green water behind a rock is slow. Go around it'],[128,'Class I ahead. Waves are fast bow first, slow sideways'],[142,'That smooth, dark V is a tongue: the fastest line. Ride it'],[170,'On a bend, the current pushes you to the outside. Turn in early']]},
+  tips:[[60,'Now the river current carries you. Aim early for where you want to go'],[82,'The arrow on each gate points to the next one'],[100,'Calm green water behind a rock is slow. Go around it'],[128,'Class I rapids ahead! Waves are fast if taken bow first and can flip you if approached sideways'],[142,'That smooth, dark V shape is a tongue. It’s generally the fastest line down a section'],[170,'On a bend, the current pushes you to the outside. Turn to the inside of the bend early']]},
  // the test pond: still or moving, for playing with the handling
  {name:'Flatwater',cls:'',pond:true,U:1,Uref:2.2,len:128,w:4,seed:8,mx:0,med:[1,1,1],h:x=>8.6,prof:x=>1,
   gates:[[22,.25],[40,-.25],[84,.3],[104,-.3]],bends:[],rocks:[[60,0,1.7,1],[72,-1,2.4,1]],waves:[],tongues:[[86,.3,1.9,7.4]],holes:[],tips:[]},
@@ -1045,7 +1045,7 @@ function step(dt){if(R.floes.length)floeStep(dt);
  let thrust=0,turn=0,rud=0;const both=inp[0].st==='back'&&inp[1].st==='back';
  for(let i=0;i<2;i++){const p=inp[i],sd=i?1:-1;p.t+=dt;p.pull=0;if(!B.up){p.st='';continue}
   if(p.st==='pull'){const q=p.t/T.stroke;if(q>=.8&&(p.t-dt)/T.stroke<.8&&S.c)S.c.full++;if(q>=1)p.st=p.on?'rud':'';else if(!p.on&&p.t>T.tap)p.st='';else{p.pull=sin(PI*q**.7)*p.pow;thrust+=T.thrust*p.pull*(p.sw?T.sweepPush:1);turn-=sd*T.turn*p.pull*(p.sw?T.sweep:1)}}
-  if(p.st==='rud'){rud=min(1,(p.t-T.stroke)/.2);turn-=sd*T.rudTurn*rud*(.75+.25*hypot(B.vx,B.vy)/2)}
+  if(p.st==='rud'){if(S.c)S.c.rd+=dt;rud=min(1,(p.t-T.stroke)/.2);turn-=sd*T.rudTurn*rud*(.75+.25*hypot(B.vx,B.vy)/2)}
   if(p.st==='back'){if(S.c)S.c.bk+=dt;const ph=((both?S.t+i*T.backTime/2:p.t)/T.backTime)%1;if(ph<(p.ph||0)&&p.t>.2){splash(i);snd('stroke')}p.ph=ph;p.pull=ph<.65?sin(PI*ph/.65):0;thrust-=T.backPush*p.pull;turn+=sd*T.backTurn*p.pull}}
  const m=met(B.x,B.y);
  flow(B.x+c*T.half/m,B.y+s*T.half,W1);flow(B.x,B.y,W2);flow(B.x-c*T.half/m,B.y-s*T.half,W3);
@@ -1082,7 +1082,7 @@ function step(dt){if(R.floes.length)floeStep(dt);
  B.hit=max(0,B.hit-dt*3);
  if(B.up&&B.bal<=0){B.up=false;B.rt=0;B.miss=0;B.air=0;S.flips++;ev('flip',B.load);snd('flip');$('rt').textContent='Tap when the marker is in the blue';$('roll').hidden=false}
  if(!B.up){B.rt+=dt;B.air+=dt;if(B.air>7&&!S.rope)swim()}
- if(S.rope&&B.x>S.rope-3&&B.up){const early=S.ls<4;lesson(LES.length-1);if(early)say('Moving on. You can replay the lessons any time',4)}if(S.rope||R.L.pond){if(B.x<-5){B.x=-5;B.vx=max(0,B.vx)}}if(S.ls>=0)teach(dt)
+ if(S.rope&&B.x>S.rope-3&&B.up){const early=S.ls<5;lesson(LES.length-1);if(early)say('Moving on. You can replay the lessons any time',4)}if(S.rope||R.L.pond){if(B.x<-5){B.x=-5;B.vx=max(0,B.vx)}}if(S.ls>=0)teach(dt)
  B.in=null;for(const k of R.eddies){const z=wake(k,B.x,B.y);if(z.m>.5&&z.l<.95)B.in=k}
  // gates: cross the line between the poles; a pole that meets the hull is a touch
  for(const q of R.gates){if(abs(q.x-B.x)>4)continue;
@@ -1095,7 +1095,7 @@ function step(dt){if(R.floes.length)floeStep(dt);
  if(R.L.free&&B.up&&!air&&W2.f<.22&&abs(B.x-(S.save?.x??-99))>10)S.save={x:B.x,y:B.y};
  if(R.L.free&&exT){const q=R.L.segs,j=q.findIndex(q=>px0<q.x1&&B.x>=q.x1);if(j>=0&&j<q.length-1){S.sp[j]=f2(S.t);const b=best[S.lv]?.sp?.[j];if(b!==undefined){const d=S.t-b;delta(abs(d)<.05?'-0s':(d<0?'-':'+')+abs(d).toFixed(1)+'s',d>=.05)}}}
  if(R.L.free&&B.x<-5){B.x=-5;B.vx=max(0,B.vx)}
- const tp=R.L.tips[S.tip];if(tp&&B.x>=tp[0]){S.tip++;say(tp[1],4)}
+ const tp=R.L.tips[S.tip];if(tp&&B.x>=tp[0]){S.tip++;say(tp[1],max(4,tp[1].length*.065))}
  if(R.L.ced&&hopOn())return;if(B.x>R.len&&B.up)finish();if(B.x>R.len+18)finish();
 }
 /* something new for the logbook */
@@ -1124,7 +1124,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=76;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
+const VER=77;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;0};
 /* ---------- HAPTICS ----------
@@ -1271,10 +1271,10 @@ function draw(dt){clock+=dt;
  for(const q of mist){const t=q.t/q.l;const ma=seen(q.x,q.z+q.r*.5);if(ma<=0)continue;P(q.x,q.y,q.z);const k=q.r*Q[2]*1.6;g.globalAlpha=.24*sin(PI*min(1,t*.8+.2))*ma;g.drawImage(puffArt,Q[0]-k,Q[1]-k*.8,k*2,k*1.6)}
  for(let n=0;n<2;n++){g.beginPath();for(const d of drops){const f=1-d.t/d.l;if((f>.45?0:1)!==n||hid(d.x,d.z))continue;P(d.x,d.y,d.z);const h=hs(d.l*97,d.r*131),k=d.r*Q[2]*(.20+.72*h*h*h)*(.55+.45*f),x=Q[0],y=Q[1];P(d.x-d.vx*.06,d.y-d.vy*.06,max(0,d.z-d.vz*.06));const dx=x-Q[0],dy=y-Q[1],l=hypot(dx,dy);fleck(x,y,k,l>.3?Math.atan2(dy,dx):h*7,1.15+min(2.2,l/max(1,k)*.5),h*97|0)}g.globalAlpha=n?.55:.95;g.fillStyle='#f5fbfb';g.fill()}g.globalAlpha=1;
  // ghost thumbs act out the current lesson
- if(S.mode==='run'&&S.rope&&S.ls>=0&&S.ls<5&&!S.ok&&B.up){const c=S.lt,l=S.ls,k=(c/[1.1,1.7,.85,.85,1.6][l])%1;for(let i=0;i<2;i++){if(inp[i].on)continue;let on=false,f=0,dy=0;
-   if(l<2){const h=k*2-i;on=h>0&&h<1;f=clamp(h/(l?.8:.35),0,1);on=on&&h<(l?.85:.5)}else if(l===2||l===3){on=i===(l===2?1:0)&&k<.75;f=clamp(k/.7,0,1)}else{on=k<.9;f=1;dy=-34*ss(.1,.4,k)}
-   const need=l<2||l===4||i===(l===2?1:0),x=W*(i?.84:.16),y=H*.62;g.globalAlpha=need?.45:.12;g.lineWidth=5;g.strokeStyle='#fff3d9';g.beginPath();g.arc(x,y,40,0,7);g.stroke();if(!on)continue;
-   g.globalAlpha=.9;g.fillStyle='#fff3d9';g.beginPath();g.arc(x,y+dy,21,0,7);g.fill();g.strokeStyle=l===4?'#ff6a2b':'#19c3c0';g.lineWidth=8;g.beginPath();g.arc(x,y,40,-PI/2,-PI/2+PI*2*f);g.stroke();
+ if(S.mode==='run'&&S.rope&&S.ls>=0&&S.ls<6&&!S.ok&&B.up){const c=S.lt,l=S.ls===2?5:S.ls>2?S.ls-1:S.ls,k=(c/[1.1,1.7,.85,.85,1.6,2.6][l])%1;for(let i=0;i<2;i++){if(inp[i].on)continue;let on=false,f=0,dy=0;
+   if(l<2){const h=k*2-i;on=h>0&&h<1;f=clamp(h/(l?.8:.35),0,1);on=on&&h<(l?.85:.5)}else if(l===2||l===3){on=i===(l===2?1:0)&&k<.75;f=clamp(k/.7,0,1)}else if(l===5){on=i===1&&k<.85;f=clamp(k*3.2,0,1)}else{on=k<.9;f=1;dy=-34*ss(.1,.4,k)}
+   const need=l<2||l===4||i===(l===2||l===5?1:0),x=W*(i?.84:.16),y=H*.62;g.globalAlpha=need?.45:.12;g.lineWidth=5;g.strokeStyle='#fff3d9';g.beginPath();g.arc(x,y,40,0,7);g.stroke();if(!on)continue;
+   g.globalAlpha=.9;g.fillStyle='#fff3d9';g.beginPath();g.arc(x,y+dy,21,0,7);g.fill();g.strokeStyle=l===4?'#ff6a2b':l===5&&f>=1?'#ffc93a':'#19c3c0';g.lineWidth=8;g.beginPath();g.arc(x,y,40,-PI/2,-PI/2+PI*2*f);g.stroke();
    if(l===4){g.beginPath();g.moveTo(x-13,y-58);g.lineTo(x,y-71);g.lineTo(x+13,y-58);g.stroke()}}g.globalAlpha=1}
  // thumb ring: fills over a full stroke, turns gold while the held blade turns you, orange when backing
  if(S.mode==='run')for(let i=0;i<2;i++){const p=inp[i];if(!p.on||p.key||!p.st)continue;const col={pull:'#19c3c0',rud:'#ffc93a',back:'#ff6a2b'}[p.st],y=p.ly;g.lineWidth=7;g.strokeStyle='#1a0c0599';g.beginPath();g.arc(p.lx,y,46,0,7);g.stroke();
@@ -2350,7 +2350,7 @@ const PADL='<svg style="width:16px;height:16px;position:static" width="16" heigh
 const chain=()=>{let n=0;while(n<CIRC.length-1&&won(CIRC[n].fin))n++;return n};let vanAt=-1,trip=null,skT=-1e4;try{vanAt=+(localStorage.eddyVan??-1)}catch(e){}
 const vanSave=()=>{try{localStorage.eddyVan=vanAt}catch(e){}};
 const legQ=i=>{const c=CIRC[i],b=c.pin,a=CIRC[i-1].pin,dx=b[0]-a[0],dy=b[1]-a[1],k=i===11?.17:i===1?.16:i===3?.22:i===8?.10:dx>0?-.20:.20;return`Q${(a[0]+b[0])/2-dy*k|0} ${(a[1]+b[1])/2+dx*k|0} ${b}`};
-const MVB="-16 20 1158 812",MLAND=`<g stroke="#14181b" stroke-linejoin="round"><path d="${NAM.O}" fill="#47665c" stroke-width="2.500"/><path d="${NAM.L}${NAM.A}" fill="#86a35f" stroke-width="5"/><path d="${NAM.S}" fill="none" stroke="#5d7a42" stroke-width="2"/></g>`,pinAt=c=>`left:${((c.pin[0]+16)/11.58).toFixed(2)}%;top:${((c.pin[1]-20)/8.12).toFixed(2)}%`;
+const MVB="-12 20 1138 798",MLAND=`<g stroke="#14181b" stroke-linejoin="round"><path d="${NAM.O}" fill="#47665c" stroke-width="2.500"/><path d="${NAM.L}${NAM.A}" fill="#86a35f" stroke-width="5"/><path d="${NAM.S}" fill="none" stroke="#5d7a42" stroke-width="2"/></g>`,pinAt=c=>`left:${((c.pin[0]+12)/11.38).toFixed(2)}%;top:${((c.pin[1]-20)/7.98).toFixed(2)}%`;
 function mapUI(){$('mld').hidden=true;const ch=chain();if(vanAt<0||vanAt>ch){vanAt=ch;vanSave()}trip=null;$('lvG').hidden=true;const go=vanAt<ch?ch:-1;if(go>0)vanAt=go-1;
  const path=(a,b)=>{let d='M'+CIRC[a].pin;for(let i=a+1;i<=b;i++)d+=legQ(i);return d};
  $('map').innerHTML=`<svg viewBox="${MVB}" aria-hidden="true">${MLAND}<path d="${path(vanAt,CIRC.length-1)}" fill="none" stroke="#fff3d9" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/><path d="${vanAt?path(0,vanAt):''}" fill="none" stroke="#ffc93a" stroke-width="6" stroke-linecap="round"/><path id="mleg" d="${go>0?path(go-1,go):''}" fill="none" stroke="#ffc93a" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 9999"/></svg>`+
@@ -2413,7 +2413,7 @@ const seenC=new Set();function load(i){audio();const l=LV[i],c=CIRC[riverOf(i)],
  requestAnimationFrame(()=>setTimeout(()=>{try{start(i)}catch(x){end();throw x}(function wait(){const t=performance.now()-t0,ok=picN===0||t>6000;if(ok)e.lastChild.textContent='Tap to Start';if(ok&&(skip||t>min0)||!$('ask').hidden)end();else setTimeout(wait,50)})()},60))}
 /* a menu page that needs another river behind it shows the loading screen while that river is built */
 function menu(to=HOME){const sc=sceneFor(to);if(atR===sc&&S.mode==='menu'&&!!B.emp?.sit===(to===GEARP))menuNow(to,sc);else loading(to>=0?ttl(CIRC[to]):'',350,()=>menuNow(to,sc))}
-function start(i){if(askRec(i))return;if(S.mode==='pause'||S.mode==='run'){recSave('restarted');logRun()}if(i===dayI){dayFresh();if(dl.n>=TRIES){S.mode='end';menuNow(DAY);return}}fN=fS=fL=slowN=0;atR=-1;audio();applyTune(LV[i].pond||tunAll);R=build(LV[i]);R.wx=runWx();R.tod=pickTod();look=false;$('bL').classList.remove('on');S={mode:'run',go:false,full:!!LV[i].full,lv:i,t:0,pen:0,next:0,sp:[],gp:[],flips:0,swims:0,n:0,tip:0,save:null,cx:null};put(0,R.c(0),R.dc(0));foam=[];drops=[];mist=[];trail=[];rings=[];ring=null;inp=[side(),side()];upUI();for(const p of['ced','gear','fin','day','menu','circ','learn','expl','opts','river','log','mov','end','pause','roll'])$(p).hidden=true;$('hud').hidden=false;$('msg').classList.remove('on');$('dl').className='';if(!window.__hold)setQ();smooth=false;recNew(i);const L=R.L,sp=L.tut||L.pond||L.free&&!exT;S.go=!!sp;$('tm').hidden=!!sp;$('hud').classList.toggle('nt',!!sp);$('prg').hidden=!(L.free||L.race);$('hud').classList.toggle('fr',!!(L.free||L.race));$('hud').classList.toggle('ft',!!(L.free&&exT||L.race));$('bT').hidden=!L.pond;S.c={alt:0,full:0,bk:0};S.rope=L.rope||0;S.ls=-1;$('les').hidden=true;if(sp)B.vx=0;if(L.tut)lesson(0);else if(L.free){S.cp=[0,0];say(exT?'Tap left or right to start the clock':L.ced?L.name:ttl(CIRC.find(c=>c.free===i)),exT?99:3)}else if(L.daily)say(`Try ${dl.n+1} of ${TRIES}. Tap left or right to start the clock`,99);else say(L.pond?'Play here. Tap Tune to change how the boat handles':'Tap left or right to start the clock',L.pond?5:99)}
+function start(i){if(askRec(i))return;if(S.mode==='pause'||S.mode==='run'){recSave('restarted');logRun()}if(i===dayI){dayFresh();if(dl.n>=TRIES){S.mode='end';menuNow(DAY);return}}fN=fS=fL=slowN=0;atR=-1;audio();applyTune(LV[i].pond||tunAll);R=build(LV[i]);R.wx=runWx();R.tod=pickTod();look=false;$('bL').classList.remove('on');S={mode:'run',go:false,full:!!LV[i].full,lv:i,t:0,pen:0,next:0,sp:[],gp:[],flips:0,swims:0,n:0,tip:0,save:null,cx:null};put(0,R.c(0),R.dc(0));foam=[];drops=[];mist=[];trail=[];rings=[];ring=null;inp=[side(),side()];upUI();for(const p of['ced','gear','fin','day','menu','circ','learn','expl','opts','river','log','mov','end','pause','roll'])$(p).hidden=true;$('hud').hidden=false;$('msg').classList.remove('on');$('dl').className='';if(!window.__hold)setQ();smooth=false;recNew(i);const L=R.L,sp=L.tut||L.pond||L.free&&!exT;S.go=!!sp;$('tm').hidden=!!sp;$('hud').classList.toggle('nt',!!sp);$('prg').hidden=!(L.free||L.race);$('hud').classList.toggle('fr',!!(L.free||L.race));$('hud').classList.toggle('ft',!!(L.free&&exT||L.race));$('bT').hidden=!L.pond;S.c={alt:0,full:0,bk:0,rd:0};S.rope=L.rope||0;S.ls=-1;$('les').hidden=true;if(sp)B.vx=0;if(L.tut)lesson(0);else if(L.free){S.cp=[0,0];say(exT?'Tap left or right to start the clock':L.ced?L.name:ttl(CIRC.find(c=>c.free===i)),exT?99:3)}else if(L.daily)say(`Try ${dl.n+1} of ${TRIES}. Tap left or right to start the clock`,99);else say(L.pond?'Play here. Tap Tune to change how the boat handles':'Tap left or right to start the clock',L.pond?5:99)}
 function finish(){if(S.mode!=='run')return;hap('finish');if(R.L.pond){const y=clamp(B.y,-6,6);B.x-=R.len+4;B.y=y;B.in=null;S.next=0;S.cx=null;for(const q of R.gates){q.st='';q.tc=false;q.hit=0}return}smooth=rec?rec.s22/max(1,rec.fr)<.06:false;$('stars').hidden=!!R.L.tut;[0,1].forEach(recLift);S.mode='end';upUI();$('eM').textContent='Back';$('eR').hidden=false;$('eM').className='q';$('eM').style.order=R.L.daily?9:'';$('eGr').hidden=true;$('sv').textContent=rec?'Sharing Run Data…':'';$('fb').hidden=!rec;for(const b of $('fb').querySelectorAll('.on'))b.classList.remove('on');recSave('finished');$('roll').hidden=true;$('hud').hidden=true;$('end').hidden=false;S.at=clock;[0,1].forEach(letgo);snd('catch');
  if(R.L.free){const b=best[S.lv],t=f2(S.t),pr=exT&&!tunAll&&(!b||t<b.t),df=b?b.t-t:0,mi=R.L.ced?`${((S.full?(S.done9||0)+R.len:R.len)/1609.34).toFixed(2)} miles and ${S.full?CEDFT:R.L.ft} feet down Cedar Creek`:(R.len/1609).toFixed(1)+' miles down the '+R.L.name;$('stars').hidden=$('fb').hidden=$('ew').hidden=$('eN').hidden=true;$('eh').textContent=exT?fmt(t)+(pr?' - New PR':''):'Finished';$('es').textContent=exT&&b?`${abs(df).toFixed(1)} seconds ${df>0?'faster':'slower'} than previous best`:mi;if(pr){best[S.lv]={rv:R.L.rev||1,t,sp:S.sp,gp:[]};try{localStorage.eddySlalom=JSON.stringify(best)}catch(e){}}if(R.L.ced){const j=S.full?undefined:CED[R.L.ced];S.nx=j??-1;$('eN').textContent='Next Section';$('eN').hidden=j===undefined}$('eR').textContent='Run Again';$('eR').className='';$('eM').style.order='';return}
  const L=R.L,b=best[S.lv],tt=f2(S.t+S.pen),pb=!b||tt<b.t,k=medal(L,tt);for(const q of R.gates)if(!q.st)q.st='miss';
@@ -2428,15 +2428,16 @@ function finish(){if(S.mode!=='run')return;hap('finish');if(R.L.pond){const y=cl
  $('stars').innerHTML=L.med.map((m,i)=>`<div class="${tt<=m?'':'no'}">${coin(tt<=m?i:-1,28)}${MN[i]} ${fmt(m)}</div>`).join('');$('eN').hidden=S.nx===-1}
 /* ---------- LEARN TO PADDLE: the still-water lessons; the moving water is taught by tips along the river ---------- */
 const LES=[
- ['Tap left, then right. Keep switching sides',()=>S.c.alt>=6],
- ['Now press longer. A full ring is a full stroke',()=>S.c.full>=4],
- ['Press the right side again and again. You turn left',()=>B.a<S.a0-.75],
- ['Now the left side, again and again. You turn right',()=>B.a>S.a0+.75],
- ['Press and push your thumb up to back-paddle. Stop the boat',()=>S.c.bk>.45&&hypot(B.vx,B.vy)<.5],
- ['Everyone flips. Tap when the marker is in the blue to roll up',()=>S.fl&&B.up],
+ ['Tap left, then right to paddle. Alternate sides to move straight',()=>S.c.alt>=6],
+ ['Now press longer. A full stroke paddles more',()=>S.c.full>=4],
+ ['Press and hold even longer. This uses the paddle as a rudder to turn sharper',()=>S.c.rd>=1],
+ ['Press the right side consecutively. This steers you left',()=>B.a<S.a0-.75],
+ ['Now press the left side, consecutively. This steers you right',()=>B.a>S.a0+.75],
+ ['Press and push your thumb up to back-paddle. This can help you steer or stop the boat',()=>S.c.bk>1],
+ ['Everyone flips. Tap when the marker is in the blue section to roll back up',()=>S.fl&&B.up],
  ['Now paddle through the green gate',()=>S.next>0]];
-function lesson(i){S.ls=i;S.lt=0;S.c={alt:0,full:0,bk:0};S.a0=B.a;S.fl=false;S.ok=0;$('les').textContent=LES[i][0];$('les').className='';$('les').hidden=false;if(i===LES.length-1)S.rope=0}
-function teach(dt){S.lt+=dt;if(S.ls===5&&!S.fl&&S.lt>2.2){S.fl=true;B.up=false;B.rt=B.miss=B.air=0;snd('flip');$('rt').textContent='Tap when the marker is in the blue';$('roll').hidden=false}
+function lesson(i){S.ls=i;S.lt=0;S.c={alt:0,full:0,bk:0,rd:0};S.a0=B.a;S.fl=false;S.ok=0;$('les').textContent=LES[i][0];$('les').className='';$('les').hidden=false;if(i===LES.length-1)S.rope=0}
+function teach(dt){S.lt+=dt;if(S.ls===6&&!S.fl&&S.lt>2.2){S.fl=true;B.up=false;B.rt=B.miss=B.air=0;snd('flip');$('rt').textContent='Tap when the marker is in the blue';$('roll').hidden=false}
  if(S.ok){S.ok-=dt;if(S.ok<=0){S.ok=0;lesson(S.ls+1)}return}
  if(S.lt>.4&&LES[S.ls][1]()){if(S.ls>=LES.length-1){S.ls=-1;$('les').hidden=true;return}S.ok=1.1;snd('catch');$('les').textContent=['Good','That’s it','Nice','Got it'][S.ls%4];$('les').className='ok'}}
 /* ---------- TEST POND: live handling settings, kept as a percentage of the standard boat ---------- */
