@@ -56,7 +56,7 @@ button:focus-visible{outline:3px solid var(--boat);outline-offset:2px}
 #oH{position:relative;cursor:pointer}#oH label{position:absolute;inset:0;opacity:0}#hpL{position:absolute;inset:0;opacity:0;pointer-events:none}#hpS{position:absolute;inset:0;opacity:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}#hpS input{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;touch-action:none}#hpL input,#oH input{position:absolute;left:50%;top:50%;pointer-events:none}
 #vv:after{content:"";position:absolute;inset:-22px -10px -6px -34px}#hud:not([hidden])~#vv{pointer-events:none}#vv{position:absolute;right:max(30px,calc(var(--r) - 6px));bottom:max(14px,calc(var(--b) - 3px));z-index:3;font-size:14px;font-weight:700;line-height:1;color:#fff3d9;background:#2a160cd9;padding:5px 9px;border-radius:12px}#stage:has(#circ:not([hidden]),#expl:not([hidden])) #vv{transform:translateX(-86px)}
 .map{position:absolute;right:0;top:0;height:var(--sh);aspect-ratio:1158/812}.map svg{position:absolute;inset:0;width:100%;height:100%}
-h3{margin:2px 0 0;font-size:24px;font-weight:800;line-height:1.1;color:#5ff0ea}#mn,.mn{line-height:1.3;white-space:pre-line}.mL #exM{width:100%;min-height:50px;align-self:stretch}.pin span small{display:block;font-size:12px;font-weight:600;margin-top:2px}
+h3{margin:2px 0 0;font-size:24px;font-weight:800;line-height:1.1;color:#5ff0ea}#mn,.mn{line-height:1.3;white-space:pre-line}.mL #exM{width:100%;min-height:50px;align-self:stretch}.pin span small{position:absolute;top:100%;left:0;font-size:12px;font-weight:600;line-height:1;margin-top:1px;white-space:nowrap}.pin.l span small{left:auto;right:0}.pin.t span small,.pin.b span small{left:50%;transform:translateX(-50%)}#expl .pin.t span{bottom:49px}#expl .pin:nth-of-type(10) span small{left:18px}
 .pin{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0;background:none;display:grid;place-items:center}.pin b{width:27px;height:27px;border-radius:50%;background:#2a160c;border:2.500px solid #b99b78;color:#e5cfae;display:grid;place-items:center;font-size:17px;font-weight:800;line-height:1}
 .big[hidden]{display:none!important}.map .ov{pointer-events:none}@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:none}}.pin.pop b{animation:pop .5s ease-out}.pin:not(.open) b{background:#3d3a38;border-color:#8f8b86;color:#b9b5b0}.pin:not(.open) span{color:#c4bfb9}#mld{position:absolute;left:0;right:0;bottom:calc(var(--b) + 2px);text-align:center;font-weight:800;font-size:18px;pointer-events:none}#mld[hidden]{display:none}.pin.open b{background:#19c3c0;border-color:#fff3d9;color:#1a0c05;width:31px;height:31px;font-size:17px}.pin.done b{background:#ffc93a}
 .pin span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;line-height:1;text-shadow:0 0 3px #14181b,0 0 3px #14181b,0 1px 4px #14181b}.pin.t span{bottom:38px}.pin.b span{top:38px}.pin.l span{left:auto;right:38px;transform:none}.pin.r span{left:38px;transform:none}.pin.open span{font-size:15px;font-weight:800}
@@ -1124,7 +1124,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=74;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
+const VER=75;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;0};
 /* ---------- HAPTICS ----------
@@ -2279,7 +2279,7 @@ const logRun=()=>{if(riverOf(S.lv)<0||tunAll||S.logged)return;S.logged=true;if(S
 const fmt=t=>{t=floor(t*10+.001);return floor(t/600)+':'+String(floor(t%600/10)).padStart(2,'0')+'.'+t%10};
 /* short coloured callout under the clock: splits and penalties */
 let dT=0;function delta(t,bad){const e=$('dl');e.textContent=R.L.tut||R.L.pond||R.L.free?t.replace(/: \d+s Penalty/,''):t;e.className='on'+(bad?' bad':'');dT=1.5}
-let sayT=0;function say(t,s){$('msg').textContent=t;$('msg').classList.add('on');sayT=s}
+let sayT=0;function say(t,s,keep){if(!R.L.tut&&!keep)return;$('msg').textContent=t;$('msg').classList.add('on');sayT=s}
 let page=0,atR=-1,smooth=false;/* page: a river, or HOME, MAP, LEARN, OPTS */
 const HOME=-2,MAP=-1,LEARN=-3,OPTS=-4,EXPL=-5,DAY=-6,GEARP=-7,FINP=-8,CEDP=-9;let eve=false;/* evening, for the closing scene */
 /* Behind the menus: an empty kayak pulled up at the put-in, with its paddle and helmet, facing a drop on that river.
@@ -2450,7 +2450,7 @@ let spd=0,trn=0;function pondRead(){flow(B.x,B.y);spd=lerp(spd,hypot(B.vx-F.u,B.
 /* ---------- SCREENSHOTS: the button keeps a picture of the river without stopping the run; saving waits for the pause or finish screen ---------- */
 let shots=[];
 function shotUI(){const n=shots.length,b=$('bC').lastChild;b.hidden=!n;b.textContent=n;for(const e of document.querySelectorAll('.shs')){e.hidden=!n;e.textContent=n>1?`Save ${n} Screenshots`:'Save Screenshot'}}
-function shoot(){if(S.mode!=='run'||shots.length>=6){if(shots.length>=6)say('Six is the most at once. Pause to save them',2.5);return}draw(0);/* the water has to be copied in the same moment it is drawn */const c=mk(cv.width,cv.height),q=c.getContext('2d');q.imageSmoothingQuality='high';q.drawImage($('gl'),0,0,c.width,c.height);q.drawImage(cv,0,0);shots.push(c);const f=$('fl');f.className='';void f.offsetWidth;f.className='on';snd('stroke',.5);shotUI()}
+function shoot(){if(S.mode!=='run'||shots.length>=6){if(shots.length>=6)say('Six is the most at once. Pause to save them',2.5,1);return}draw(0);/* the water has to be copied in the same moment it is drawn */const c=mk(cv.width,cv.height),q=c.getContext('2d');q.imageSmoothingQuality='high';q.drawImage($('gl'),0,0,c.width,c.height);q.drawImage(cv,0,0);shots.push(c);const f=$('fl');f.className='';void f.offsetWidth;f.className='on';snd('stroke',.5);shotUI()}
 async function saveShots(){const nm=(R.L.base||R.L.name).replace(/[^A-Za-z0-9]+/g,'-'),fs=shots.map((c,i)=>{const b=atob(c.toDataURL('image/jpeg',.94).split(',')[1]),u=new Uint8Array(b.length);for(let j=0;j<b.length;j++)u[j]=b.charCodeAt(j);return new File([u],`eddy-out-${nm}-${i+1}.jpg`,{type:'image/jpeg'})});
  try{if(navigator.canShare?.({files:fs})){await navigator.share({files:fs});shots=[];shotUI();return}}catch(e){if(e.name==='AbortError')return}
  const w=$('shv');w.children[1].innerHTML='';for(const f of fs){const m=new Image();m.src=URL.createObjectURL(f);m.alt='Screenshot';w.children[1].append(m)}w.hidden=false}
