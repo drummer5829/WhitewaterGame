@@ -196,7 +196,8 @@ const T0={...T};let tun={},tunAll=false,tunOpen=false,pondFl=0;try{const q=JSON.
  rocks: [x, n, radius, eddy?]  n is -1 (top bank) to 1 (bottom bank)
  gates: [x, n]  snapped sideways to open water; w is gate width; med is gold, silver, bronze seconds
  tongues: [x, n, half width, length]  a V of fast water, wide end upstream
- waves: [x, n, width, crests]  holes: [x, n, half-width]                         */
+ nar: [x, length, how much of the width is left, drop]  a squeeze, sliding downhill if it has a drop
+ waves: [x, n, width, crests, spacing, tallest crest]  holes: [x, n, half-width]                         */
 const LV=[
  {name:'Gilmore’s Mistake',wd:[6.6,1.4,1.0,.9],dif:1,amp:.50,cls:'Class III',U:2.85,rev:20,len:200,w:3.5,med:[50,60,75],gates:[[18,.25],[38,-.3],[59,.3],[80,-.25],[102,.05],[124,.3],[146,-.25],[170,0],[186,.1]],seed:3,mx:.7,bends:[[10,38,60],[54,42,-95],[104,42,85],[158,34,-55]],
   rocks:[[28,-1,2.6,1],[48,.35,1.6,1],[69,-.3,1.7,1],[91,1,2.7,1],[113,-.35,1.7,1],[135,.35,1.7,1,1],[158,-1,2.7,1]],
@@ -222,11 +223,11 @@ const LV=[
  // the Wolf's final: a piece of each run, then the falls, no longer than the runs themselves. The falls have one clean chute
  {name:'Big Smokey Falls',wd:[6.4,1.0,1.4,2.0],dif:2,cls:'Class IV',final:true,U:3.0,rev:21,len:232,w:3.4,seed:17,mx:.8,med:[49,59,74],
   bends:[[8,38,58],[50,44,-100],[100,44,100],[150,42,-80]],
-  gates:[[20,.3],[43,-.45],[63,-.2],[82,.3],[101,.1],[121,.45],[142,.05],[162,-.3],[182,.15],[205,-.3]],
-  rocks:[[33,-1,2.6,1],[73,-.45,1.5,1],[92,1,2.7,1],[110,-.5,1.4,1],[152,1,2.7,1],[172,.6,1.4,1],[193,1,2.6,1]],
-  waves:[[65,0,3,4],[146,.05,3,5],[184,0,3,4]],holes:[[51,.4,2.6],[129,-.35,2.7]],
-  tongues:[[43,-.5,1.8,8],[121,.5,1.7,8],[207,-.3,2.2,7]],ledges:[[214,3.0,-.3,1.9]],
-  tips:[[1,'A piece of each run, then the falls'],[30,'Ledge ahead. Stay left'],[106,'Ledge. Stay right'],[186,'Big Smokey Falls. Left of center, on the smooth V']]},
+  gates:[[20,.3],[43,-.45],[63,-.2],[82,.3],[101,.1],[122,0],[143,.15],[165,-.15],[186,.1],[205,.3]],
+  rocks:[[33,-1,2.6,1],[73,-.45,1.5,1],[90,1,2.6,1],[109,-1,2.4,1]],
+  waves:[[65,0,3,4],[120,0,2.8,8,1.2],[148,.05,2.8,8,1.2],[176,0,2.8,8,1.2]],holes:[[51,.4,2.6]],
+  tongues:[[43,-.5,1.8,8],[207,.3,2.2,7]],ledges:[[214,2.4,.3,1.9]],
+  nar:[[112,94,.64,1.6]],tips:[[1,'A piece of each run, then the falls'],[30,'Hole ahead. Stay left'],[100,'The river squeezes down and slides a hundred yards over bedrock'],[186,'Big Smokey Falls. Right of center, on the smooth V']]},
  {name:'Maytag',wd:[5.2,0.8,0.7,1.2],dif:1.3,cls:'Class III+',th:'white',wall:3.4,U:2.85,rev:21,len:196,w:3.5,seed:41,mx:.6,h:x=>5.5+.4*sin(x*.07+1),med:[47,56,70],
   bends:[[8,34,-50],[62,40,85],[112,40,-85],[158,36,55]],gates:[[18,.25],[34,0],[67,.1],[82,-.1],[97,0],[118,.3],[137,0],[160,-.3],[182,.2]],
   rocks:[[27,-1,2.2,1],[74,-1,2.3,1],[90,.55,1.3],[110,-.45,1.4,1],[128,1,2.3,1],[170,.5,1.4,1]],waves:[[63,.1,2.8,4],[172,-.15,2.8,4]],holes:[],tongues:[[80,-.2,1.8,6.5],[150,.1,1.8,6]],ledges:[[42,.8],[54,1.0],[104,1.1],[145,1.4]],
@@ -252,20 +253,20 @@ const LV=[
   waves:[[62,.1,3,5],[105,.1,3,4],[164,.2,3,4]],ledges:[[99,.6,.3,2.2]],tongues:[[91,.3,2.2,6]],holes:[],
   tips:[[1,'Cold, clear and fast. Watch for the big smooth rocks'],[34,'Water piles up on that rock and parts around it. Pick a side early'],[56,'Patton’s Run bends right. Big rock on the outside, so hug the right bank']]},
  {name:"Delebar’s Rock",wd:[5.8,1.3,0.9,0.9],dif:1.2,amp:.45,cls:'Class II+',th:'nanta',U:2.75,len:212,w:3.4,seed:97,mx:.6,h:x=>5.9+.45*sin(x*.05+1),med:[53,63,78],
-  bends:[[8,36,60],[50,42,-95],[108,42,90],[156,40,-60]],gates:[[18,.25],[38,-.25],[59,0],[78,-.15],[97,-.4],[124,-.3],[144,0],[163,-.05],[181,.2],[199,-.05]],
-  rocks:[[28,.33,1.9,1,1],[49,-1,2.3,1],[68,.33,1.9,1,1],[107,.14,2.7,1,1],[135,1,2.3,1],[154,.33,2.0,1,1],[172,-.33,1.7,1,1],[190,1,2.2,1]],
-  waves:[[62,-.1,3,4],[124,.1,3,5]],tongues:[[80,-.35,1.9,7]],holes:[],
-  tips:[[1,'More pillows, closer together'],[84,'Delebar’s Rock. Left side']]},
+  bends:[[8,36,60],[50,42,-95],[108,42,90],[156,40,-60]],gates:[[18,.25],[38,-.25],[59,.05],[78,.15],[97,.4],[124,.3],[144,0],[163,-.05],[181,.2],[199,-.05]],
+  rocks:[[28,.33,1.9,1,1],[49,-1,2.3,1],[68,-.42,1.7,1,1],[107,-.14,2.7,1,1],[135,-1,2.3,1],[154,.33,2.0,1,1],[172,-.33,1.7,1,1],[190,1,2.2,1]],
+  waves:[[62,-.1,3,4],[124,.1,3,5]],tongues:[[80,.35,1.9,7]],holes:[],
+  tips:[[1,'More pillows, closer together'],[84,'Delebar’s Rock. The river runs straight into it. Right side']]},
  {name:'The Bump',wd:[5.7,1.1,1.1,1.0],dif:1.4,amp:.52,cls:'Class II–III',th:'nanta',U:2.85,len:226,w:3.4,seed:109,mx:.6,h:x=>5.8+.4*sin(x*.06),med:[52,62,77],
   bends:[[8,38,-60],[52,42,95],[104,40,-90],[178,36,50]],gates:[[19,-.05],[39,.12],[60,-.25],[81,.25],[102,-.2],[123,0],[142,0],[166,-.05],[185,-.35],[209,.1]],
   rocks:[[30,-.33,1.9,1,1],[50,1,2.3,1],[71,-.33,1.9,1,1],[92,.33,2.0,1,1],[112,-1,2.3,1],[197,-.33,1.9,1,1],[176,1,2.2,1]],
   waves:[[42,0,3,4],[126,0,3.3,9],[150,.05,3.2,8]],tongues:[],holes:[[190,.42,2.1]],
   tips:[[1,'Pillows up top, big waves below'],[116,'The Bump. Bow first, straight through the waves'],[168,'Hole at the bottom. Go left']]},
  {name:'Nantahala Falls',wd:[5.6,1.1,1.0,2.4],dif:1.8,amp:.5,cls:'Class III',final:true,th:'nanta',U:2.95,len:234,w:3.4,seed:127,mx:.6,h:x=>5.7+.4*sin(x*.06+3),med:[50,59,74],
-  bends:[[8,38,60],[52,44,-95],[104,42,95],[152,30,-40]],gates:[[19,.2],[39,-.2],[60,.05],[80,-.15],[101,.2],[121,.1],[142,.15],[162,.15],[180,.25],[203,-.2]],
-  rocks:[[29,.33,1.9,1,1],[50,1,2.3,1],[70,.33,2.0,1,1],[90,-.33,1.9,1,1],[111,-1,2.3,1],[131,-.33,1.9,1,1],[152,-1,2.2,1]],
-  waves:[[42,.1,3,4],[104,.05,3,5],[144,.1,3,5],[215,0,3.2,5]],tongues:[[179,.25,2,6],[203,-.2,2,6]],holes:[],ledges:[[186,1.3,.25,2],[210,1.8,-.2,2]],
-  tips:[[1,'Pillows, waves, then the falls'],[158,'Nantahala Falls is two drops. Right on the first, then left'],[187,'Now left']]}
+  bends:[[8,38,60],[52,44,-95],[104,42,95],[152,30,-40]],gates:[[19,.2],[39,-.2],[60,.05],[80,-.15],[101,.2],[121,.1],[142,.1],[162,-.15],[180,-.25],[203,.2]],
+  rocks:[[29,.33,1.9,1,1],[50,1,2.3,1],[70,.33,2.0,1,1],[90,-.33,1.9,1,1],[111,-1,2.3,1],[131,-.33,1.9,1,1],[152,1,2.2,1]],
+  waves:[[42,.1,3,4],[104,.05,3,5],[144,.1,3,5],[215,0,3.2,5]],tongues:[[179,-.25,2,6],[203,.2,2,6]],holes:[],ledges:[[186,1.3,-.25,2],[210,1.8,.2,2]],
+  tips:[[1,'Pillows, waves, then the falls'],[158,'Nantahala Falls is two drops. Left on the first, then right'],[187,'Now right']]}
 ];
 /* high water: the same rapid after rain. Faster, wider and browner, bigger waves, and some mid-river rocks are covered and leave a hole */
 const HW=(l,o)=>({...l,base:l.name,name:l.name+' (high water)',hw:true,rev:1,th:'wolfhi',U:l.U*1.15,amp:o.amp,med:o.med,wd:[min(8.1,l.wd[0]+.8),l.wd[1]*.7,l.wd[2]*.8,l.wd[3]*.5],
@@ -301,8 +302,8 @@ const NEWR=[
  {name:'Hermit',th:'colo',wall:5,wd:[9.3,.6,2.6,1.2],dif:1.6,amp:.80,cls:'Class IV',U:3.9,len:218,w:3.8,seed:191,mx:.8,med:[44,53,67],
   bends:[[6,38,45],[120,46,-80],[172,40,45]],gates:[[20,.2],[43,0],[66,0],[90,0],[114,0],[138,.05],[163,.25],[188,-.2]],
   rocks:[[30,-1,3.2,1],[150,1,3.2,1],[176,.35,1.8,1]],
-  waves:[[48,0,4.4,20,1.6],[176,-.25,3.6,5,1.4]],tongues:[[39,0,2.8,9]],holes:[],diag:[[143,-1,.15,13]],
-  tips:[[1,'Big water. The Colorado is twice as wide and pushes harder'],[34,'Hermit: the biggest waves in the canyon. Bow straight'],[126,'A diagonal wave comes off the left wall. Point your bow into it']]},
+  waves:[[46,0,4.6,14,1.8,4],[176,-.25,3.6,5,1.4]],tongues:[[39,0,2.8,9]],holes:[],diag:[[143,-1,.15,13]],
+  tips:[[1,'Big water. The Colorado is twice as wide and pushes harder'],[34,'Hermit: each wave is bigger, up to the fifth. Bow straight'],[126,'A diagonal wave comes off the left wall. Point your bow into it']]},
  {name:'Granite',th:'colo',wall:5,wd:[9.0,.7,2.6,1.2],dif:1.8,amp:.76,cls:'Class IV',U:3.9,len:220,w:3.8,seed:199,mx:.8,med:[45,53,68],
   bends:[[8,40,50],[58,60,-85],[142,44,65]],gates:[[20,-.2],[41,.1],[64,.25],[83,0],[106,.25],[125,.05],[147,.3],[168,.42],[198,0]],
   rocks:[[32,-1,3.2,1],[98,-1,3.2,1],[186,-.35,1.8,1]],
@@ -320,10 +321,10 @@ const NEWR=[
   tips:[[1,'Lava Falls. Line up on the right'],[52,'Ledge hole in the middle. Stay right'],[72,'V wave. Straight into the point'],[144,'Big rock on the right wall. Move left']]},
  /* ---- the Gauley: everything at once ---- */
  {name:'Insignificant',th:'gau',wd:[6.4,1.3,1.2,1.2],dif:2,amp:.60,cls:'Class V',U:3.4,len:230,w:3.3,seed:227,mx:.7,med:[46,56,70],
-  bends:[[8,36,55],[50,40,-85],[96,42,85],[176,38,-55]],gates:[[18,.2],[38,-.3],[58,.25],[78,0],[99,-.3],[120,.3],[141,-.1],[162,-.2],[184,.3],[208,-.1]],
-  rocks:[[28,.35,1.6,1],[48,-.35,1.7,1],[88,.35,1.8,1,1],[109,-.35,1.8,1,1],[130,1,2.7,1],[173,-.35,1.6,1],[196,.4,1.5,1]],
-  waves:[[124,0,3.2,6],[158,-.15,3.2,5]],tongues:[],holes:[[150,.4,2.2]],ledges:[[69,1.5]],
-  tips:[[1,'The Gauley has a bit of everything'],[56,'Ledge ahead. Straight, and boof it'],[136,'Hole on the right']]},
+  bends:[[8,36,55],[50,40,-85],[96,42,85],[176,38,-55]],gates:[[18,.2],[38,-.3],[58,.1],[78,0],[95,-.2],[112,-.48],[136,.15],[157,-.15],[180,.15],[208,-.05]],
+  rocks:[[28,.35,1.6,1],[48,-.35,1.7,1],[86,.45,1.6,1,1],[150,1,3.4,1,1],[190,-.4,1.6,1],[199,.45,1.5,1]],
+  waves:[[120,0,2.8,3],[156,0,3.4,9,1.2]],tongues:[],holes:[[112,.12,2.4],[136,-.58,1.8]],ledges:[[69,1.5]],
+  tips:[[1,'The Gauley’s first big rapid, long and full of holes'],[56,'Ledge ahead. Straight, and boof it'],[98,'Big hole in the middle. Just left of it'],[120,'Pour-over on the left, then a sloping rock on the right. Go between them']]},
  {name:'Pillow Rock',th:'gau',wd:[6.4,1.2,1.2,1.2],dif:2.1,amp:.66,cls:'Class IV+',U:3.35,len:216,w:3.3,seed:229,mx:.7,med:[45,54,67],
   bends:[[8,36,-55],[50,40,80],[108,38,75],[160,40,-90]],gates:[[18,-.2],[38,.25],[58,-.15],[79,.1],[100,0],[122,.25],[145,.3],[166,-.3],[190,.1]],
   rocks:[[28,-.35,1.7,1],[48,.35,1.7,1],[69,1,2.7,1],[134,-1,4.0,1,1],[156,.4,2.0,1,1],[178,-.4,1.6,1]],
@@ -346,20 +347,20 @@ const NEWR=[
   waves:[[50,-.2,3,5],[94,.15,3,5]],tongues:[],holes:[],
   tips:[[1,'The Rio Grande is slow and brown, between tall walls'],[46,'The current runs into the wall on the bend. Turn early'],[106,'One rock in the middle. Go left']]},
  {name:'San Carlos',th:'rio',wall:6,wd:[7.0,1.0,1.1,.9],dif:.3,amp:.40,cls:'Class II',U:2.6,len:186,w:3.8,seed:257,mx:.8,med:[45,54,67],
-  bends:[[8,40,-55],[60,44,90],[122,40,-55]],gates:[[20,-.2],[41,.2],[62,0],[83,.3],[104,-.25],[125,.1],[147,-.3],[169,.1]],
-  rocks:[[30,-1,2.6,1],[52,.35,1.5,1],[94,1,2.7,1],[115,-.35,1.6,1],[158,-1,2.6,1]],
+  bends:[[8,40,-55],[60,44,90],[122,40,-55]],gates:[[20,-.2],[41,.2],[62,0],[82,-.4],[99,-.55],[116,-.4],[133,.1],[150,-.1],[169,.1]],
+  rocks:[[30,-1,2.6,1],[52,.35,1.5,1],[89,.40,2.2,0,1],[93.5,.42,2.7],[99,.42,2.8],[104.5,.42,2.7],[109,.40,2.1,1],[158,-1,2.6,1]],
   waves:[[66,0,3,6],[130,0,3,5]],tongues:[[36,.2,2,6]],holes:[],
-  tips:[[1,'A gravel bar pushes the river to each side'],[56,'Long bend to the right'],[108,'Rock on the left. Stay right of it']]},
+  tips:[[1,'A gravel bar pushes the river to each side'],[60,'A large island in the bend. Take the left side']]},
  {name:'Wall Shot',th:'rio',wall:7,wd:[6.6,.9,1.0,.9],dif:.6,amp:.44,cls:'Class II+',U:2.7,len:192,w:3.7,seed:263,mx:.8,med:[45,53,66],
   bends:[[6,34,60],[46,38,-100],[92,38,100],[142,36,-60]],gates:[[18,.2],[38,0],[59,-.35],[80,.1],[102,.35],[123,0],[144,-.1],[172,-.15]],
   rocks:[[28,1,2.6,1],[70,-1,2.7,1,1],[112,1,2.7,1,1],[158,.35,1.6,1]],
   waves:[[46,0,3,4],[84,0,3,5],[128,0,3,5]],tongues:[],holes:[],
   tips:[[1,'The canyon closes in. Every bend throws you at a wall'],[52,'Point away from the wall and keep paddling'],[96,'Now the other way']]},
  {name:'Rock Slide',th:'rio',wall:7,final:true,wd:[6.6,1.7,1.0,1.8],dif:1,amp:.48,cls:'Class III–IV',U:2.6,len:204,w:3.5,seed:269,mx:.75,med:[57,68,85],
-  bends:[[8,36,-50],[60,40,85],[118,40,-80]],gates:[[18,-.2],[38,.25],[58,-.25],[78,.3],[98,-.2],[119,.25],[141,0],[163,-.2],[186,.1]],
-  rocks:[[28,-.35,1.8,1],[48,.4,1.8,1],[68,-.35,2.0,1,1],[88,.35,2.0,1,1],[108,-.4,1.8,1],[130,1,3.0,1],[152,.35,1.8,1],[176,-1,2.8,1]],
-  waves:[[166,0,3,5]],tongues:[],holes:[],ledges:[[134,1.0]],
-  tips:[[1,'Half a cliff fell in the river here. Find the way through'],[22,'Go right of the first one, then left'],[62,'Big boulders. Slow down if you need to'],[121,'A drop out of the maze. Boof it']]},
+  bends:[[8,36,-50],[60,40,85],[118,40,-80]],gates:[[18,-.2],[38,-.35],[57,-.62],[74,-.1],[92,0],[111,.2],[131,.6],[150,.1],[168,-.3],[187,.05]],
+  rocks:[[30,.4,1.8,1],[57,0,3.0,1,1],[57,-1,1.7,1],[57,1,1.7,1],[91,-1,3.5,1,1],[92,1,3.5,1,1],[131,-.08,2.9,1,1],[130,-1,2.2,1],[161,.35,1.6,1],[176,-1,2.4,1]],
+  waves:[[168,0,3,5]],tongues:[],holes:[],ledges:[[99,.8]],
+  tips:[[1,'Half a cliff fell in the river here. Find the way through'],[36,'Texas Gate is on the left, Mexican Gate on the right. Go left'],[72,'One slot, in the center'],[106,'The river splits. Bottle Neck is on the left, Dog Nose on the right. Go right'],[142,'Work back left']]},
  /* ---- the Whitewater Center: a pumped concrete channel ---- */
  {name:'Entrance Exam',th:'nwc',wall:1.5,wd:[5.7,.5,.7,1.2],dif:.6,amp:.46,cls:'Class II–III',U:2.7,len:180,w:3.5,seed:271,mx:.3,med:[38,46,58],
   bends:[[10,36,70],[58,36,-70],[108,40,-90]],gates:[[19,.2],[40,-.2],[60,0],[81,.25],[102,-.2],[123,-.25],[143,.1],[163,0]],
@@ -388,10 +389,10 @@ const NEWR=[
   waves:[[137,0,3.2,9]],tongues:[],holes:[],
   tips:[[1,'Snowmelt from Yosemite, cold and quick'],[48,'The boulders get closer together'],[100,'The Tooth, on the right. Go left, then out through the gap']]},
  {name:'Ned’s Gulch',th:'merc',wd:[6.6,1.4,1.1,1.2],dif:1.4,amp:.62,cls:'Class IV',U:3.2,len:214,w:3.4,seed:307,mx:.7,med:[48,57,73],
-  bends:[[6,36,60],[54,38,-90],[104,40,80],[162,34,-50]],gates:[[18,.2],[38,.2],[57,-.2],[75,.25],[93,-.25],[108,0],[134,0],[156,.1],[178,.2],[198,0]],
-  rocks:[[29,1,2.6,1],[48,-.35,1.7,1],[66,.38,1.7,1],[84,-.35,1.8,1,1],[101,.42,1.7,1,1],[187,1,2.6,1]],
-  waves:[[120,0,3.3,20]],tongues:[],holes:[[170,-.42,2.1]],ledges:[[114,1.3]],
-  tips:[[1,'All the hard moves come first'],[72,'Two pillow rocks. Right of the first, left of the second'],[104,'Ledge. Boof it, then hang on: waves all the way down'],[156,'Hole on the left']]},
+  bends:[[6,36,60],[54,38,-90],[104,40,80],[162,34,-50]],gates:[[18,.1],[42,-.48],[60,-.1],[78,.1],[95,-.1],[113,.05],[132,-.3],[156,.1],[178,.2],[198,0]],
+  rocks:[[26,1,2.4,1],[110,-.42,1.6,1],[133,1,3.4,1,1],[150,-.4,1.7,1],[187,1,2.6,1]],
+  waves:[[34,.12,2.6,3],[52,.28,2.6,4,1.3],[65,-.28,2.6,4,1.3],[78,.28,2.6,4,1.3],[91,-.25,2.6,4,1.3],[118,0,3.2,6],[160,0,3.2,7]],tongues:[],holes:[[43,.14,2.5]],ledges:[],
+  tips:[[1,'All the hard moves come first'],[24,'A big wave and hole in the middle. Enter left'],[50,'Waves from both sides. Down the middle'],[116,'The current runs at the right wall. Work left']]},
  {name:'Split Rock',th:'merc',wd:[6.5,1.7,1.1,1.2],dif:1.5,amp:.58,cls:'Class IV',U:3.2,len:216,w:3.4,seed:311,mx:.7,med:[54,64,81],
   bends:[[8,34,-50],[50,40,90],[108,36,-55],[158,38,-60]],gates:[[18,-.2],[38,.2],[60,-.25],[82,.3],[104,-.3],[126,.3],[148,0],[172,.2],[196,-.1]],
   rocks:[[28,.35,1.6,1],[49,-.4,1.7,1],[71,.35,1.8,1,1],[93,0,2.1,1,1],[115,.4,1.7,1],[137,-.35,1.8,1,1],[184,1,2.7,1]],
@@ -409,20 +410,20 @@ const NEWR=[
   waves:[[64,0,3,6],[150,0,3,6]],tongues:[[90,-.35,1.9,6]],holes:[],ledges:[[97,1.4,-.35,1.8]],
   tips:[[1,'Grey glacier water. You can’t see the bottom'],[76,'The Pearly Gates. A big hole on the right, a smooth tongue on the left']]},
  {name:'The Nozzle',th:'six',wall:2.8,wd:[5.5,1.1,1.0,1.2],dif:1.8,amp:.62,cls:'Class IV',U:3.15,len:210,w:3.3,seed:331,mx:.6,med:[43,51,63],
-  bends:[[6,34,65],[50,36,-90],[102,36,85],[156,32,-55]],gates:[[18,.2],[38,-.2],[59,.1],[82,0],[105,.2],[127,-.2],[149,.2],[174,0],[193,-.1]],
-  rocks:[[28,1,2.4,1],[48,-.35,1.5,1],[94,-1,2.5,1,1],[116,.4,1.6,1],[138,-1,2.4,1]],
-  waves:[[64,0,2.9,7,1.2],[154,0,3,6]],tongues:[[60,0,2,6]],holes:[[162,.45,1.9]],
-  tips:[[1,'The canyon gets tighter'],[52,'The Nozzle. The whole creek through one slot'],[140,'Hole on the right after the bend']]},
+  bends:[[6,34,65],[50,36,-90],[102,36,85],[156,32,-55]],gates:[[18,.2],[36,-.1],[50,-.1],[64,.15],[80,0],[98,0],[117,-.2],[134,.15],[154,.1],[174,-.05],[193,-.1]],
+  rocks:[[28,1,2.4,1],[99,-1,2.6,1,1],[100,1,2.6,1,1],[124,.4,1.6,1],[144,-1,2.4,1]],
+  waves:[[73,0,3.8,8,1.3],[158,0,3,6]],tongues:[[47,-.1,1.9,6],[61,.12,2.1,6]],holes:[[166,.45,1.9]],
+  ledges:[[54,.8,-.1,2.1],[68,.9,.12,2.2]],nar:[[72,34,.9,.6]],tips:[[1,'The canyon gets tighter'],[40,'Two ledges. Ride the smooth V on each one'],[70,'Steep waves, then the whole creek squeezes through one slot'],[148,'Hole on the right after the bend']]},
  {name:'Staircase',th:'six',wall:2.8,wd:[5.6,1.2,.8,1.3],dif:2,amp:.60,cls:'Class IV+',U:3.4,len:216,w:3.3,seed:337,mx:.6,med:[46,54,69],
-  bends:[[8,34,-55],[56,36,85],[108,34,-80],[164,30,55]],gates:[[18,-.2],[40,0],[65,-.5],[83,0],[104,-.1],[126,0],[156,-.2],[178,.2],[199,0]],
-  rocks:[[28,.35,1.5,1],[62,.22,2.3,1],[70,.3,2.2,1],[117,1,2.4,1],[145,.4,1.5,1],[167,-.4,1.6,1,1]],
-  waves:[[182,0,3,5]],tongues:[],holes:[],ledges:[[47,1.1],[90,1.5],[111,1.4],[133,1.9]],
-  tips:[[1,'Four steps, close together'],[34,'First step. Boof every one'],[50,'A boulder island in the bend. Go left'],[76,'Second step'],[98,'Third'],[119,'Last and biggest']]},
+  bends:[[8,34,-55],[56,36,85],[108,34,-80],[164,30,55]],gates:[[18,-.2],[40,0],[65,.5],[81,.3],[104,-.1],[126,0],[156,-.2],[178,.2],[199,0]],
+  rocks:[[28,.35,1.5,1],[60,-.22,2.3,0,1],[65,-.32,2.4],[70,-.3,2.1,1],[117,1,2.4,1],[145,.4,1.5,1],[167,-.4,1.6,1,1]],
+  waves:[[182,0,3,5]],tongues:[],holes:[],ledges:[[47,1.1],[87,1.6],[111,1.4],[133,1.9]],
+  tips:[[1,'Four steps, close together'],[34,'First step. Boof every one'],[50,'A boulder island in the bend. Most of the water goes right'],[74,'Second step'],[98,'Third'],[119,'Last and biggest']]},
  {name:'Merry Go Round',th:'six',wall:3,final:true,wd:[5.6,1.3,.9,2.0],dif:2.1,amp:.64,cls:'Class IV+',U:3.45,len:222,w:3.3,seed:347,mx:.6,med:[46,55,68],
-  bends:[[8,34,60],[56,34,-85],[108,38,-60],[166,32,80]],gates:[[18,.2],[40,0],[64,-.05],[86,.25],[108,-.2],[130,.25],[149,0],[166,-.4],[191,.15],[208,0]],
-  rocks:[[28,1,2.4,1],[75,-.35,1.6,1],[97,.4,1.6,1,1],[119,-.35,1.7,1,1],[177,.08,2.5,1,1]],
-  waves:[[134,0,3,6],[196,.1,3,4]],tongues:[[162,-.4,1.8,6]],holes:[[142,-.4,2.0]],ledges:[[47,1.5],[170,1.9,-.4,1.8]],
-  tips:[[1,'A ledge, then fifty yards of holes and waves'],[33,'Ledge. Boof it'],[134,'Hole on the left'],[152,'Merry Go Round. The flow goes left of the big boulder, then swings hard right behind it']]}];
+  bends:[[8,34,60],[56,34,-85],[108,38,-60],[166,32,80]],gates:[[18,.2],[40,0],[64,-.05],[86,.25],[108,-.2],[127,-.1],[143,-.36],[165,-.4],[195,.35],[211,0]],
+  rocks:[[28,1,2.4,1],[75,-.35,1.6,1],[97,.4,1.6,1,1],[117,.35,1.6,1,1],[177,.08,2.5,1,1]],
+  waves:[[129,-.1,3,5],[203,.15,3,3]],tongues:[[162,-.4,1.8,6]],holes:[[143,.5,1.8],[200,-.48,1.8]],ledges:[[47,1.5],[170,1.9,-.4,1.8]],
+  tips:[[1,'A ledge, then fifty yards of holes and waves'],[33,'Ledge. Boof it'],[126,'Big hole on the right. Enter left'],[152,'Merry Go Round. Left of the big boulder, then swing hard right behind it'],[184,'Another hole, on the left']]}];
 NEWR.forEach(l=>{const k={ark:1.18,colo:1.09}[l.th];if(l.th==='ark')l.rev=21;if(k){l.U=+(l.U*k).toFixed(2);if(l.th!=='ark')l.med=l.med.map(m=>Math.round(m*.95))}l.nr=LV.push(l)-1});const nr=n=>NEWR[n].nr;
 /* one season on the road: south in March, north with the snowmelt, Alaska in August, then the fall dam releases */
 const CIRC=[{name:"Rio Grande",town:"Lajitas, TX",place:"Texas",runs:[nr(12),nr(13),nr(14)],fin:nr(15),pin:[667,755],lab:"l",when:"March",title:"Rio Grande"},
@@ -441,7 +442,7 @@ const ttl=c=>c.title||c.name+' River';
 /* high water and the winter look are out of scope; their code stays, unused */
 const GAP=36;
 /* A few real landmarks. [where along the rapid, bank (-1 left, 1 right, 0 across), kind, length] */
-const MARKS={5:[[15,0,'foot',0]],[nr(0)]:[[-14,-1,'rail',204+30]],[nr(3)]:[[-14,-1,'rail',226+60]],[nr(1)]:[[-14,-1,'rail',212+60]],[nr(2)]:[[-14,-1,'rail',222+60]],12:[[-14,1,'train',250+GAP]],13:[[-14,1,'train',300]],9:[[238,0,'road',0]],[nr(13)]:[[96,-1,'rafts',0,'Canyon camp']],[nr(16)]:[[150,-1,'stand',0]],[nr(17)]:[[106,-1,'stand',0],],[nr(18)]:[[96,1,'stand',0],],[nr(19)]:[[44,0,'road',0,'Bridge Drop'],[150,-1,'stand',0],[160,1,'stand',0]],[nr(20)]:[[14,0,'foot',0,'Swinging bridge']],[nr(23)]:[[216,0,'road',0,'Highway bridge','gran']],[nr(24)]:[[76,-1,'snow',0]],[nr(26)]:[[152,1,'snow',0],[40,-1,'snow',0]],[nr(27)]:[[92,1,'snow',0]],[nr(5)]:[[118,-1,'rafts',0]],[nr(7)]:[[17,1,'anvil',0]],[nr(9)]:[[128,1,'crowd',0]],[nr(11)]:[[187,-1,'crowd',0],[188,1,'crowd',0]]};
+const MARKS={5:[[15,0,'foot',0]],[nr(0)]:[[-14,-1,'rail',204+30]],[nr(3)]:[[-14,-1,'rail',226+60]],[nr(1)]:[[-14,-1,'rail',212+60]],[nr(2)]:[[-14,-1,'rail',222+60]],12:[[-14,1,'train',250+GAP]],13:[[-14,1,'train',300]],9:[[238,0,'road',0]],[nr(13)]:[[120,-1,'rafts',0,'Canyon camp']],[nr(16)]:[[150,-1,'stand',0]],[nr(17)]:[[106,-1,'stand',0],],[nr(18)]:[[96,1,'stand',0],],[nr(19)]:[[44,0,'road',0,'Bridge Drop'],[150,-1,'stand',0],[160,1,'stand',0]],[nr(20)]:[[14,0,'foot',0,'Swinging bridge']],[nr(23)]:[[216,0,'road',0,'Highway bridge','gran']],[nr(24)]:[[76,-1,'snow',0]],[nr(26)]:[[152,1,'snow',0],[40,-1,'snow',0]],[nr(27)]:[[92,1,'snow',0]],[nr(5)]:[[118,-1,'rafts',0]],[nr(7)]:[[17,1,'anvil',0]],[nr(9)]:[[128,1,'crowd',0]],[nr(11)]:[[187,-1,'crowd',0],[188,1,'crowd',0]]};
 const MNAME={foot:'Footbridge above Big Smokey Falls',road:'Husum bridge',rail:'Old railroad line',train:'Great Smoky Mountains Railroad',rafts:'River camp',anvil:'Vulcan’s Anvil',crowd:'Fans on the rocks',stand:'Race-day crowd',ice:'Edge of the glacier',snow:'Last of the avalanche snow'};
 for(const i in MARKS)LV[i].marks=MARKS[i];
 /* Five things to find on each river: three animals, a side waterfall and a surf. [kind, name, rapid, how far along it, bank] */
@@ -455,8 +456,8 @@ const FINDS={'Rio Grande':[['jav','Javelina',0,.42,1],['heron','Great blue heron
  'White Salmon':[['osprey','Osprey',0,.42,-1],['salmon','Chinook salmon',1,.66,0],['otter','River otter',3,.62,1],['falls','Side waterfall',2,.50,-1]],
  Colorado:[['heron','Great blue heron',0,.80,-1],['condor','California condor',1,.55,1],['sheep','Desert bighorn',3,.62,-1],['falls','Side waterfall',2,.30,1]],
  Gauley:[['bear','Black bear',0,.55,1],['king','Belted kingfisher',1,.42,1],['deer','White-tailed deer',3,.48,-1],['falls','Side waterfall',2,.46,-1]]};
-function joinR(c){const RR=/rail|train/;const L9=[],segs=[],J={name:ttl(c),free:true,segs,th:LV[c.runs[0]].th,wall:LV[c.runs[0]].wall,seed:LV[c.runs[0]].seed,mx:.65,w:4,dif:1,U:1,med:[1,1,1],cls:'',gates:[],tips:[],bends:[],rocks:[],waves:[],tongues:[],holes:[],ledges:[],diag:[],marks:[],floes:[]};let x=0;
- for(const i of c.runs.concat(c.fin)){const l=LV[i],o=x;segs.push({x0:o,x1:o+l.len,l});for(const k of['bends','rocks','waves','tongues','holes','ledges','diag','marks','floes'])for(const q of l[k]||[])J[k].push([q[0]+o,...q.slice(1)]);
+function joinR(c){const RR=/rail|train/;const L9=[],segs=[],J={name:ttl(c),free:true,segs,th:LV[c.runs[0]].th,wall:LV[c.runs[0]].wall,seed:LV[c.runs[0]].seed,mx:.65,w:4,dif:1,U:1,med:[1,1,1],cls:'',gates:[],tips:[],bends:[],rocks:[],waves:[],tongues:[],holes:[],ledges:[],diag:[],marks:[],floes:[],nar:[]};let x=0;
+ for(const i of c.runs.concat(c.fin)){const l=LV[i],o=x;segs.push({x0:o,x1:o+l.len,l});for(const k of['bends','rocks','waves','tongues','holes','ledges','diag','marks','floes','nar'])for(const q of l[k]||[])J[k].push([q[0]+o,...q.slice(1)]);
   const turn=l.bends.reduce((q,b)=>q+b[2],0);if(turn&&i!==c.fin)J.bends.push([o+l.len-6,GAP+8,-turn]);J.tips.push([o+1,l.name+', '+l.cls]);x+=l.len+GAP}
  {const w=J.marks.filter(m=>RR.test(m[2]));if(w.length)J.marks=J.marks.filter(m=>!RR.test(m[2])).concat([[-14,w[0][1],w[0][2],x]])}
  J.river=c.name;J.finds=FINDS[c.name].map(([kind,name,j,f,sd])=>{const q=segs[j];let X=q.x0+(q.x1-q.x0)*f;for(let n=0;n<30&&(J.rocks.some(k=>abs(k[0]-X)<6&&(k[1]===sd||!sd))||J.ledges.some(l=>abs(l[0]-X)<4));n++)X+=1.5;L9.push([LV[c.runs.concat(c.fin)[j]],{kind,name,x:X-q.x0,sd,amb:true}]);return{kind,name,x:X,sd,amb:true}});
@@ -467,6 +468,8 @@ for(const c of CIRC)joinR(c);
 /* v52: less paddle power, new layouts. Times from before do not compare; medals are kept */
 LV.forEach((l,i)=>{l.rev=(l.rev||1)+100+([1,2,7,8,10,11,12,13,37,44,47,49,51,52].includes(i)?1:0)});
 /* Daily Run: every rapid once in a shuffled order, then a new shuffle. Half the days it is mirrored, left for right */
+/* v91: 11 courses redrawn to match the real rapid, so their old times start over, and so do the rivers they are on */
+const NEW91=['Hermit','Rock Slide','San Carlos','Nantahala Falls','Delebar’s Rock','Big Smokey Falls','Staircase','Merry Go Round','The Nozzle','Insignificant','Ned’s Gulch'],new91=l=>NEW91.includes(l.name)||!!l.segs?.some(g=>NEW91.includes(g.l.name));LV.forEach(l=>{if(new91(l))l.rev=(l.rev||1)+400});
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),dayPool0=LV.map((l,i)=>i).filter(i=>!LV[i].tut&&!LV[i].pond&&!LV[i].free&&!LV[i].hw),dayI=LV.length;
 const flip=l=>{const neg=(q,...k)=>(q||[]).map(v=>v.map((x,i)=>k.includes(i)?-(x||0):x));return{...l,mx:-l.mx,bends:neg(l.bends,2),rocks:neg(l.rocks,1),gates:neg(l.gates,1),waves:neg(l.waves,1),tongues:neg(l.tongues,1),holes:neg(l.holes,1),ledges:(l.ledges||[]).map(([x,d,n,w])=>w?[x,d,-(n||0),w]:[x,d]),diag:neg(l.diag,1,2),marks:neg(l.marks,1),floes:neg(l.floes,1,2),finds:(l.finds||[]).map(f=>({...f,sd:-f.sd||0})),tips:l.tips.map(([x,t])=>[x,t.replace(/\b(left|right)\b/gi,m=>({left:'right',right:'left',Left:'Right',Right:'Left'})[m])])}};
 const NEWDAY=Date.UTC(2026,11,28)/864e5;/* the Little White and the Alsek join the Daily Run from this day */
@@ -477,7 +480,7 @@ function dayFresh(){const d=today();if(LV[dayI]?.rev!==d)LV[dayI]=dayRun(d);if(d
 LV[dayI]={rev:-1,name:''};/* filled in below, once every river exists */
 /* Full River Race: all four sections and every gate in one run. Optional, opened by a medal in the river's final */
 const clsR=q=>{const N=['I','II','III','IV','V'],a=q.flatMap(l=>l.cls.replace('Class ','').split('–')).map(v=>[N.indexOf(v.replace('+',''))+(v.includes('+')?.5:0),v]).sort((x,y)=>x[0]-y[0]),lo=a[0],hi=a[a.length-1];return'Class '+(lo[1]===hi[1]?lo[1]:lo[1]+'–'+hi[1])};
-function raceR(c){const J=LV[c.free],q=J.segs.map(g=>g.l);c.race=LV.push({...J,free:false,race:true,name:c.name+' Full River',cls:clsR(q),rev:53,finds:J.finds,
+function raceR(c){const J=LV[c.free],q=J.segs.map(g=>g.l);c.race=LV.push({...J,free:false,race:true,name:c.name+' Full River',cls:clsR(q),rev:new91(J)?453:53,finds:J.finds,
   gates:J.segs.flatMap(g=>g.l.gates.map(k=>[k[0]+g.x0,k[1],g.l.w])),tips:J.segs.flatMap(g=>[[g.x0+1,g.l.name],...g.l.tips.slice(1).map(t=>[t[0]+g.x0,t[1]])]),
   med:[0,1,2].map(t=>Math.round(q.reduce((a,l)=>a+l.med[t],0)+[32,36,44][t]))})-1}
 for(const c of CIRC)raceR(c);
@@ -553,7 +556,8 @@ const AMP={0:.34,.7:.46,1:.46,1.3:.5,1.8:.54,2:.58},CHOP={'Class I–II':.24,'Cl
 const DIFC={'Class II':0,'Class II+':.5,'Class II–III':.7,'Class III':1,'Class III+':1.3,'Class III–IV':1.5,'Class IV':1.8,'Class IV+':2.1,'Class V':2.4,'Class V+':2.7};LV.forEach(l=>{if(l.cls in DIFC&&!l.free&&!l.race&&!l.hw){l.amp=ampOf(l);l.dif=DIFC[l.cls]}});
 const along=(L,f)=>{if(!L.segs){const v=f(L);return()=>v}const V=L.segs.map(q=>f(q.l));return x=>{for(let i=0;i<V.length;i++){const q=L.segs[i];if(x<q.x1||i===V.length-1)return V[i];const n=L.segs[i+1];if(x<n.x0)return lerp(V[i],V[i+1],ss(q.x1,n.x0,x))}}};
 function width(L){const mid=L.rocks.filter(k=>abs(k[1])<1).map(k=>k[0]),pin=L.waves.map(w=>w[0]+min(w[3],9)*.9).concat((L.ledges||[]).map(l=>l[0]),(L.tongues||[]).map(t=>t[0]+t[3]*.6),(L.diag||[]).map(d=>d[0])),W4=[0,1,2,3].map(i=>along(L,l=>l.wd[i])),near=(A,x,g)=>1-A.reduce((q,a)=>q*(1-exp(-(((x-a)/g)**2))),1);
- return x=>{const p=near(pin,x,9),m=near(mid,x,9)*(1-p);const[b,wi,sq,pool]=W4.map(f=>f(x)),pl=L.segs?L.segs.reduce((q,g)=>max(q,exp(-(((x-g.x1-GAP/2)/15)**2))),0):ss(L.len-16,L.len+6,x);return clamp(b+wi*m-sq*p+pool*pl*(1-p)+.32*sin(x*.115+L.seed)+.16*sin(x*.27+L.seed*2),4.1,10.6)}}
+ return x=>{const p=near(pin,x,9),m=near(mid,x,9)*(1-p);const[b,wi,sq,pool]=W4.map(f=>f(x)),pl=L.segs?L.segs.reduce((q,g)=>max(q,exp(-(((x-g.x1-GAP/2)/15)**2))),0):ss(L.len-16,L.len+6,x);return clamp((b+wi*m-sq*p+pool*pl*(1-p)+.32*sin(x*.115+L.seed)+.16*sin(x*.27+L.seed*2))*squeeze(L,x),4.1,10.6)}}
+const squeeze=(L,x)=>(L.nar||[]).reduce((q,[a,l,k])=>q*lerp(1,k,ss(a-7,a+4,x)*ss(a+l+5,a+l-4,x)),1);
 const G=.25,YH=13.5,GH=YH*2/G|0;let R=null;
 let snowOn=false;
 function build(L){
@@ -564,7 +568,7 @@ function build(L){
  r.U=L.uf||(u=>x=>L.prof?L.U*L.prof(x):u(x)*(5.9/r.h(x))**(L.wd||L.segs?.75:1))(along(L,l=>l.U));
  r.k=L.kf||(x=>{let k=0;for(const[a,l,d]of L.bends){const t=(x-a)/l;if(t>0&&t<1)k+=d*PI/180/l*(1-cos(2*PI*t))}return k});
  // the centreline laid out in the world: X, Y and heading every quarter metre
- r.sx=-45;const nc=(L.len+150)/G|0;r.CX=new Float32Array(nc);r.CY=new Float32Array(nc);r.CA=new Float32Array(nc);r.ZB=new Float32Array(nc);{let X=r.sx,Y=0,A=0;for(let i=0;i<nc;i++){r.CX[i]=X;r.CY[i]=Y;r.CA[i]=A;r.ZB[i]=-(L.ledges||[]).reduce((q,l)=>q+l[1]*((q9=>q9*ss(-4,-.2,r.sx+i*G-l[0])+(1-q9)*ss(-.25,.75,r.sx+i*G-l[0]))(min(.2,.55/l[1]))),0)-(L.zf?L.zf(r.sx+i*G):0);const A2=A+r.k(r.sx+(i+.5)*G)*G;X+=cos((A+A2)/2)*G;Y+=sin((A+A2)/2)*G;A=A2}}
+ r.sx=-45;const nc=(L.len+150)/G|0;r.CX=new Float32Array(nc);r.CY=new Float32Array(nc);r.CA=new Float32Array(nc);r.ZB=new Float32Array(nc);{let X=r.sx,Y=0,A=0;for(let i=0;i<nc;i++){r.CX[i]=X;r.CY[i]=Y;r.CA[i]=A;r.ZB[i]=-(L.ledges||[]).reduce((q,l)=>q+l[1]*((q9=>q9*ss(-4,-.2,r.sx+i*G-l[0])+(1-q9)*ss(-.25,.75,r.sx+i*G-l[0]))(min(.2,.55/l[1]))),0)-(L.nar||[]).reduce((q,[a,l,,d])=>q+(d||0)*clamp((r.sx+i*G-a)/l,0,1),0)-(L.zf?L.zf(r.sx+i*G):0);const A2=A+r.k(r.sx+(i+.5)*G)*G;X+=cos((A+A2)/2)*G;Y+=sin((A+A2)/2)*G;A=A2}}
  r.rocks=L.rocks.map(([x,n,R,e,pl,ice],i)=>{const bank=abs(n)===1;let y=r.c(x)+n*r.h(x);/* leave room for a boat between a rock and the bank */if(!bank){const lim=max(0,r.h(x)-R-2);y=r.c(x)+clamp(y-r.c(x),-lim,lim)}return{x,y,m:1-r.k(x+R)*y*.85,R,e:!!e,pl:!!pl,ice:!!ice,bank,len:R*(bank?5.2:6.2),s:r.dc(x+R),got:false,hold:0,i}});
  r.logs=[];if(L.logs){const stop=(x,y,R9)=>{r.rocks.push({x,y,m:1-r.k(x+R9)*y*.85,R:R9,e:false,pl:false,ice:false,log:1,bank:false,len:R9*5,s:r.dc(x+R9),got:false,hold:0,i:r.rocks.length})};
   const tree=(x,sd,fr,leaf,jam)=>{const h=r.h(x),y0=sd*(h+1.5),y1=sd*h*(1-2*fr),n=abs(y1-y0),dx=n*.55,q={x:x+dx*.6,y:(y0+y1)/2,k:jam?'jam':'tree',x0:x,y0,x1:x+dx,y1,sd,leaf,sid:r.logs.length*7+(x|0)};r.logs.push(q);for(let t=.18;t<=1;t+=(jam?1.15:.85)/hypot(n,dx)){const y=lerp(y0,y1,t);if(abs(y)<h)stop(lerp(x,x+dx,t),y,jam?.8:.40)}};
@@ -573,7 +577,7 @@ function build(L){
  r.holes=L.holes.map(([x,n,w])=>({x,y:r.c(x)+n*r.h(x),w}));
  r.ledges=(L.ledges||[]).map(([x,d,n,w])=>({x,d,w:w||0,y:r.c(x)+(n||0)*r.h(x)}));for(const l of r.ledges){const a=r.c(l.x)-r.h(l.x)-.4,b=r.c(l.x)+r.h(l.x)+.4;(l.w?[[a,l.y-l.w],[l.y+l.w,b]]:[[a,b]]).forEach(([p,q],i)=>r.holes.push({x:l.x+.35,y:(p+q)/2,w:(q-p)/2,led:l,first:!i}))}r.wall=L.wall||0;r.land=L.land||null;
  r.tongues=(L.tongues||[]).map(([x,n,w,l])=>({x,y:r.c(x)+n*r.h(x),w,l,s:r.dc(x+l/2)}));
- r.waves=L.waves.map(([x,n,w,k,sp=1])=>({sp,L:k*2.2*sp,x,y:r.c(x)+n*r.h(x),w,k,s:r.dc(x+4)}));
+ r.waves=L.waves.map(([x,n,w,k,sp=1,pk])=>({sp,pk,L:k*2.2*sp,x,y:r.c(x)+n*r.h(x),w,k,s:r.dc(x+4)}));
  r.diag=(L.diag||[]).map(([x,sd,n,l])=>{const y0=r.c(x)+sd*(r.h(x)+.3),y1=r.c(x+l)+n*r.h(x+l),q=hypot(l,y1-y0),tx=l/q,ty=(y1-y0)/q;return{x,y0,l,len:q,tx,ty,nx:abs(ty),ny:-Math.sign(ty)*tx,sd}});
  r.finds=(L.finds||[]).map(f=>{const edge=f.kind==='heron'||f.kind==='falls'||(f.kind==='otter'||f.kind==='dipper')&&L.wall,z=f.sd&&!edge?(L.wall||0):0;return{...f,z,y:f.sd?r.c(f.x)+f.sd*(r.h(f.x)+(f.kind==='falls'?.7:edge?-.35:L.wall?2.1:1.3)):r.c(f.x),t:0}});
  r.marks=(L.marks||[]).map(([x,sd,k,len,nm,st])=>({x,sd,k,len,nm,st}));
@@ -620,9 +624,9 @@ function cobbles(r){const L=r.L;if(L.tut||L.pond||L.rope)return;const q=rng(L.se
    const h=r.h(X),o=abs(y-r.c(X)),mg=lerp(2.1,1.7,min(1,d))+R;if(o>h-R*.15)continue;const bg=h-o-R;if(bg>.45&&bg<1.6)continue;
    if(big.some(k=>!k.bank&&k.R>1&&X>k.x-1.5&&X<k.x+9&&(y-r.c(X)-(k.y-r.c(k.x)))*(k.y-r.c(k.x)||1)>0&&h-abs(k.y-r.c(k.x))-k.R<3.2))continue;
    let ok=true;for(const e of[-2,0,2])for(const m of[0,1])if(abs(y-line(X+e,m))<mg)ok=false;if(!ok)continue;
-   if(g0.some(k=>abs(X-k.x)<R+1.4&&abs(y-k.y)<k.w/2+R+.7)||r.ledges.some(l=>X>l.x-4.5&&X<l.x+5)||r.holes.some(k=>X>k.x-3&&X<k.x+3&&abs(y-k.y)<k.w+R+.3)||r.tongues.some(k=>X>k.x-1.5&&X<k.x+k.l+1&&abs(y-k.y)<k.w+R+.2)||r.diag.some(k=>X>k.x-3&&X<k.x+k.l+3)||r.waves.some(w=>X>w.x-1&&X<w.x+w.L&&abs(y-w.y)<w.w*.55)||r.marks.some(k=>k.k==='rafts'&&abs(X-k.x-2)<6&&(y-r.c(X))*k.sd>0)||r.land&&abs(X-r.land.x)<r.land.w+1&&(y-r.c(X))*r.land.sd>0||X<5||X>L.len-3)continue;
+   if(g0.some(k=>abs(X-k.x)<R+1.4&&abs(y-k.y)<k.w/2+R+.7)||r.ledges.some(l=>X>l.x-4.5&&X<l.x+5)||r.holes.some(k=>X>k.x-3&&X<k.x+3&&abs(y-k.y)<k.w+R+.3)||r.tongues.some(k=>X>k.x-1.5&&X<k.x+k.l+1&&abs(y-k.y)<k.w+R+.2)||r.diag.some(k=>X>k.x-3&&X<k.x+k.l+3)||r.waves.some(w=>X>w.x-1&&X<w.x+w.L&&abs(y-w.y)<w.w*(w.pk?1:.55))||r.marks.some(k=>k.k==='rafts'&&abs(X-k.x-2)<6&&(y-r.c(X))*k.sd>0)||r.land&&abs(X-r.land.x)<r.land.w+1&&(y-r.c(X))*r.land.sd>0||X<5||X>L.len-3)continue;
    for(const k of r.rocks){const gp=hypot((X-k.x)*k.m,y-k.y)-k.R-R;if(gp<-.12||gp>.28&&gp<1.5){ok=false;break}}if(!ok)continue;
-   const k={x:X,y,m:1-r.k(X+R)*y*.85,R,e:false,pl:false,bank:false,sm:1,ice:r.th==='als'&&hs(X,y)<.22,len:R*5,s:r.dc(X+R),got:false,hold:0,i:r.rocks.length};r.rocks.push(k);out.push(k);if(q()>.5)break}}
+   if((L.nar||[]).some(k=>k[3]&&X>k[0]&&X<k[0]+k[1]))continue;/* bedrock */const k={x:X,y,m:1-r.k(X+R)*y*.85,R,e:false,pl:false,bank:false,sm:1,ice:r.th==='als'&&hs(X,y)<.22,len:R*5,s:r.dc(X+R),got:false,hold:0,i:r.rocks.length};r.rocks.push(k);out.push(k);if(q()>.5)break}}
  /* each one parts the current a little and leaves a short slick behind it */
  for(const k of out){const i0=max(0,(k.x-r.x0-2)/G|0),i1=min(r.w,(k.x-r.x0+k.len+1)/G|0),j0=max(0,(k.y+YH-2.2)/G|0),j1=min(GH,(k.y+YH+2.2)/G|0);for(let i=i0;i<i1;i++)for(let j=j0;j<j1;j++){const x=r.x0+i*G,y=-YH+j*G,dx=(x-k.x)*k.m,dy=y-k.y,d2=dx*dx+dy*dy,id=j*r.w+i,u0=r.u[id],q=k.R*k.R/max(d2,k.R*k.R*.8),fade=dx>0?exp(-dx/k.R):1,e=(dx*dx-dy*dy)/max(d2,.02);
    let u=u0-u0*q*e*(e>0?.8:.26)*fade,v=r.v[id]-u0*q*2*dx*dy/max(d2,.02)*.7*fade,f=r.f[id];const z=wake(k,x,y);if(z.m>0)u=lerp(u,.45*u0,z.m*.8);f+=z.edge*.55+(dx<0&&d2<(k.R+.35)**2?.45:0);r.u[id]=u;r.v[id]=v;r.f[id]=clamp(f,0,1)}}}
@@ -631,7 +635,7 @@ function cobbles(r){const L=r.L;if(L.tut||L.pond||L.rope)return;const q=rng(L.se
 const HS9=(a,b)=>{const q=sin(a*12.9898+b*78.233)*43758.5453;return q-floor(q)},hs=(a,b)=>{const q=sin(a*12.9898+b*78.233)*43758.5453;return q-floor(q)};
 const CR={x:0,h:0};/* one crest of a wave train at y: where it stands and how tall it is there (0 = none) */
 function crest(w,i,y){const s=w.x,cx=w.x+1+i*2.1*w.sp+(hs(s,i)-.5)*1.3,wd=w.w*(.52+.55*hs(s,i+20)),n=(y-w.y-w.s*(cx-w.x)-(hs(s,i+9)-.5)*w.w*.9)/wd;CR.h=0;if(abs(n)>=1)return CR;const e=1-n*n;
- CR.x=cx+.5*e+(hs(s,i+31)-.5)*1.5*n+.2*sin(y*1.9+i*4+s)+.1*sin(y*4.3+i*2.7);CR.h=e**.7*(.55+.5*hs(s,i+44))*(1-.06*i)*(.72+.38*sin(y*1.55+i*2.3+s*.7)+.16*sin(y*3.7+i*5.1));CR.h=max(0,CR.h);return CR}
+ CR.x=cx+.5*e+(hs(s,i+31)-.5)*1.5*n+.2*sin(y*1.9+i*4+s)+.1*sin(y*4.3+i*2.7);CR.h=e**.7*(w.pk?i<=w.pk?lerp(.42,1.5,(i/w.pk)**1.3):.30+1.1*exp(-(i-w.pk)/3.2):(.55+.5*hs(s,i+44))*(1-.06*i))*(.72+.38*sin(y*1.55+i*2.3+s*.7)+.16*sin(y*3.7+i*5.1));CR.h=max(0,CR.h);return CR}
 /* a drop's edge is ragged, not ruled */
 const lipOff=(x0,y)=>.34*sin(y*.85+x0)+.16*sin(y*2.1+x0*1.7)+.07*sin(y*4.9+x0*.6);
 function relief(r){const N=r.w*GH;r.z=new Float32Array(N);r.fx=new Float32Array(N);r.sh=new Float32Array(N);r.sl=new Float32Array(N);
@@ -1158,7 +1162,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;const k=S.save;if(k){
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=90;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
+const VER=91;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;0};
 /* ---------- HAPTICS ----------
