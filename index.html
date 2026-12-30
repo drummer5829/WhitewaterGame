@@ -185,7 +185,7 @@ const T={
  half:1.05,                  // hull half-length sampled for current
  surf:4.5,broach:1.7,tipAt:1.1,tipRate:.95,     // sideways water speed that starts tipping, and how fast
  brace:.45,                  // tipping left while a blade is in on the downstream side
- recover:.2,
+ recover:.34,
  camH:9,camBack:9.6,pitch:33,fov:42,follow:26,shake:1,carry:.4   // camera: metres up, metres behind, degrees down, lens, degrees the bow may wander before the camera swings behind it
 };
 
@@ -1114,14 +1114,14 @@ function step(dt){if(R.floes.length)floeStep(dt);if(S.sw){swimStep(dt);return}
  // heading and speed are kept relative to the river, so a bend turns the river under the boat
  {const da=-R.k(B.x)*B.vx*dt/m,q=B.vx;B.a+=da;B.vx=q-B.vy*da*T.carry;B.vy+=q*da*T.carry}
  // balance
- const bp=inp[la>0?1:0],tk=R.tipK(B.x),br=(bp.st==='rud'?T.brace*.7:bp.st?lerp(1,T.brace,bp.pull):rud?.8:1)*tk;let drain=max(0,abs(la)-T.tipAt)*T.tipRate*br;
+ const bp=inp[la>0?1:0],tk=R.tipK(B.x),bz=bp.st==='rud'?.9:bp.st?bp.pull:0,br=(bp.st==='rud'?T.brace*.7:bp.st?lerp(1,T.brace,bp.pull):rud?.8:1)*tk;let drain=max(0,abs(la)-T.tipAt)*T.tipRate*br;
  const hole=!air&&R.holes.find(o=>B.x>o.x-.6&&B.x<o.x+2.2&&abs(B.y-o.y)<o.w);if(hole!==B.ho){B.ho=hole;if(hole&&!hole.led)hap('hole')}B.hh=hole?(B.hh||0)+dt:0;if(hole&&(hole.led?B.hh>1.5:!B.up||B.hh>1.8))B.vx+=(B.up?4:6)*dt;/* no hole keeps a boat for good: upside down, or after a short surf, it flushes out */if(hole)drain+=(.16+1.1*abs(s))*br;
  const wv=R.waves.find(o=>B.x>o.x&&B.x<o.x+o.L&&abs(B.y-o.y)<o.w);if(wv)drain+=.6*max(0,abs(s)-.3)*br;
  // a diagonal hit square is a splash; hit along its length it tips the boat
  if(!air){const d=R.diag.find(d=>{if(B.x<d.x-2||B.x>d.x+d.l+2)return false;const z=slant(d,B.x,B.y);return z.e>.3&&abs(z.q)<1});if(d!==B.dg){B.dg=d;if(d){hap('hole');ev('diag');snd('stroke');for(let i=0;i<8;i++)drop(B.x+c,B.y+s,2)}}if(d)drain+=1.05*max(0,abs(-s*d.nx+c*d.ny)-.12)*br}
  B.load=lerp(B.load,drain,min(1,dt*8));B.slT=max(0,(B.slT||0)-dt);B.lean=lerp(B.lean,B.slT>0?B.slS*.8:clamp(la*.35,-1,1),min(1,dt*6));B.bob=lerp(B.bob,hole?1:wv?.6:W2.f*.5,min(1,dt*5));
  B.gr=max(0,(B.gr||0)-dt);if(B.gr)drain=0;
- if(B.up)B.bal=clamp(B.bal+(drain>.02?-drain:B.sh2>0?0:T.recover*(B.in?3:1)/max(.7,tk))*dt,0,1);B.sh2=max(0,(B.sh2||0)-dt);
+ if(B.up)B.bal=clamp(B.bal+(drain>.02?(bz>.25&&abs(la)>.35?.42*bz-drain:-drain):B.sh2>0?0:T.recover*(B.in?3:1)/max(.7,tk))*dt,0,1);B.sh2=max(0,(B.sh2||0)-dt);
  if(air&&B.fly<=0)land();else if(!air)for(const l of R.ledges)if(px0<l.x&&B.x>=l.x)overLedge(l);
  // a pillow is water piled up on the rock. It is higher than the river, so it slows the boat and leans it gently away; the current does the rest
  B.pi=max(0,(B.pi||0)-dt);if(!air&&B.up)for(const k of R.pil){const dx=(B.x-k.x)*m,dy=B.y-k.y,d=hypot(dx,dy),q=d-k.R-.3;if(q>1.35||dx>k.R*.55)continue;const e=1-max(0,q)/1.35,nx=dx/d,ny=dy/d,vn=B.vx*nx+B.vy*ny,sp=hypot(B.vx,B.vy),sd=abs(ny)>.12?Math.sign(ny):(s?Math.sign(s):1),pw=k.pl?1:.45,a=(3*e*e*(.4+.6*ss(.6,2.4,sp))+(vn<0?-vn*2.2*e:0))*pw,lat=sd*(1-abs(ny))*3.5*e*ss(1.6,.4,sp)*pw;B.vx+=nx*a*dt;B.vy+=(ny*a+lat)*dt;B.gr=max(B.gr||0,.35);if(sp<1)B.pg=.4;if(e>.45&&!B.pi){B.pi=2.5;if(k.pl){ev('pillow',k.i);snd('stroke')}}}
@@ -1166,7 +1166,7 @@ const rx=(px-B.x)*m,ry=py-B.y,vx=B.vx-B.w*ry,vy=B.vy+B.w*rx,vn=vx*nx+vy*ny;if(vn
  const rn=rx*ny-ry*nx,j=-1.25*vn/(1+rn*rn*2);B.vx+=nx*j;B.vy+=ny*j;B.w+=rn*j*2;
  if(vn<-.7)knock(vn,px,py,nx,ny,rock)}
 function knock(vn,px,py,nx=0,ny=0,rk=null){if(B.up&&!S.rope&&!R.L.pond){const la=abs(ny*cos(B.a)-nx*sin(B.a));const s9=rk&&B.sh2>0;let ls9=(-vn-.5)*(rk?.13+.13*la:.08)*(rk&&rk.sm?lerp(.22,.7,ss(.3,.85,rk.R)):1)*(s9?.35:1)*R.tipK(B.x);if(rk){if(!s9)B.sh3=.6;ls9=min(ls9,B.sh3);B.sh3-=ls9}B.bal=max(0,B.bal-ls9);if(rk)B.sh2=.8}/* one crash never flips a level boat *//* bow, then side, on the same rock is one crash, not two */B.jd=ny*cos(B.a)-nx*sin(B.a)>0?-1:1;if(B.hit<.3){snd('hit',-vn);ev('hit',-vn)}B.hit=1;for(let i=0;i<16;i++)drop(px,py,2.2);for(let i=0;i<3;i++)puff(px,py,.3,.3,.6)}
-function tapRoll(){if(S.sw){if(S.sw.t>1)S.sw.skip=1;return}if(B.rt<.3)return;if(abs(mark()-.5)<rollW()){B.up=true;B.bal=.55;B.gr=1.8;B.drip=2;B.rl=1;B.rs=rollA<0?-1:1;ev('roll',B.miss);$('roll').hidden=true;snd('catch');say('Rolled up!',1.2);for(let i=0;i<24;i++)drop(B.x,B.y,2.6)}
+function tapRoll(){if(S.sw){if(S.sw.t>1)S.sw.skip=1;return}if(B.rt<.3)return;if(abs(mark()-.5)<rollW()){B.up=true;B.bal=lerp(.85,.40,B.rh||0);B.gr=1.8;B.drip=2;B.rl=1;B.rs=rollA<0?-1:1;ev('roll',B.miss);$('roll').hidden=true;snd('catch');say('Rolled up!',1.2);for(let i=0;i<24;i++)drop(B.x,B.y,2.6)}
  else{B.miss++;snd('stroke');if(B.miss>2&&!S.rope)swim();else $('rt').textContent=B.miss===1?'Missed. Wait for the blue':'Last breath'}}
 /* how hard it is to roll up here, 0 to 1: the rapid's grade, the foam and speed at the spot, and a hole holding on. An eddy is a rest */
 const rollHard=()=>{if(S.rope||R.L.pond||R.L.tut)return 0;flow(B.x,B.y);const v=hypot(F.u,F.v);let q=.34*clamp((R.L.dif||0)/2.5,0,1)+.18*clamp(R.chopF(B.x),0,1)+.22*clamp(F.f*1.3,0,1)+.12*clamp((v-1.5)/3,0,1)+(B.ho?.22:0);if(B.in||F.f<.12&&v<1.2)q*=.45;return clamp(q*1.25,0,1)},
@@ -1205,7 +1205,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;if(!(S.rope||R.L.pond
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=93;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
+const VER=94;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;0};
 /* ---------- HAPTICS ----------
@@ -1329,8 +1329,10 @@ function draw(dt){clock+=dt;
   if(!first){ease('rv',ya,.45,dt);ease('off',cam.off+wrap((look?0:cam.ot)-cam.off),look?.3:.5,dt);cam.off=wrap(cam.off)}
   cam.yaw=cam.rv+cam.off;at(cam.fx,cam.y,R,A3);CY=cos(cam.yaw);SY=sin(cam.yaw);cam.x=A3[0]-CY*cam.b;cam.wy=A3[1]-SY*cam.b}
  // rough water rattles the view: a little in waves, more in a ledge, a knock on a hit
- {const q=S.mode==='run'&&S.go&&!calmFx?min(1,(.10*ss(2.5,5,hypot(B.vx,B.vy))*ss(.3,1.2,R.fl*R.U(B.x)/2)+.55*max(0,B.bob-.06))*(.4+.3*(R.L.dif??-.3))+.55*B.hit*(.6+.2*(R.L.dif??-.5)))*T.shake:0;cam.sh=lerp(cam.sh||0,q,min(1,dt*7));const lo=sdt>.025,k=cam.sh*(lo?.0055:.0085),c=clock*(lo?.45:1);/* at 30 frames a second a fast shake turns to judder, so make it slower and smaller */
-  cam.sp=k*(sin(c*31)+.6*sin(c*47.3+1));cam.yaw+=k*.8*(sin(c*27.1+2)+.6*sin(c*41.7));CY=cos(cam.yaw);SY=sin(cam.yaw)}
+ {const on9=S.mode==='run'&&S.go&&!calmFx,rough=on9?clamp(.62*(W2.f||0)+.50*R.chopF(B.x)*ss(1,3,hypot(W2.u||0,W2.v||0))+.45*max(0,B.bob-.1),0,1.2)*(.45+.22*clamp(R.L.dif??0,0,2.6)):0,q=on9?rough*T.shake:0;cam.sh=lerp(cam.sh||0,q,min(1,dt*2.2));
+  // a knock or a landing rocks the view once and settles, like a boat does
+  cam.kv=(cam.kv||0)+((on9&&B.hit>(cam.kh||0)+.25?.20*B.hit*(.6+.2*(R.L.dif??0))*T.shake*(B.jd||1):0))-((cam.kp||0)*62+(cam.kv||0)*6.2)*min(dt,.033);cam.kh=B.hit;cam.kp=(cam.kp||0)+cam.kv*min(dt,.033);
+  cam.wt=(cam.wt||0)+dt*(3.1+2.0*min(1,cam.sh));const c=cam.wt,k=cam.sh;cam.sp=k*.0125*(sin(c)+.45*sin(c*1.73+1.1))+cam.kp*.55;cam.yaw+=k*.0135*(sin(c*.71+2)+.4*sin(c*1.31+.4))+cam.kp*.6;cam.H+=k*.11*sin(c*.9+1.4);CY=cos(cam.yaw);SY=sin(cam.yaw)}
  const th=(sit?19:me?MC4.t:T.pitch)*PI/180+cam.sp;CS=cos(th);SN=sin(th);FL=H/2/Math.tan((me?T0:T).fov*PI/360);
  {const f=(1+cos(cam.off))/2;V.x0=B.x-6-27*(1-f);V.x1=V.x0+39}
  if(gl){const c=$('gl'),q=c.width/W;gl.viewport(0,0,c.width,c.height);gl.uniform2f(un.res,c.width,c.height);gl.uniform2f(un.org,R.x0-G/2,-YH-G/2);gl.uniform2f(un.dim,R.w*G,GH*G);gl.uniform4f(un.cam,cam.x,cam.wy,cam.H,cam.g);gl.uniform3fv(un.th,TH[R.th].c);gl.uniform1f(un.wall,R.wall);gl.uniform1f(un.sty,sty);gl.uniform1f(un.chop,R.chopF(B.x));gl.uniform1f(un.swl,TH[R.th].sw*min(1,R.fl));const wc=TH[R.th].wall||[0,0,0,0];gl.uniform4f(un.wc,...wc);{const l=R.land;l?gl.uniform4f(un.ld,l.x,l.sd,l.w,l.d):gl.uniform4f(un.ld,0,0,0,0)}{const l=litOf();gl.uniform4f(un.lt,l.s,l.a,l.b,l.k||0);gl.uniform3fv(un.sunT,l.sun);gl.uniform3fv(un.shT,l.sh)}gl.uniform4f(un.lens,FL*q,cam.o,th,0);gl.uniform1f(un.yaw,cam.yaw);gl.uniform1f(un.time,clock%1000);gl.uniform1f(un.U,R.L.Uref||R.L.U);gl.uniform1f(un.fl,R.fl);gl.uniform1f(un.wnd,wnd());{const h=TH[R.th].hz,w9=TH[R.th].wall,k=me&&R.th!=='rio'?(R.wx==='s'||R.wx==='w'?[.60,.74,.80]:R.wx==='e'?[.80,.56,.44]:[.66,.70,.72]):w9?w9.map(v=>v*(R.th==='rio'?1.12:.62)):h.map(v=>v*.8);gl.clearColor(k[0],k[1],k[2],1);gl.clear(gl.COLOR_BUFFER_BIT)}gl.disable(gl.DEPTH_TEST);gl.drawElements(gl.TRIANGLES,6,IDX,0);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);const i0=clamp((B.x-58-R.m0)*R.ms|0,0,R.mn-1),i1=min(R.mn,i0+118*R.ms);gl.drawElements(gl.TRIANGLES,(i1-i0)*R.mi,IDX,(6+i0*R.mi)*(U32?4:2));drawRocks(th,q,c.width,c.height)}
@@ -1413,7 +1415,7 @@ function ghost(o){const c=cos(o.a),s=sin(o.a),m=met(o.x,o.y),d=hypot((o.x-B.x)*m
 /* the crest of a standing wave tumbling back on itself; the wave body is real geometry in the shader */
 function wave(w,i,x){for(let j=0;j<9;j++){const h=hs(j,i+w.x),t=(clock*(1+h*.8)+h*7)%1,Y=w.y+(((j+h)/9)*2-1)*w.w*1.2+w.s*(x-w.x),c=crest(w,i,Y);if(c.h<.6)continue;const X=c.x-.05-t*.45;P(X,Y,rise(X,Y)+.03+.07*sin(PI*t));const r=(.03+.045*h)*sin(PI*t)*Q[2];if(r<.4||hypot(X-B.x,Y-B.y)<1.1)continue;const al=seen(X,rise(X,Y));if(al<=0)continue;g.globalAlpha=.7*al;g.fillStyle='#fffcf0';g.beginPath();g.ellipse(Q[0],Q[1],r*1.4,r*.8,0,0,7);g.fill()}g.globalAlpha=1}
 /* a ledge's pile: churn thrown up along the boil line */
-function hole(o){if(S.mode==='menu')return;if(o.led&&o.first){const l=o.led,c=R.c(l.x),w=R.h(l.x)-.15,near2=l.x-B.x,q=S.mode==='run'&&!l.w&&l.d>=.6?ss(26,14,near2)*ss(-.5,1,near2):0;
+function hole(o){if(S.mode==='menu')return;if(o.led&&o.first){const l=o.led,c=R.c(l.x),w=R.h(l.x)-.15,near2=l.x-B.x,q=S.mode==='run'&&l.d>=.6?ss(26,14,near2)*ss(-.5,1,near2):0;
   if(q>0)for(let i=0;i<9;i++){const y0=lerp(c-w,c+w,i/9+.02),y1=lerp(c-w,c+w,(i+1)/9-.02);g.beginPath();mv(l.x-3.3,y0,.05);ln(l.x-3.3,y1,.05);ln(l.x-1.25,y1,.03);ln(l.x-1.25,y0,.03);g.closePath();g.fillStyle=`rgba(255,201,58,${q*(.22+.10*sin(clock*6))})`;g.fill()}
   if(l.d<3||B.x<l.x-1.2){g.beginPath();for(let i=0;i<=30;i++){const y=lerp(c-w,c+w,i/30);PA(l.x-.2+lipOff(l.x,y),y,lvl(l.x-.35)+rise(l.x-.2,y)+.03);hs(i,l.x)<.28?g.moveTo(Q[0],Q[1]):g.lineTo(Q[0],Q[1])}g.strokeStyle='#eafaf58c';g.lineWidth=max(1,.05*Q[2]);g.stroke()}}const n=o.w*9|0;for(let i=0;i<n;i++){const h=hs(i,o.x),h2=hs(i+50,o.x),t=(clock*(.7+h*.7)+h*9)%1,y=o.y+((i+h2)/n*2-1)*o.w*(o.led?.92:.68),x=o.x+(o.led?lipOff(o.led.x,y):1.25*((y-o.y)/o.w)**2)+1+h2*1.5-t*.7,z=rise(x,y)+.02+.07*sin(PI*t),al=seen(x,z)*ss(46,30,x-B.x);if(al<=0)continue;P(x,y,z);const r=(.05+.10*h*h)*sin(PI*t)*Q[2];g.globalAlpha=.62*al;g.fillStyle=i%3?'#fbfaf0':'#d3e2dc';g.beginPath();g.ellipse(Q[0],Q[1],r*1.7,r*.75,0,0,7);g.fill()}g.globalAlpha=1}
 const HULL=[[1.28,0],[1.05,.14],[.7,.28],[.25,.37],[-.25,.37],[-.75,.29],[-1.05,.15],[-1.2,0],[-1.05,-.15],[-.75,-.29],[-.25,-.37],[.25,-.37],[.7,-.28],[1.05,-.14]];
