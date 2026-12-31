@@ -589,20 +589,29 @@ function build(L){
  r.marks=(L.marks||[]).map(([x,sd,k,len,nm,st])=>({x,sd,k,len,nm,st}));
  r.decks=[];r.finds.forEach((f,i)=>{if(!f.low||f.kind==='condor')return;const R9=/moose|sheep/.test(f.kind)?2.15:/jav|goat|otter/.test(f.kind)?1.75:1.45,art=(i*2+1)%6;r.decks.push({x:f.x,y:f.y,R:R9,zs:1,art,i:950+i,deck:1,sink:(ROCKS[art]?ROCKS[art].v[2]:.45)*R9*1.08+.16-f.z-.03})});for(const m of r.marks)if(m.k==='anvil')r.decks.push({x:m.x,y:r.c(m.x)+m.sd*(r.h(m.x)-.2),R:2.5,zs:2.5,art:2,i:960,deck:1,sink:.3,dark:1});
  r.whirl=(L.whirl||[]).map(([x,n,R,d])=>({x,y:r.c(x)+n*r.h(x),R,d,m:1-r.k(x)*r.c(x)*.85}));r.eddies=r.rocks.filter(k=>k.e);r.pil=r.rocks.filter(k=>k.pl||!k.bank&&!k.sm&&!k.log&&k.R>=1);
+ /* how hard the river piles up against the outside of a bend: sharper bends and faster water, nothing else */
+ r.push=x=>L.pond||L.tut?0:clamp(.11*abs(r.k(x))*r.h(x)*r.U(x)**2-.12,0,1.2);
+ /* boils: water that went down in a drop, a big hole or against a wall comes back up a few metres on and spreads out */
+ r.boil=[];if(!L.pond&&!L.tut&&!L.rope){const put=(x,y,R9)=>{const h=r.h(x),c=r.c(x);if(x>L.len-4)return;y=c+clamp(y-c,-h+R9+.4,h-R9-.4);if(r.rocks.some(k=>hypot(k.x-x,k.y-y)<k.R+R9*.7)||r.boil.some(b=>hypot(b.x-x,b.y-y)<b.R+R9)||r.holes.some(o=>abs(o.x+1-x)<2+R9*.6&&abs(o.y-y)<o.w)||r.ledges.some(l=>abs(l.x-x)<2.5+R9*.5)||r.waves.some(w=>x>w.x-1&&x<w.x+w.L&&abs(y-w.y)<w.w*.8))return;r.boil.push({x,y,R:R9,m:1-r.k(x)*y*.85})};
+  for(const l of r.ledges)if(l.d>=1.2)for(const e of[-1,1])put(l.x+5.2+1.6*HS9(l.x,e)+.35*l.d,l.y+e*r.h(l.x)*(.34+.14*HS9(l.x,e+5)),min(2,.95+.16*l.d));
+  for(const o of r.holes)if(!o.led&&o.w>=2)put(o.x+7+HS9(o.x,3),o.y+(HS9(o.x,1)<.5?-1:1)*o.w*.5,.8+.22*o.w);
+  for(let x=10,b=0;x<L.len-10;x++){const q=r.push(x);if(q>.35&&q>=r.push(x-1)&&q>r.push(x+1)){const sd=r.k(x)>0?-1:1;put(x+6,r.c(x+6)+sd*r.h(x+6)*.50,1+.5*q);put(x+11,r.c(x+11)+sd*r.h(x+11)*.30,.8+.4*q)}}}
  const N=r.w*GH;r.u=new Float32Array(N);r.v=new Float32Array(N);r.f=new Float32Array(N);
  const All=[r.rocks.filter(k=>!k.thru),r.tongues,r.holes,r.waves];
- for(let i=0;i<r.w;i++){const x=r.x0+i*G,rocks=All[0].filter(k=>abs(x-k.x)<31),tongues=All[1].filter(t=>abs(x-t.x)<24),holes=All[2].filter(o=>abs(x-o.x)<9),waves=All[3].filter(w=>x>w.x-4&&x<w.x+w.L+5),diag=r.diag.filter(d=>x>d.x-3&&x<d.x+d.l+4),c=r.c(x),h=r.h(x),dc=r.dc(x),dh=r.dh(x),U=r.U(x),kp=r.k(x);
+ for(let i=0;i<r.w;i++){const x=r.x0+i*G,rocks=All[0].filter(k=>abs(x-k.x)<31),tongues=All[1].filter(t=>abs(x-t.x)<24),holes=All[2].filter(o=>abs(x-o.x)<9),waves=All[3].filter(w=>x>w.x-4&&x<w.x+w.L+5),diag=r.diag.filter(d=>x>d.x-3&&x<d.x+d.l+4),c=r.c(x),h=r.h(x),dc=r.dc(x),dh=r.dh(x),U=r.U(x),kp=r.k(x),pw9=r.push(x);
   for(let j=0;j<GH;j++){const y=-YH+j*G,n=clamp((y-c)/h,-1.3,1.3);
-   let u=U*max(.12,1-.72*n**4)*clamp(1-kp*n*h*.9,.6,1.4),v=u*(dc+n*dh)-U*kp*1.2*max(0,1-n*n),f=.05+.12*ss(.8,1,abs(n));const u0=u;
+   const eo=-n*(kp<0?-1:1);let u=U*max(.12,1-.72*n**4)*clamp(1-kp*n*h*.9,.6,1.4),v=u*(dc+n*dh)-U*kp*h*min(.46,.145*U)*ss(-1.05,-.2,eo)*ss(1.03,.86,eo),f=.05+.12*ss(.8,1,abs(n))+.30*pw9*ss(.72,.95,eo);const u0=u;
    for(const k of rocks){const dx=(x-k.x)*k.m,dy=y-k.y,d2=dx*dx+dy*dy;if(d2>900)continue;
     const q=k.R*k.R/max(d2,k.R*k.R*.8),fade=dx>0?exp(-dx/k.R):1;
     {const e=(dx*dx-dy*dy)/max(d2,.1);u-=u0*q*e*(e>0?.88:k.bank?.26:.36)*fade;v-=u0*q*2*dx*dy/max(d2,.1)*.8*fade}
+    if(k.pl&&dx<-k.R*.6&&dx>-11)v-=U*.24*clamp(dy/1.4,-1,1)*exp(-((dy/(k.R+2.4))**2))*ss(-11,-4.5,dx)*ss(-k.R*.6,-k.R-1.1,dx);/* the river runs in under it */
     if(dx<0&&d2<(k.R+.7)**2)f+=.55*ss(k.R+.7,k.R,Math.sqrt(d2));}
    for(const k of rocks){const z=wake(k,x,y);if(z.m>0){const rel=z.n,L1=z.l,U1=U*(k.R<1.2?.7:1);
      const ue=U1*lerp(.10-.10*cos(PI*min(abs(rel),1)*.8),.62,ss(.18,.85,L1)),ve=.14*U1*sin(PI*clamp(rel,-1,1))*cos(PI*L1);/* nearly slack: it slows the boat without holding it, and lets go gradually */
      u=lerp(u,ue,z.m*.88);v=lerp(v,ve+u*k.s,z.m*.88);f=lerp(f,.05,z.m);}
     if(z.edge>0)f+=z.edge*.75;}
    for(const k of r.whirl){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy);if(d>k.R*2.4||d<.05)continue;const e=d/k.R,a=e*exp(1-e)*ss(2.4,1.5,e),V=.52*U*a;u=u*(1-.28*ss(1.4,.2,e))-dy/d*V*k.d;v=v+dx/d*V*k.d-dy/d*.10*U*a;f+=.30*ss(.45,1,e)*ss(1.6,1.1,e)}
+   for(const k of r.boil){const dx=(x-k.x)*k.m,dy=y-k.y,d=hypot(dx,dy);if(d>k.R*2||d<.05)continue;const e=d/k.R,a=e*exp(1-e)*ss(2,1.3,e);u=u*(1-.22*ss(1.2,.2,e))+dx/d*.20*U*a;v+=dy/d*.26*U*a;f+=.22*ss(.7,1.05,e)*ss(1.5,1.1,e)}
    for(const t of tongues){const q=vee(t,x,y);if(q.m>0&&u>0){v-=.13*U*q.n*q.m;u*=1+.42*q.m;f*=1-.9*q.m}}
    for(const o of holes){const dx=x-o.x,a=ss(o.w+.4,o.w-.4,abs(y-o.y));if(!a)continue;
     if(dx<0&&dx>-3)u*=1+.45*a*(1+dx/3);
@@ -650,7 +659,7 @@ function crest(w,i,y){const s=w.x,cx=w.x+1+i*2.1*w.sp+(hs(s,i)-.5)*1.3,wd=w.w*(.
 /* a drop's edge is ragged, not ruled */
 const lipOff=(x0,y)=>.34*sin(y*.85+x0)+.16*sin(y*2.1+x0*1.7)+.07*sin(y*4.9+x0*.6);
 function relief(r){const N=r.w*GH;r.z=new Float32Array(N);r.fx=new Float32Array(N);r.sh=new Float32Array(N);r.sl=new Float32Array(N);
- for(let i=0;i<r.w;i++){const x=r.x0+i*G,am=r.ampF(x),chop=r.chopF(x),rocks=r.rocks.filter(k=>k.sm?x>k.x-3&&x<k.x+k.len+2:abs(x-k.x)<24),pil=r.pil.filter(k=>abs(x-k.x)<9),tongues=r.tongues.filter(t=>abs(x-t.x)<24),holes=r.holes.filter(o=>abs(x-o.x)<14),waves=r.waves.filter(w=>x>w.x-3&&x<w.x+w.L+5),diag=r.diag.filter(d=>x>d.x-4&&x<d.x+d.l+5);for(let j=0;j<GH;j++){const y=-YH+j*G;let z=0,f=0,sh=0,sl=0;for(const t of tongues){const q=vee(t,x,y);sl=max(sl,q.m*ss(-1.2,t.l*.4,x-t.x));z+=.05*q.e-.05*q.m;f+=q.e*(.36+.26*sin(x*2.9+y))}
+ for(let i=0;i<r.w;i++){const x=r.x0+i*G,pw9=r.push(x),am=r.ampF(x),chop=r.chopF(x),rocks=r.rocks.filter(k=>k.sm?x>k.x-3&&x<k.x+k.len+2:abs(x-k.x)<24),pil=r.pil.filter(k=>abs(x-k.x)<9),tongues=r.tongues.filter(t=>abs(x-t.x)<24),holes=r.holes.filter(o=>abs(x-o.x)<14),waves=r.waves.filter(w=>x>w.x-3&&x<w.x+w.L+5),diag=r.diag.filter(d=>x>d.x-4&&x<d.x+d.l+5);for(let j=0;j<GH;j++){const y=-YH+j*G;let z=0,f=0,sh=0,sl=0;for(const t of tongues){const q=vee(t,x,y);sl=max(sl,q.m*ss(-1.2,t.l*.4,x-t.x));z+=.05*q.e-.05*q.m;f+=q.e*(.36+.26*sin(x*2.9+y))}
   for(const w of waves){const dx=x-w.x;if(dx<-2||dx>w.L+3)continue;const sd=abs(y-w.y-w.s*dx)/w.w,env=ss(-1.8,1.2,dx)*ss(w.L+2.8,w.L-1.5,dx)*ss(1.45,.55,sd);
    if(env>0){const ch=sin(x*2.3+y*1.1+w.x)*sin(y*1.9-x*.8)+.55*sin(x*3.9-y*2.7+w.x);z+=.12*am*1.4*env*ch;f+=.30*env*ss(.55,1.1,ch)}
    for(let i=0;i<w.k;i++){const c=crest(w,i,y);if(!c.h)continue;const d=(x-c.x)/w.sp;if(abs(d)>2.4)continue;z+=.72*am*c.h*(exp(-((d/(d<0?.42:.62))**2))-.40*exp(-(((d+1)/.6)**2)));f+=ss(.34,.88,c.h)*exp(-(((d+.10)/.30)**2))*(.75+.35*sin(y*5.3+i*3));f+=ss(.6,1,c.h)*.22*ss(0,.4,d)*ss(1.5,.5,d)}}
@@ -667,6 +676,10 @@ function relief(r){const N=r.w*GH;r.z=new Float32Array(N);r.fx=new Float32Array(
   if(chop){const e=abs(y-r.c(x))/r.h(x);if(e<1){let ed=0;for(const k of rocks){if(abs(x-k.x)<14)ed=max(ed,wake(k,x,y).m)}
    const wx=x+.55*sin(y*1.25+x*.31)+.30*sin(y*2.7-x*.5+1.7),pt=ss(-.55,.75,sin(x*.37+y*.55+1.3*sin(y*.4+x*.13))+.45*sin(x*.83-y*.9)),c1=sin(wx*2.75),c2=sin(wx*4.3+y*.8+2),h2=(c1>0?c1**1.6:c1*.65)*.72+c2*.28,g=chop*(1-ed*.9)*ss(1,.72,e)*(1-sl*.75)*(.35+.65*pt);
    z+=.165*g*h2;f+=g*ss(.62-.30*chop,1.02-.22*chop,h2*(.6+.4*pt))*(.20+.75*chop)}}
+  const id9=j*r.w+i,cy=r.c(x),hy=r.h(x);
+  if(pw9>0){const sd=r.k(x)>0?-1:1,b=hy-(y-cy)*sd;if(b>-.6&&b<3.2){const br=.72+.28*sin(x*1.15+.8*sin(x*.43))+.14*sin(x*2.9);z+=.50*pw9*br*exp(-(((b-.45)/.62)**2))-.12*pw9*exp(-(((b-1.9)/.6)**2));f+=pw9*(.62*ss(.95,.25,b+.22*sin(x*2.3)+.12*sin(x*5.1))*br+.34*exp(-(((b-1.55-.25*sin(x*.9))/.20)**2))*ss(.1,.8,sin(x*1.7+y*2)+.4*sin(x*4.1)));sh=max(sh,.45*pw9*ss(.35,-.1,b))}}
+  for(const k of r.boil){if(abs(x-k.x)>k.R*2)continue;const e=hypot((x-k.x)*k.m,y-k.y)/k.R/(1+.12*sin(3*Math.atan2(y-k.y,x-k.x)+k.x));if(e<1.8){z+=.24*k.R**.5*ss(1.1,.1,e)-.09*exp(-(((e-1.22)/.2)**2));f*=1-.85*ss(1,.7,e);{const A9=Math.atan2(y-k.y,x-k.x);f+=exp(-(((e-1.08-.10*sin(A9*2+k.x))/.17)**2))*ss(-.25,.75,.55*cos(A9)+.8*sin(A9*3+k.x*2)+.45*sin(x*5.3+y*4.1))*.95}sl=max(sl,.38*ss(.95,.55,e))}}
+  if(i>1&&i<r.w-2&&j>2&&j<GH-3&&abs(y-cy)<hy-.4){const U9=r.U(x),u9=r.u[id9],s9=abs(r.u[id9+2*r.w]-r.u[id9-2*r.w])/(4*G*U9),q9=(1-min(1,r.f[id9]*1.6));sl=max(sl,.60*ss(1.10,1.32,u9/U9)*ss(.30,.12,r.f[id9])*ss(.3,.05,f));f+=.50*ss(.16,.42,s9)*q9*ss(-.1,.9,sin(x*1.9+1.3*sin(y*2.2+x*.4))+.5*sin(x*4.7-y*3));sh=max(sh,.30*ss(.2,.5,s9)*q9)}
   const q=j*r.w+i;r.z[q]=clamp(z,-.48,.98);r.fx[q]=clamp(f,0,1);r.sh[q]=sh;r.sl[q]=sl;if(sl)r.fx[q]*=1-.85*sl*(1-min(1,f))}}}
 function rise(x,y){const a=clamp((x-R.x0)/G,0,R.w-2),b=clamp((y+YH)/G,0,GH-2),i=a|0,j=b|0,s=a-i,t=b-j,p=j*R.w+i,q=p+R.w;return((R.z[p]*(1-s)+R.z[p+1]*s)*(1-t)+(R.z[q]*(1-s)+R.z[q+1]*s)*t)*(1+.14*sin(clock*2.4+x*3))*min(1,R.fl)+swell(x,y)}
 /* the slow rise and fall of a big river. The shader draws the same swell */
@@ -988,6 +1001,7 @@ void main(){
     float fw=ns(p*vec2(1.5,2.6)+vec2(ns(p*1.3+3.),ns(p*1.7+19.))*2.4),fe=fm*1.10+.10*(fi-.5)+.20*(fw-.5)+max(0.,cap+.10)*br9*.95,ew=.05+.004*dist;
     c=mix(c,lo*.45,smoothstep(.40-ew,.40-ew*.4,fe)*.70*(.35+.65*fade));c=mix(c,vec3(.70,.85,.88),AA(.40,fe));{float sf=fi*.45+fw*.35+w1*.20;c=mix(c,vec3(.98,.99,.97)*th[14],AA(.40,fe)*AA(.50-.16*smoothstep(.45,.95,fe),sf));}
    }
+   if(slk>.04){float s1=ns(vec2(p.x*.15-time*.50*s,p.y*2.3+.6*sin(p.x*.3))),s2=ns(vec2(p.x*.34-time*1.1*s,p.y*5.6+9.)),kq=smoothstep(.08,.85,slk)*(1.-smoothstep(.15,.5,fo));vec3 gl=mix(th[0],th[1],.55)*1.12+vec3(0.,.02,.03),gh=gl*1.55+vec3(.09,.14,.15);c=mix(c,gl,kq*.55);c=mix(c,gh,AA(.60,s1*.68+s2*.32)*kq*.60);c=mix(c,gl*.72,AA(.66,1.-s1*.6-s2*.4)*kq*.45);} // smooth fast water: dark glass with long pale streaks
    {float fall=smoothstep(.18,.55,fallv);if(fall>0.&&sty>1.5){// falling water: long strands that fray as they drop, thin and glassy at the lip, white where it lands
     float q1=p.y+.16*ns(vec2(p.y*1.1,lz*.5+time*.7)),fd=smoothstep(34.,12.,dist),t1=ns(vec2(q1*1.7,lz*.28+time*1.1)),t2=ns(vec2(q1*5.3+5.,lz*.55+time*2.1)),t3=ns(vec2(q1*13.+9.,lz*.9+time*3.2)),wv=t1*.46+t2*.34+mix(.5,t3,fd)*.24+.06-.10*slk;
     vec3 gd=mix(th[0],th[1],.4)*1.35+vec3(.02,.05,.06),wt=vec3(.98,.99,.97)*th[14],f9=mix(gd*.92,mix(gd,wt,.34),AA(.36,wv));f9=mix(f9,mix(gd,wt,.62),AA(.45,wv));f9=mix(f9,mix(gd,wt,.84),AA(.53,wv));f9=mix(f9,wt,AA(.61,wv));
@@ -1230,7 +1244,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;if(!(S.rope||R.L.pond
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=103;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
+const VER=104;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;0};
 /* ---------- HAPTICS ----------
@@ -1483,7 +1497,10 @@ function boat(dt){const emp=B.emp&&!B.emp.sit&&B.emp,c=cos(B.a),s=sin(B.a),m=met
  // ride the surface: heave and pitch follow the water under bow and stern
  B.hz=lerp(B.hz??h0,(h0+hb+hs)/3,e6);B.pt=lerp(B.pt||0,clamp((hb-hs)/1.8,-.4,.4)+.09*B.bob*sin(clock*7)-.35*B.sink,e6);
  if(B.fly>0){const t=B.ft;B.hz=B.z0+B.off*exp(-t*5)-4.9*t*t;B.pt=lerp(B.pt,B.bf?-.04:-.30-.05*min(6,B.led.d),min(1,dt*(B.bf?9:5)))}
- {const dR=(B.up?B.fly>0?B.lean*.15:B.lean*.42+.06*B.bob*sin(clock*5)+clamp((lz(B.x-s*.45/m,B.y+c*.45)-lz(B.x+s*.45/m,B.y-c*.45))*.9,-.3,.3):PI*(rollA<0?-1:1))-rollA,q5=dR*min(1,dt*(B.up?(B.rl>0?5:7):5.5)),m5=(B.up&&!(B.rl>0)?14:6.4)*dt;rollA+=clamp(q5,-m5,m5)}const cr=cos(rollA),sr=sin(rollA),bz=B.hz+.05*B.bob*sin(clock*9)-.22*B.sink;
+ if(!emp){/* wn: how close the water is to winning, 0 to 1. The boat heels with it and the paddler throws weight the other way, so a flip shows before it comes */
+  if(abs(B.lean)>.10)B.ts=B.lean>0?1:-1;const lo=ss(.65,.12,B.bal??1),ld=B.load||0,run9=S.mode==='run'&&B.up&&!(B.fly>0);B.wn=lerp(B.wn||0,run9?clamp(.55*ss(.08,.75,ld)+.75*lo*ss(.0,.22,ld),0,1):0,min(1,dt*6));B.wq=lerp(B.wq||0,run9?lo:0,min(1,dt*4))}else B.wn=B.wq=0;
+ const hl9=(B.ts||1)*B.wn*.46+B.wq*.10*sin(clock*6.3)*(.4+.6*sin(clock*2.1));
+ {const dR=(B.up?B.fly>0?B.lean*.15:B.lean*.42+hl9+.06*B.bob*sin(clock*5)+clamp((lz(B.x-s*.45/m,B.y+c*.45)-lz(B.x+s*.45/m,B.y-c*.45))*.9,-.3,.3):PI*(rollA<0?-1:1))-rollA,q5=dR*min(1,dt*(B.up?(B.rl>0?5:7):5.5)),m5=(B.up&&!(B.rl>0)?14:6.4)*dt;rollA+=clamp(q5,-m5,m5)}const cr=cos(rollA),sr=sin(rollA),bz=B.hz+.05*B.bob*sin(clock*9)-.22*B.sink;
  const loc=(l,a,z)=>{const q=z-.12,A=a*cr+q*sr,Z=.12+q*cr-a*sr;return[B.x+(c*l-s*A)/m,B.y+s*l+c*A,Z+bz+B.pt*l]},w=(l,a,z)=>{const p=loc(l,a,z);return PA(p[0],p[1],p[2])};
  const L=(l,a,z)=>{w(l,a,z);g.lineTo(Q[0],Q[1])};
  // light and view in camera space
@@ -1525,13 +1542,13 @@ function boat(dt){const emp=B.emp&&!B.emp.sit&&B.emp,c=cos(B.a),s=sin(B.a),m=met
  const ai=inp.findIndex(p=>p.st&&(p.st!=='back'||p.pull>0)),ap=inp[ai],sd=ap?(ai?1:-1):0;const pg=ap&&ap.st==='pull'?min(1,ap.t/T.stroke):0,arc=sin(PI*pg),wide=ap&&ap.sw?.42:.14;let l=0;if(ap)l=ap.st==='rud'?-.80:ap.st==='back'?-.45+1.35*clamp(ap.ph/.65,0,1):.80-1.24*min(1,ap.t/T.stroke);
  const wz=a=>.12+(a*sr-.12)/max(.45,cr),wl=(l,A,Z)=>[l,A*cr-(Z-.12)*sr,.12+A*sr+(Z-.12)*cr],dip=ap?ap.st==='pull'?.15*ss(0,.13,pg)*(1-ss(.84,.97,pg)):.11:0,jt=B.hit*(S.go?1:0),air=B.fly>0?1:0;
  // no blade in and the water tipping the boat: a low brace, blade flat on the side it is falling to
- const bs=!sd&&B.up&&(B.load>.20||abs(B.lean)>.42)?(B.lean>0?1:-1):0,rl=B.rl=max(0,(B.rl||0)-dt/.95),rs=B.rs||1;
+ const bs=!sd&&B.up&&(B.load>.20||abs(B.lean)>.42||B.wn>.30)?(abs(B.lean)>.10?B.lean>0?1:-1:B.ts||1):0,rl=B.rl=max(0,(B.rl||0)-dt/.95),rs=B.rs||1;
  B.slump=max(0,(B.slump||0)-dt);const cheer=B.cheer&&S.mode==='end',dn=ss(0,.5,B.slump)*(sd?.45:1)*(emp?0:1),pump=.10*sin(clock*6.5);
  const goal=cheer?[[.10,-.97,1.16+pump*.7+.07*sin(clock*3)],[.10,.97,1.16+pump*.7-.07*sin(clock*3)]]:rl>.05?[0,1].map(i=>(i?1:-1)===rs?wl(lerp(1.0,-.40,ss(0,.85,1-rl)),rs*(.80+.42*sin(PI*min(1,(1-rl)*1.2))),.05):(p=>[0,1,2].map(j=>lerp(p[j],[.42,-rs*.62,.70][j],ss(.15,.85,1-rl))))(wl(-.85,rs*.60,.16))):sd?[0,1].map(i=>(i?1:-1)===sd?[l,sd*(ap.st==='rud'?.66:.70+wide*arc),wz(sd*(ap.st==='rud'?.6:.70+wide*arc))+.05-dip+(pg>.86?(pg-.86)*2.6:0)]:[.60-l*(ap.st==='rud'?.72:.34),-sd*(.93-.08*arc),ap.st==='rud'?1.10:1.27+.08*arc]):bs?[0,1].map(i=>(i?1:-1)===bs?[.08,bs*1.02,wz(bs*1.02)+.05+.02*sin(clock*11)]:[.62,-bs*.80,wz(bs*1.10)+.52]):[[.36+.14*air-.08*jt,-1.0,.62-.20*dn+.06*air+.05*sin(clock*1.9)-.12*jt],[.36+.14*air-.08*jt,1.0,.62-.20*dn+.06*air-.05*sin(clock*1.9)+.05*jt]],e=min(1,dt*(sd?19:bs?13:10));if(!emp)pad.forEach((p,i)=>p.forEach((_,j)=>{const v=lerp(p[j],goal[i][j],e);p[j]=Number.isFinite(v)?v:[.3,i?1:-1,.75][j]}));
  // a shaft is stiff: the free end gives way so the paddle never grows or shrinks
  if(!emp){const k=sd?(sd>0?1:0):bs?(bs>0?1:0):rl>.05?(rs>0?1:0):-1,d=[0,1,2].map(j=>pad[1][j]-pad[0][j]),q=1.98/(hypot(...d)||1);if(k<0)for(let j=0;j<3;j++){const o=(pad[0][j]+pad[1][j])/2;pad[0][j]=o-d[j]*q/2;pad[1][j]=o+d[j]*q/2}else for(let j=0;j<3;j++)pad[1-k][j]=pad[k][j]+(k?-1:1)*d[j]*q}
  // the trunk does the work: reach forward to the catch, unwind through the pull, and let the hips swing under a steady head
- {const q=min(1,dt*11);B.rc=lerp(B.rc||0,ap?(ap.st==='back'?-.6:ap.st==='rud'?-.35:1-1.7*pg):rl>.05?lerp(-1.1,.8,rl):.1+(cheer?-1.1:1.5*dn)+.7*air+.06*sin(clock*1.9),q);B.jk=lerp(B.jk||0,jt,min(1,dt*(jt>(B.jk||0)?30:7)));B.tq=lerp(B.tq||0,clamp(Math.atan2(pad[1][0]-pad[0][0],max(.4,pad[1][1]-pad[0][1])),-.8,.8)*-.78,min(1,dt*14));if(!emp)B.sb=lerp(B.sb||0,rl>.05?rs*clamp(1.45*ss(.12,.62,rl)-abs(rollA),-.12,1.1):clamp(-rollA*(bs?.75:.85),-.5,.5)+(sd?sd*(.10+.16*arc):0)+(B.jd||0)*.42*jt+(B.up?0:.5*(rollA<0?-1:1)),min(1,dt*(jt>.3?18:9)))}
+ {const q=min(1,dt*11);B.rc=lerp(B.rc||0,ap?(ap.st==='back'?-.6:ap.st==='rud'?-.35:1-1.7*pg):rl>.05?lerp(-1.1,.8,rl):.1+(cheer?-1.1:1.5*dn)+.7*air+(S.mode==='run'?.75*ss(.35,1,B.bob)+.35*(B.wn||0):0)+.06*sin(clock*1.9),q);B.jk=lerp(B.jk||0,jt,min(1,dt*(jt>(B.jk||0)?30:7)));B.tq=lerp(B.tq||0,clamp(Math.atan2(pad[1][0]-pad[0][0],max(.4,pad[1][1]-pad[0][1])),-.8,.8)*-.78,min(1,dt*14));if(!emp)B.sb=lerp(B.sb||0,rl>.05?rs*clamp(1.45*ss(.12,.62,rl)-abs(rollA),-.12,1.1):clamp(-rollA*(bs?.75:.85),-.5,.5)-(B.ts||1)*(B.wn||0)*.34+(sd?sd*(.10+.16*arc):0)+(B.jd||0)*.42*jt+(B.up?0:.5*(rollA<0?-1:1)),min(1,dt*(jt>.3?18:9)))}
  const mid=f=>[0,1,2].map(j=>lerp(pad[0][j],pad[1][j],f)),pt=v=>{w(v[0],v[1],v[2]);g.lineTo(Q[0],Q[1])},tw=B.tq,ct=cos(tw),st=sin(tw),bl=B.sb,fw=.05;
  // the paddler: solid shapes with a cel-shaded surface and an ink edge around each
  const ol=S.mode==='menu'?inkW()*.4:clamp(.026*Q[2],1,2.4),INK='#14181b',face=(q,f)=>{g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=g.strokeStyle=f;g.lineWidth=.7;g.fill();g.stroke()};
@@ -2932,7 +2949,7 @@ function audio(){if(A){A.c.resume?.();return}try{const c=new(window.AudioContext
  const lay=(buf,type,fr,q,pan9)=>{const s=c.createBufferSource(),f=c.createBiquadFilter(),v=c.createGain();s.buffer=buf;s.loop=true;s.loopEnd=4-6000/c.sampleRate;f.type=type;f.frequency.value=fr;f.Q.value=q;v.gain.value=0;s.connect(f);f.connect(v);const pn=pan9&&c.createStereoPanner?c.createStereoPanner():null;if(pn){v.connect(pn);pn.connect(o)}else v.connect(o);s.start(0,random()*3);return{f,v,pn}};
  /* knocks, strokes and birds go through fx, which sends some of itself around an echo as long as the walls are high */
  const fx=c.createGain(),wet=c.createGain(),room=c.createGain(),cv9=c.createConvolver();fx.connect(o);fx.connect(wet);wet.gain.value=0;room.gain.value=0;wet.connect(cv9);room.connect(cv9);cv9.connect(o);
- A={c,o,b,b2,fx,wet,room,cv9,air:lay(b2,'highpass',1700,.3,1),deep:lay(b,'lowpass',210,.8),rain:lay(b2,'highpass',3600,.4),wind:lay(b,'bandpass',430,.8),wash:lay(b,'lowpass',420,.5),roar:lay(b,'lowpass',700,.6),hiss:lay(b2,'bandpass',3200,.5),hol:lay(b,'lowpass',170,1.1,1),gur:lay(b,'bandpass',450,1.0,1),wav:lay(b2,'bandpass',800,.35,1),drp:lay(b2,'lowpass',900,.4,1),bird:4};A.roar.v.connect(room);A.wash.v.connect(room)}catch(e){}}
+ A={c,o,b,b2,fx,wet,room,cv9,air:lay(b2,'highpass',1700,.3,1),deep:lay(b,'lowpass',210,.8,1),rain:lay(b2,'highpass',3600,.4),wind:lay(b,'bandpass',430,.8),wash:lay(b,'lowpass',420,.5),roar:lay(b,'lowpass',700,.6),hiss:lay(b2,'bandpass',3200,.5),hol:lay(b,'lowpass',170,1.1,1),gur:lay(b,'bandpass',450,1.0,1),wav:lay(b2,'bandpass',800,.35,1),drp:lay(b2,'lowpass',900,.4,1),bird:4};A.roar.v.connect(room);A.wash.v.connect(room)}catch(e){}}
 /* how each river's valley sounds: when the first answer comes, how long the tail lasts in seconds, how dull it is (0 bright to 1), how loud it is, and how open the air is */
 const VAL={rio:[.09,1.0,.72,.30,0],colo:[.16,1.5,.78,.28,.15],white:[.035,.60,.66,.30,0],lws:[.04,.70,.80,.28,0],six:[.05,.80,.74,.26,.1],nwc:[.02,.35,.62,.14,.4],ark:[.08,.80,.78,.14,.45],gau:[.14,1.0,.82,.12,.4],nanta:[.05,.60,.84,.08,.35],merc:[.13,1.1,.80,.08,.7],als:[.28,1.6,.86,.09,1],wolf:[.1,.4,.8,0,.9]},VAL0=[.1,.4,.8,0,.8];
 /* the tail itself: noise that swells in after the first answer, dies away, and loses its high notes as it goes */
@@ -2941,18 +2958,22 @@ function valley(quiet,k,set){const v=VAL[R.th]||VAL0;if(A.val!==v){A.val=v;if(v[
  /* the closer the walls stand, the louder they answer */
  const tg=clamp(7/max(3,R.h(B.x)),.7,1.4);set(A.wet.gain,quiet?0:min(.42,v[3]*tg));set(A.room.gain,0);set(A.air.v.gain,k*v[4]*.034*(.75+.25*sin(clock*.23)));if(A.air.pn)set(A.air.pn.pan,.55*sin(clock*.11))}
 /* what is coming, by ear: the nearest hole, wave train and drop, heard from about 25 metres up and from the side they are on */
-function hear(dt,k){const Z={hol:[0,0],wav:[0,0],drp:[0,0]},put=(n,d,g9,y)=>{const v=g9*(d>0?1/(1+(d/(n==='hol'?11:15))**2):exp(d/(n==='drp'?3:2)));if(d<42&&v>Z[n][0])Z[n]=[v,clamp((y-B.y)/(3+max(0,d)*.35),-1,1)*.8]};
- for(const o of R.holes)if(!o.led)put('hol',o.x-B.x,min(1,.45+.2*o.w),o.y);for(const w of R.waves){const d=w.x-B.x;put('wav',d<0&&B.x<w.x+w.L?0:d<0?w.x+w.L-B.x:d,.45+.5*min(1.2,R.ampF(w.x)),w.y)}for(const l of R.ledges)if(l.d>=.5)put('drp',l.x-B.x,min(1,.40+.24*l.d),R.c(l.x));
- const fl=min(1,R.fl??1)*k,mv9=(a,v,q)=>{a.value+=((v-a.value)*min(1,dt*q))||0},gu=max(0,sin(clock*4.4+1.6*sin(clock*1.3)))**2,su=.5+.28*sin(clock*2.9+1.4*sin(clock*1.1))+.22*sin(clock*4.7+2*sin(clock*.7)),[h,hp]=Z.hol,[w,wp]=Z.wav,[d,dp]=Z.drp;
- mv9(A.hol.v.gain,fl*h*(.30+.75*gu),13);mv9(A.hol.f.frequency,185+55*gu,9);mv9(A.gur.v.gain,fl*h*h*(.14+.34*gu),10);mv9(A.gur.f.frequency,430+90*gu,8);
- mv9(A.wav.v.gain,fl*w*(.12+.17*su),7);mv9(A.wav.f.frequency,760+130*su,5);mv9(A.drp.v.gain,fl*d**1.5*.80,5);mv9(A.drp.f.frequency,500+2600*d*d,5);
+function hear(dt,k){const Z={hol:[0,0],wav:[0,0],drp:[0,0]},put=(n,d,g9,y,sz=1)=>{const v=g9*(d>0?1/(1+(d/(n==='hol'?11:15))**2):exp(d/(n==='drp'?3:2)));if(d<42&&v>Z[n][0])Z[n]=[v,clamp((y-B.y)/(3+max(0,d)*.35),-1,1)*.8,sz,d]};
+ for(const o of R.holes)if(!o.led)put('hol',o.x-B.x,min(1,.45+.2*o.w),o.y,o.w);for(const w of R.waves){const d=w.x-B.x;put('wav',d<0&&B.x<w.x+w.L?0:d<0?w.x+w.L-B.x:d,.45+.5*min(1.2,R.ampF(w.x)),w.y,w.sp*(.5+R.ampF(w.x)))}for(const l of R.ledges)if(l.d>=.5)put('drp',l.x-B.x,min(1,.40+.24*l.d),R.c(l.x),l.d);
+ const fl=min(1,R.fl??1)*k,mv9=(a,v,q)=>{a.value+=((v-a.value)*min(1,dt*q))||0},gu=max(0,sin(clock*4.4+1.6*sin(clock*1.3)))**2,zh=Z.hol[2]||2,zw=Z.wav[2]||1,wt9=A.wt=(A.wt||0)+dt*2.9/clamp(zw,.8,1.9),su=.5+.28*sin(wt9+1.4*sin(clock*1.1))+.22*sin(clock*4.7+2*sin(clock*.7)),[h,hp]=Z.hol,[w,wp]=Z.wav,[d,dp]=Z.drp;
+ mv9(A.hol.v.gain,fl*h*(.30+.75*gu),13);mv9(A.hol.f.frequency,clamp(245-30*zh,125,215)+55*gu,9);mv9(A.gur.v.gain,fl*h*h*(.14+.34*gu),10);mv9(A.gur.f.frequency,430+90*gu,8);
+ mv9(A.wav.v.gain,fl*w*(.12+.17*su),7);mv9(A.wav.f.frequency,clamp(1010-230*zw,560,860)+130*su,5);mv9(A.drp.v.gain,fl*d**1.5*.80,5);mv9(A.drp.f.frequency,(500+2600*d*d)*(Z.drp[3]>2.5?.55:1)*clamp(1.12-.06*(Z.drp[2]||1),.6,1.1),5)/* above the lip the hiss is hidden behind it */;
  for(const[n,p]of[['hol',hp],['gur',hp],['wav',wp],['drp',dp]])if(A[n].pn)mv9(A[n].pn.pan,p,5);return max(h,w,d)}
 /* how loud the river is along its length: every drop, hole and wave, heard from further upstream than downstream */
 function roarMap(r){const n=r.len+30|0,E=new Float32Array(n),put=(x,v)=>{x=x|0;if(x>=0&&x<n)E[x]=max(E[x],v)};for(const l of r.ledges)put(l.x+1,.55+.28*l.d);for(const o of r.holes)if(!o.led)put(o.x+1,.32+.13*o.w);for(const w of r.waves)for(let i=0;i<w.L;i+=2)put(w.x+i,.12+.75*r.ampF(w.x));for(const d of r.diag)put(d.x+4,.7);for(const k of r.rocks)if(!k.bank)put(k.x,k.sm?.10:.22);
  const o=new Float32Array(n);for(let i=0;i<n;i++){let m=0;for(let j=max(0,i-24);j<min(n,i+46);j++)if(E[j]){const d=(j-i)/(j>i?13:7);m=max(m,E[j]/(1+d*d))}o[i]=min(1.2,m)}return o}
-function mixWater(dt){const run=S.mode==='run',quiet=S.mode==='pause';flow(B.x,B.y);const m=R.roar||(R.roar=roarMap(R)),i=clamp(B.x|0,0,m.length-1),big=(()=>{let a=0,q=0;for(const l of R.ledges)if(l.d>=2.8){const d=B.x-l.x,s=min(1,.30+l.d*.08);a=max(a,s*(d<0?1/(1+(d/15)**2):exp(-d/5)));if(d>3)q=max(q,s*ss(3,7,d)*ss(32,16,d))}return[a,q]})(),ld=m[i]*(R.fl??1)*(1-.65*big[1]),wx=R.wx,sp=hypot(F.u,F.v),set=(p,v)=>{p.value+=((v-p.value)*min(1,dt*4))||0},k=quiet?0:run?1:.45;
+function mixWater(dt){const run=S.mode==='run',quiet=S.mode==='pause';flow(B.x,B.y);const m=R.roar||(R.roar=roarMap(R)),i=clamp(B.x|0,0,m.length-1),big=(()=>{let a=0,q=0,o=0,n=0,X=0,Y=0;const hr=(x,y,s,rc,d9)=>{const d=B.x-x,v=s*(d<0?1/(1+(d/rc)**2):exp(-d/5));if(v>a){a=v;X=x;Y=y;n=clamp(1+d/(rc*1.4),0,1);o=d9}};
+  /* the taller the drop, the lower its voice and the further it carries; a wide hole and a tall wave train carry too */
+  for(const l of R.ledges){if(l.d>=1)hr(l.x,R.c(l.x),l.d>=2.8?min(1,.30+l.d*.08):.10+.14*l.d,8+3.4*min(10,l.d),l.d);if(l.d>=2.8){const d=B.x-l.x,s=min(1,.30+l.d*.08);if(d>3)q=max(q,s*ss(3,7,d)*ss(32,16,d))}}
+  for(const h of R.holes)if(!h.led&&h.w>=2)hr(h.x,h.y,.09*min(4,h.w)+.05,15,1.4);for(const w of R.waves){const m=R.ampF(w.x);if(m>=.7)hr(max(w.x,min(B.x,w.x+w.L)),w.y,.34*m,17,1)}
+  if(a>.01){const p=at(X,Y,R,A3).slice(),b=at(B.x,B.y,R,A3),t=Math.atan2(p[1]-b[1],p[0]-b[0])-b[2]-B.a;o=[o,n,hypot(p[0]-b[0],p[1]-b[1])<3?0:sin(t)*.7]}else o=[1,0,0];return[a,q,o]})(),ld=m[i]*(R.fl??1)*(1-.65*big[1]),wx=R.wx,sp=hypot(F.u,F.v),set=(p,v)=>{p.value+=((v-p.value)*min(1,dt*4))||0},k=quiet?0:run?1:.45;
  /* a big fall is a rumble you hear long before you see it, and the pool under it is quiet */
- set(A.deep.v.gain,k*1.5*big[0]);valley(quiet,k,set);set(A.rain.v.gain,wx==='r'&&!quiet?.075*(run?min(1.3,.45+.55*rainOf().n)*showr():1):0);set(A.wind.v.gain,wx==='w'&&!quiet?.30*(.55+.45*sin(clock*.7)*sin(clock*.31+1)):0);
+ set(A.deep.v.gain,k*1.5*big[0]);{const[d9,n9,p9]=big[2];set(A.deep.f.frequency,clamp(330-14*d9,190,330)*(.78+.75*n9*n9));if(A.deep.pn)set(A.deep.pn.pan,p9)}/* far off only the lowest notes arrive; the rest open up as it nears */valley(quiet,k,set);set(A.rain.v.gain,wx==='r'&&!quiet?.075*(run?min(1.3,.45+.55*rainOf().n)*showr():1):0);set(A.wind.v.gain,wx==='w'&&!quiet?.30*(.55+.45*sin(clock*.7)*sin(clock*.31+1)):0);
  set(A.wash.v.gain,k*(.20+.05*sp));set(A.wash.f.frequency,320+90*sp);const nr9=hear(dt,run?k:0);set(A.roar.v.gain,k*(.06+.85*ld*ld+.12*ld)*(1-.45*min(1,nr9)));set(A.roar.f.frequency,320+900*ld);set(A.hiss.v.gain,k*(.015+.16*F.f*(.4+ld)+(B.hit>.4?.05:0)));
  if(!quiet&&(A.bird-=dt)<=0){A.bird=4+random()*7;if(ld<.34&&!mute)song(R.th)}}
 /* one bird for each river, for the quiet water: a plain sketch of its real song, one that sings there in the month it is run */
