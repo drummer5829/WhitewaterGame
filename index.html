@@ -1278,7 +1278,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;if(!(S.rope||R.L.pond
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=106;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
+const VER=107;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;0};
 /* ---------- HAPTICS ----------
@@ -3227,19 +3227,19 @@ const chain=()=>{let n=0;while(n<CIRC.length-1&&won(CIRC[n].fin))n++;return n};l
 const vanSave=()=>{try{localStorage.eddyVan=vanAt}catch(e){}};
 const legQ=i=>{const c=CIRC[i],b=c.pin,a=CIRC[i-1].pin,dx=b[0]-a[0],dy=b[1]-a[1],k=[0,.12,.45,.42,-.12,.20,-.14,-.16,.20,.04,.35,-.16,.14][i];return`Q${(a[0]+b[0])/2-dy*k|0} ${(a[1]+b[1])/2+dx*k|0} ${b}`};
 const MVB="-12 34 1138 912",MLAND=`<g stroke="#14181b" stroke-linejoin="round"><path d="${NAM.O}" fill="#47665c" stroke-width="2.500"/><path d="${NAM.M}${NAM.L}${NAM.A}" fill="#86a35f" stroke-width="5"/><path d="${NAM.S}" fill="none" stroke="#5d7a42" stroke-width="2"/></g>`,pinAt=c=>`left:${((c.pin[0]+12)/11.38).toFixed(2)}%;top:${((c.pin[1]-34)/9.12).toFixed(2)}%`;
-const FLAV=['Welcome to Lajitas, TX. It’s March, and the canyon walls are already warm. The Circuit starts here.',
- 'Welcome to Bryson City, NC. It’s April, and the water is cold. Listen for the train.',
- 'Welcome to Charlotte, NC. It’s April. Pumps run this river, so the water is always on.',
- 'Welcome to Tanchachín, in San Luis Potosí, Mexico. It’s April, the dry season, and the Tampaón runs turquoise.',
- 'Welcome to White Lake, WI. It’s May, and the Wolf runs dark as tea through the woods.',
- 'Welcome to Buena Vista, CO. It’s June, and snowmelt has the Arkansas up.',
- 'Welcome to Husum, WA. It’s June, and springs keep the White Salmon cold and clear.',
- 'Welcome to El Portal, CA. It’s June. The Merced comes straight down from Yosemite.',
- 'Welcome to Marble Canyon, AZ. It’s July. The biggest waves are downstream.',
- 'Welcome to Hope, AK. It’s August, and Sixmile Creek is grey with glacier water.',
- 'Welcome to Haines Junction, YT. It’s August. Watch for ice in the Alsek.',
- 'Welcome to Summersville, WV. It’s October, and the dam is open.',
- 'Welcome to Cook, WA. It’s November, and the rain is back. The Little White is steep, and it’s the last river.'];
+const FLAV=['Welcome to Lajitas, TX. The canyon walls are already warm. Easy water winds through a tall canyon, with a boulder maze at the end. The Circuit starts here.',
+ 'Welcome to Bryson City, NC. The water is cold. It piles up on big smooth rocks, then drops over Nantahala Falls. Listen for the train.',
+ 'Welcome to Charlotte, NC. Pumps run this river, so the water is always on. Concrete channels bring quick turns, big waves and crowds.',
+ 'Welcome to Tanchachín, Mexico. The Tampaón runs turquoise under the jungle. Drops and cross currents squeeze between undercut limestone walls.',
+ 'Welcome to White Lake, WI. The Wolf runs dark as tea through the woods. Boulders and ledges lead down to Big Smokey Falls.',
+ 'Welcome to Buena Vista, CO. Snowmelt has the Arkansas up. Long wave trains run between granite boulders.',
+ 'Welcome to Husum, WA. Springs keep the White Salmon cold and clear. Drops span the whole basalt gorge, so boof them.',
+ 'Welcome to El Portal, CA. The Merced comes straight down from Yosemite. Its snowmelt pushes through tight boulder fields and ledges.',
+ 'Welcome to Marble Canyon, AZ. The biggest waves are downstream. The river is wide and pushy, with diagonals off the canyon walls.',
+ 'Welcome to Hope, AK. Sixmile Creek is grey with glacier water. Ledges come back to back in tight canyons.',
+ 'Welcome to Haines Junction, YT. Watch for ice in the Alsek. Huge, silty water squeezes between glaciers into Turnback Canyon.',
+ 'Welcome to Summersville, WV. The dam is open. The Gauley has a bit of everything: ledges, holes, boulders and big falls.',
+ 'Welcome to Cook, WA. The rain is back. Real waterfalls drop up to 33 feet in a mossy gorge. The Little White is steep, and it’s the last river.'];
 function mapUI(){$('mld').hidden=true;const ch=chain();if(vanAt<0||vanAt>ch){vanAt=ch;vanSave()}$('lvG').hidden=true;const go=vanAt<ch?ch:-1;vanAt=ch;vanSave();
  const path=(a,b)=>{let d='M'+CIRC[a].pin;for(let i=a+1;i<=b;i++)d+=legQ(i);return d};
  $('map').innerHTML=`<svg viewBox="${MVB}" aria-hidden="true">${MLAND}<path d="${path(vanAt,CIRC.length-1)}" fill="none" stroke="#fff3d9" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/><path d="${vanAt?path(0,vanAt):''}" fill="none" stroke="#ffc93a" stroke-width="6" stroke-linecap="round"/></svg>`+
