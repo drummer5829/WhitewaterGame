@@ -614,7 +614,7 @@ function build(L){
    for(const d of diag){const z=slant(d,x,y),a=z.e*ss(1.3,0,abs(z.q));if(!a)continue;const vn=u*d.nx+v*d.ny;u+=(-.55*vn*d.nx+.42*U*d.tx)*a;v+=(-.55*vn*d.ny+.42*U*d.ty)*a;f+=.9*z.e*ss(-.7,.1,z.q)*ss(1.7,.4,z.q)}
    const id=j*r.w+i;r.u[id]=u;r.v[id]=v;r.f[id]=clamp(f,0,1);}}
 
- r.chopF=L.cf||along(L,chopOf);r.ampF=along(L,ampOf);r.chop=r.chopF(0);const tipF=along(L,l=>l.pond||l.tut?.55:(.68+.34*chopOf(l)+.35*max(0,(l.dif||0)-1.8))*(l.tipX||1));r.tipK=tipF;
+ r.chopF=L.cf||along(L,chopOf);r.ampF=along(L,ampOf);r.chop=r.chopF(0);for(const o of r.holes)o.pw=o.led?.6+.25*min(3,o.led.d):0;
  R=r;r.gates=L.gates.map(([x,n,gw=L.w],i)=>{const c=r.c(x),h=r.h(x),lim=h-gw/2-.8;let b=0,bs=1e9;for(let y=c-lim;y<=c+lim;y+=.1){let q=abs(y-c-n*h);
    for(const k of r.rocks){const dx=(x-k.x)*k.m,gap=hypot(dx,y-k.y)-k.R-gw/2-.5;if(gap<0&&dx>-k.R-3)q+=20-gap*9;const z=wake(k,x,y);q+=z.m*5+z.edge*3}
    for(const o of r.holes)if(abs(x-o.x)<4&&abs(y-o.y)<o.w+.8)q+=20;if(q<bs){bs=q;b=y}}return{x,y:b,w:gw,i,st:'',tc:false,t:0}});
@@ -1105,7 +1105,12 @@ function overLedge(l){if(l.d<.6){B.hit=.15;snd('drop',.3);return}const p=inp.fin
  else if(line){B.vx=max(B.vx,3.2)+.4;ev('line');snd('catch');delta('Clean line',0)}
  else if(B.up){ev('plug',t);delta(!sq?'Went over sideways':!p?'No stroke over the ledge':t<BOOF[0]?'Stroke too late':'Stroke too early',1)}}
 function land(){B.fly=0;const c=cos(B.a),n=sin(B.a);const big=max(0,B.led.d-1.4);for(let i=0;i<(B.bf?12:24)+big*14;i++)drop(B.x+c*random()*1.2,B.y+n*random()+(random()-.5)*big,(B.bf?1.7:2.4)+big*.5);for(let i=0;i<(B.bf?2:4)+big*3;i++)puff(B.x+random(),B.y+(random()-.5)*(1.4+big),.2,.4+big*.12,.7+big*.2);
- if(B.bf){B.hit=.2;B.gr=max(B.gr||0,.8);snd('drop',.55)}else{B.vx*=.42;B.vy*=.5;B.sink=1;B.hit=.9;snd('drop',1);if(B.up)B.bal=max(0,B.bal-(.28+.15*min(3,B.led.d)+.05*clamp(B.led.d-3,0,7)+.5*abs(n))*R.tipK(B.x))}}
+ if(B.bf){B.hit=.2;B.gr=max(B.gr||0,.8);snd('drop',.55)}else{B.vx*=.42;B.vy*=.5;B.sink=1;B.hit=.9;snd('drop',1);if(B.up)B.bal=max(0,B.bal-(.18+.28*min(3,B.led.d)+.06*clamp(B.led.d-3,0,7)+.65*abs(n)))}}
+/* How hard the water works to tip a boat at a point, the same rule on every river: the push of the current (it grows with the square of its
+   speed), broken water, and how steeply the surface tilts from one side of the boat to the other */
+function tipAtW(x,y,a){if(R.L.pond||R.L.tut)return .55;flow(x,y);const c=cos(a)*.6,s=sin(a)*.6,v2=F.u*F.u+F.v*F.v;return clamp(.48+.05*v2+.6*F.f+.8*abs(rise(x-s,y+c)-rise(x+s,y-c))/1.2,.45,2.6)}
+/* a hole is as strong as the water pouring into it and as wide as it is; under a ledge, as the drop is high */
+function holeW(o){if(!o.pw){flow(o.x-1.2,o.y);o.pw=clamp(.35+.028*(F.u*F.u+F.v*F.v)+.12*min(4,o.w),.5,2)}return o.pw}
 function step(dt){if(R.floes.length)floeStep(dt);if(S.sw){swimStep(dt);return}
  S.t+=dt;const px0=B.x,py0=B.y;if(!R.L.free&&S.t>=S.gp.length*.1)S.gp.push([+B.x.toFixed(2),+B.y.toFixed(2),+B.a.toFixed(2)]);const c=cos(B.a),s=sin(B.a);
  // blades: pull while the stroke lasts, then a held blade becomes a stern draw
@@ -1130,11 +1135,11 @@ function step(dt){if(R.floes.length)floeStep(dt);if(S.sw){swimStep(dt);return}
  // heading and speed are kept relative to the river, so a bend turns the river under the boat
  {const da=-R.k(B.x)*B.vx*dt/m,q=B.vx;B.a+=da;B.vx=q-B.vy*da*T.carry;B.vy+=q*da*T.carry}
  // balance
- const bp=inp[la>0?1:0],tk=R.tipK(B.x),bz=bp.st==='rud'?.9:bp.st?bp.pull:0,br=(bp.st==='rud'?T.brace*.7:bp.st?lerp(1,T.brace,bp.pull):rud?.8:1)*tk;let drain=max(0,abs(la)-T.tipAt)*T.tipRate*br;
- const hole=!air&&R.holes.find(o=>B.x>o.x-.6&&B.x<o.x+2.2&&abs(B.y-o.y)<o.w);if(hole!==B.ho){B.ho=hole;if(hole&&!hole.led)hap('hole')}B.hh=hole?(B.hh||0)+dt:0;if(hole&&(hole.led?B.hh>1.5:!B.up||B.hh>1.8))B.vx+=(B.up?4:6)*dt;/* no hole keeps a boat for good: upside down, or after a short surf, it flushes out */if(hole)drain+=(.16+1.1*abs(s))*br;
- const wv=R.waves.find(o=>B.x>o.x&&B.x<o.x+o.L&&abs(B.y-o.y)<o.w);if(wv)drain+=.6*max(0,abs(s)-.3)*br;
+ const bp=inp[la>0?1:0],tk=B.tw=air?B.tw||.8:lerp(B.tw||.8,tipAtW(B.x,B.y,B.a),min(1,dt*9)),bg=clamp(.45+R.ampF(B.x),.7,1.35)/* wave height */,bz=bp.st==='rud'?.9:bp.st?bp.pull:0,br=(bp.st==='rud'?T.brace*.7:bp.st?lerp(1,T.brace,bp.pull):rud?.8:1)*tk;let drain=max(0,abs(la)-T.tipAt)*T.tipRate*br;
+ const hole=!air&&R.holes.find(o=>B.x>o.x-.6&&B.x<o.x+2.2&&abs(B.y-o.y)<o.w);if(hole!==B.ho){B.ho=hole;if(hole&&!hole.led)hap('hole')}B.hh=hole?(B.hh||0)+dt:0;if(hole&&(hole.led?B.hh>1.5:!B.up||B.hh>1.8))B.vx+=(B.up?4:6)*dt;/* no hole keeps a boat for good: upside down, or after a short surf, it flushes out */if(hole)drain+=(.16+1.1*abs(s))*br*holeW(hole);
+ const wv=R.waves.find(o=>B.x>o.x&&B.x<o.x+o.L&&abs(B.y-o.y)<o.w);if(wv)drain+=.6*max(0,abs(s)-.3)*br*bg;
  // a diagonal hit square is a splash; hit along its length it tips the boat
- if(!air){const d=R.diag.find(d=>{if(B.x<d.x-2||B.x>d.x+d.l+2)return false;const z=slant(d,B.x,B.y);return z.e>.3&&abs(z.q)<1});if(d!==B.dg){B.dg=d;if(d){hap('hole');ev('diag');snd('stroke');for(let i=0;i<8;i++)drop(B.x+c,B.y+s,2)}}if(d)drain+=1.05*max(0,abs(-s*d.nx+c*d.ny)-.12)*br}
+ if(!air){const d=R.diag.find(d=>{if(B.x<d.x-2||B.x>d.x+d.l+2)return false;const z=slant(d,B.x,B.y);return z.e>.3&&abs(z.q)<1});if(d!==B.dg){B.dg=d;if(d){hap('hole');ev('diag');snd('stroke');for(let i=0;i<8;i++)drop(B.x+c,B.y+s,2)}}if(d)drain+=1.05*max(0,abs(-s*d.nx+c*d.ny)-.12)*br*bg}
  B.load=lerp(B.load,drain,min(1,dt*8));B.slT=max(0,(B.slT||0)-dt);B.lean=lerp(B.lean,B.slT>0?B.slS*.8:clamp(la*.35,-1,1),min(1,dt*6));B.bob=lerp(B.bob,hole?1:wv?.6:W2.f*.5,min(1,dt*5));
  B.gr=max(0,(B.gr||0)-dt);if(B.gr)drain=0;
  if(B.up)B.bal=clamp(B.bal+(drain>.02?(bz>.25&&abs(la)>.35?.42*bz-drain:-drain):B.sh2>0?0:T.recover*(B.in?3:1)/max(.7,tk))*dt,0,1);B.sh2=max(0,(B.sh2||0)-dt);
@@ -1145,7 +1150,7 @@ function step(dt){if(R.floes.length)floeStep(dt);if(S.sw){swimStep(dt);return}
  let pk=null;for(const o of[1.05,.35,-.35,-1.05]){const px=B.x+c*o/m,py=B.y+s*o;
   for(const k of R.solid){if((k.sm||k.log)&&B.ov>0)continue;const dx=(px-k.x)*m,dy=py-k.y,d=hypot(dx,dy),lim=k.R*.97+(k.sm?.20:.27);if(d<lim&&d>0){if(k.thru){strain(dx/d,dy/d,lim-d,px,py,m,k);continue}pk=k;bump(dx/d,dy/d,lim-d,px,py,m,false,k);if(k.sm&&k.R<.42){B.ov=1;snd('slide',.8)}/* a stone the size of a bucket is a scrape, never a pin */if(dx<k.R*.6){const sd=k.bank?(k.y<R.c(k.x)?1:-1):(B.y>k.y?1:-1);B.vy+=sd*max(0,1.8-hypot(B.vx,B.vy))*3*dt}}}
   for(const e of[-1,1]){const lim=R.c(px)+e*(R.h(px)-.3),over=(py-lim)*e;if(over>0){const sl=R.dc(px)+e*R.dh(px),q=hypot(sl,1);bump(sl*e/q,-e/q,over,px,py,m,true)}}}
- if(B.wd>0){B.wd-=dt;B.wp=(B.wp||0)+dt;if(B.up&&!S.rope){const q=inp.some(p=>p.on);B.bal=max(0,B.bal-dt*(q?.27:.55)*R.tipK(B.x));B.gr=max(B.gr||0,.3)}if(random()<dt*26)drop(B.x-.3,B.y+(random()-.5)*2,1.6);if(B.wp>1.5||!B.up){B.ov=2.2;B.wo=2.2;B.wd=0;B.wp=0;snd('wood',.7);ev('over')}}else B.wp=max(0,(B.wp||0)-dt*2);if(B.wo>0){B.wo-=dt;if(B.vx<2.6)B.vx+=5*dt}/* flushed on through */
+ if(B.wd>0){B.wd-=dt;B.wp=(B.wp||0)+dt;if(B.up&&!S.rope){const q=inp.some(p=>p.on);B.bal=max(0,B.bal-dt*(q?.27:.55)*(R.L.pond||R.L.tut?.55:clamp(.3+.3*hypot(W1.u,W1.v),.5,2)));B.gr=max(B.gr||0,.3)}if(random()<dt*26)drop(B.x-.3,B.y+(random()-.5)*2,1.6);if(B.wp>1.5||!B.up){B.ov=2.2;B.wo=2.2;B.wd=0;B.wp=0;snd('wood',.7);ev('over')}}else B.wp=max(0,(B.wp||0)-dt*2);if(B.wo>0){B.wo-=dt;if(B.vx<2.6)B.vx+=5*dt}/* flushed on through */
  // pinned on a rock: after a second the water washes the boat off toward open river
  if(pk)B.pg=.4;else B.pg=max(0,(B.pg||0)-dt);B.pn=B.pg>0&&hypot(B.vx,B.vy)<.8?(B.pn||0)+dt:max(0,(B.pn||0)-dt*2);B.ov=max(0,(B.ov||0)-dt);if(B.pn>.35&&!(B.ov>0)&&R.rocks.some(k=>(k.sm||k.log&&!k.thru)&&abs(k.x-B.x)<2.2&&hypot((k.x-B.x)*m,k.y-B.y)<k.R+1.6)){B.ov=1.4;B.pn=0;snd('slide',1.2);ev('over')}if(B.pn>1)B.vy+=clamp(R.c(B.x)-B.y,-1,1)*5*dt;if(!(B.pg>0)||!(abs(B.x-B.m9)<1.2)){if(!(B.pg>0)){B.l9=(B.l9||0)+dt;if(B.l9>1.2){B.m9=B.x;B.t9=0}}else{B.m9=B.x;B.t9=0;B.l9=0}}else{B.l9=0;B.t9=(B.t9||0)+dt;if(B.t9>3){B.ov=max(B.ov||0,.3);B.vy+=clamp(R.c(B.x)-B.y,-1,1)*9*dt;B.vx+=(B.t9%2<.7?-5:6)*dt}}
  B.hit=max(0,B.hit-dt*3);
@@ -1185,11 +1190,11 @@ const rx=(px-B.x)*m,ry=py-B.y,vx=B.vx-B.w*ry,vy=B.vy+B.w*rx,vn=vx*nx+vy*ny;if(vn
   if(vn<-1&&rkTip<3&&!S.rope&&!R.L.pond&&!S.rkT){S.rkT=1;rkTip++;try{localStorage.eddyRock=rkTip}catch(e){}say('Hold the side nearest a rock as you touch it to slide off',4)}}
  const rn=rx*ny-ry*nx,j=-1.25*vn/(1+rn*rn*2);B.vx+=nx*j;B.vy+=ny*j;B.w+=rn*j*2;
  if(vn<-.7)knock(vn,px,py,nx,ny,rock)}
-function knock(vn,px,py,nx=0,ny=0,rk=null){if(B.up&&!S.rope&&!R.L.pond){const la=abs(ny*cos(B.a)-nx*sin(B.a));const s9=rk&&B.sh2>0;let ls9=(-vn-.5)*(rk?.13+.13*la:.08)*(rk&&rk.sm?lerp(.22,.7,ss(.3,.85,rk.R)):1)*(s9?.35:1)*R.tipK(B.x);if(rk){if(!s9)B.sh3=.6;ls9=min(ls9,B.sh3);B.sh3-=ls9}B.bal=max(0,B.bal-ls9);if(rk)B.sh2=.8}/* one crash never flips a level boat *//* bow, then side, on the same rock is one crash, not two */B.jd=ny*cos(B.a)-nx*sin(B.a)>0?-1:1;if(B.hit<.3){snd('hit',-vn);ev('hit',-vn)}B.hit=1;for(let i=0;i<16;i++)drop(px,py,2.2);for(let i=0;i<3;i++)puff(px,py,.3,.3,.6)}
+function knock(vn,px,py,nx=0,ny=0,rk=null){if(B.up&&!S.rope&&!R.L.pond){const la=abs(ny*cos(B.a)-nx*sin(B.a));const s9=rk&&B.sh2>0;let ls9=(-vn-.5)*(rk?.13+.13*la:.08)*(rk&&rk.sm?lerp(.22,.7,ss(.3,.85,rk.R)):1)*(s9?.35:1)*(R.L.tut?.55:clamp(.6-vn*.2,.6,1.9))/* the harder the crash, the more it tips */;if(rk){if(!s9)B.sh3=.6;ls9=min(ls9,B.sh3);B.sh3-=ls9}B.bal=max(0,B.bal-ls9);if(rk)B.sh2=.8}/* one crash never flips a level boat *//* bow, then side, on the same rock is one crash, not two */B.jd=ny*cos(B.a)-nx*sin(B.a)>0?-1:1;if(B.hit<.3){snd('hit',-vn);ev('hit',-vn)}B.hit=1;for(let i=0;i<16;i++)drop(px,py,2.2);for(let i=0;i<3;i++)puff(px,py,.3,.3,.6)}
 function tapRoll(){if(S.sw){if(S.sw.t>1)S.sw.skip=1;return}if(B.rt<.3)return;if(abs(mark()-.5)<rollW()){B.up=true;B.bal=lerp(.85,.40,B.rh||0);B.gr=1.8;B.drip=2;B.rl=1;B.rs=rollA<0?-1:1;ev('roll',B.miss);$('roll').hidden=true;snd('catch');say('Rolled up!',1.2);for(let i=0;i<24;i++)drop(B.x,B.y,2.6)}
  else{B.miss++;snd('stroke');if(B.miss>2&&!S.rope)swim();else $('rt').textContent=B.miss===1?'Missed. Wait for the blue':'Last breath'}}
-/* how hard it is to roll up here, 0 to 1: the rapid's grade, the foam and speed at the spot, and a hole holding on. An eddy is a rest */
-const rollHard=()=>{if(S.rope||R.L.pond||R.L.tut)return 0;flow(B.x,B.y);const v=hypot(F.u,F.v);let q=.34*clamp((R.L.dif||0)/2.5,0,1)+.18*clamp(R.chopF(B.x),0,1)+.22*clamp(F.f*1.3,0,1)+.12*clamp((v-1.5)/3,0,1)+(B.ho?.22:0);if(B.in||F.f<.12&&v<1.2)q*=.45;return clamp(q*1.25,0,1)},
+/* how hard it is to roll up here, 0 to 1: the push of the water, the foam and speed at the spot, and a hole holding on. An eddy is a rest */
+const rollHard=()=>{if(S.rope||R.L.pond||R.L.tut)return 0;flow(B.x,B.y);const v=hypot(F.u,F.v);let q=.50*clamp((tipAtW(B.x,B.y,B.a)-.6)/1.1,0,1)+.22*clamp(F.f*1.3,0,1)+.12*clamp((v-1.5)/3,0,1)+(B.ho?.22:0);if(B.in||F.f<.12&&v<1.2)q*=.45;return clamp(q*1.25,0,1)},
  rollW=()=>lerp(.175,.088,B.rh||0),mark=()=>.5-.5*cos(B.rt*lerp(1.95,3.9,B.rh||0));
 /* Three missed rolls: the paddler lets go of the boat, swims to the nearer bank and the run ends there. Lessons, the pond and untimed
    exploring put you back in the boat instead. From here B is the swimmer, and S.sw.b is the empty boat drifting off */
@@ -1225,7 +1230,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;if(!(S.rope||R.L.pond
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=102;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
+const VER=103;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;0};
 /* ---------- HAPTICS ----------
@@ -3008,8 +3013,8 @@ const coin=(k,s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 26 26" aria-h
  for(const[T9,e]of[[LN,0],[HT,1]])for(const k in T9){const a=FA[k];if(!a)continue;const v=a.p.filter((_,i)=>(a.g||[])[i]!=='p').flatMap(q=>q[1].map(p=>p[e])).concat(e?a.l.flatMap(q=>q[2].map(p=>p[1])):[]);if(!v.length)continue;a.w0=a.w;a.w=T9[k]/1.12/(max(...v)-min(...v))}
  FLY.osprey[0]=1.65;FLY.king[0]=.54;FLY.dipper[0]=.32}
 /* v99: a harder Circuit. The first river stays as it was; each one after it runs a little faster, with narrower gates, tippier water and quicker medals */
-CIRC.forEach((c,i)=>{if(!i)return;const q=i/11,u=1+.10*q,L9=[...c.runs,c.fin].map(j=>LV[j]);for(const l of L9){l.U*=u;l.w=max(2.55,l.w-.30-.45*q);l.tipX=1.10+.40*q;l.med=[.965-.045*q,.97-.03*q,.98-.02*q].map((k,j)=>Math.round(l.med[j]*k/(1+.6*(u-1))));l.rev=(l.rev||1)+3200}
- {const f9=c.name==='Little White'?1.11:c.name==='Alsek'?1.05:1;if(f9>1)for(const l of L9){l.U*=f9;if(f9>1.1)l.tipX+=.08;l.med=l.med.map(k=>Math.round(k/(1+.6*(f9-1))));l.rev+=1}}
+CIRC.forEach((c,i)=>{if(!i)return;const q=i/11,u=1+.10*q,L9=[...c.runs,c.fin].map(j=>LV[j]);for(const l of L9){l.U*=u;l.w=max(2.55,l.w-.30-.45*q);l.med=[.965-.045*q,.97-.03*q,.98-.02*q].map((k,j)=>Math.round(l.med[j]*k/(1+.6*(u-1))));l.rev=(l.rev||1)+3200}
+ {const f9=c.name==='Little White'?1.11:c.name==='Alsek'?1.05:1;if(f9>1)for(const l of L9){l.U*=f9;l.med=l.med.map(k=>Math.round(k/(1+.6*(f9-1))));l.rev+=1}}
  const J=LV[c.race];if(J){J.med=[0,1,2].map(t=>Math.round(L9.reduce((a,l)=>a+l.med[t],0)+[32,36,44][t]));J.gates=J.segs.flatMap(g=>g.l.gates.map(k=>[k[0]+g.x0,k[1],g.l.w]));J.rev=(J.rev||1)+3200}});dayFresh.call&&(LV[dayI].rev=-1,dayFresh());
 let best={};try{best=JSON.parse(localStorage.eddySlalom||'{}')||{};LV.forEach((l,i)=>{if(best[i]&&(best[i].rv||1)!==(l.rev||1))delete best[i]})}catch(e){}
 /* the logbook: best medal per run (kept even when a course changes), flips, runs finished, and the day a river was finished */
