@@ -106,13 +106,15 @@ p{margin:6px 0 12px}
 #fbk h2{font-size:24px;margin:0 0 4px}#fbk .fq{margin-top:3px;font-size:15px;position:relative;width:388px;margin-left:auto;margin-right:auto}#fbk .fq>span{position:absolute;right:100%;top:50%;transform:translateY(-55%);margin-right:12px;width:auto;white-space:nowrap;font-weight:700}#stage #fbk .fq button{min-width:0;width:124px;min-height:36px;font-size:14px;padding-left:4px;padding-right:4px;white-space:nowrap}#fbk .fq button:after{inset:-3px 0}
 #stage #fbk #fb .fq button.on{line-height:1;border-image:none!important;background:#ffc93a!important;border:2px solid #14181b!important;color:#2a160c!important;text-shadow:none!important;filter:none!important}
 #fbk .row{margin-top:8px}#fbk .row button{min-width:200px;min-height:42px}
-#fbn{flex:1;box-sizing:border-box;height:36px;border:2px solid #0b6f72;border-radius:10px;background:#120803;color:var(--ink);padding:5px 10px;font:500 16px/1.3 "Baloo 2",system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text;touch-action:auto;outline:0}#fbn::placeholder{color:#c9b591;opacity:1}#stage #fbk #fbD{display:none}
+#fbn,#pzn{flex:1;min-width:0;box-sizing:border-box;height:36px;border:2px solid #0b6f72;border-radius:10px;background:#120803;color:var(--ink);padding:5px 10px;font:500 16px/1.3 "Baloo 2",system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text;touch-action:auto;outline:0}#fbn::placeholder,#pzn::placeholder{color:#c9b591;opacity:1}#stage #fbk #fbD{display:none}
 /* while typing, only the box shows, at the top, clear of the keyboard */
 #fbk.ty{align-items:flex-start}#fbk.ty h2,#fbk.ty #fb,#fbk.ty .row,#fbk.ty .fn>span{display:none}#fbk.ty .fn{width:min(640px,100%);margin-top:6px}#fbk.ty>div{width:100%}#fbk.ty #fbn{height:92px;border-color:#19c3c0}#stage #fbk.ty #fbD{display:block;width:96px;min-height:44px;font-size:16px}
 @media (max-height:350px){#fbk .fq{margin-top:3px}#stage #fbk .fq button{min-height:30px}#fbn{height:32px;padding-top:3px}#fbk h2{font-size:19px;margin:0}#fbk .fq{margin-top:1px}#fbk .row{margin-top:4px}#fbk .row button{min-height:38px}}
 #cmo .tr,#camp .tr{border-top:0;min-height:46px;font-size:16px}#cmo .tr:last-child b,#camp .tr:last-child b,#cmo .tr b,#camp .tr b{width:96px;font-size:14px;white-space:nowrap}#cmo p{margin:4px 0 2px;font-size:14px;line-height:1.3}
 #camp{background:none;align-items:center;justify-content:flex-start}#camp>div{margin-left:0;width:290px;padding:10px 14px 14px;border-radius:16px;background:#2a160ce0}#camp>div>b{font-size:20px;font-weight:800}#camp .row{margin-top:8px;gap:10px;display:flex}#camp .row button{flex:1;min-height:44px;margin:0;padding:0 8px 5px}
-#pause .row+.row{margin-top:12px}
+#pause .row+.row{margin-top:12px}#pause .fn{width:min(560px,100%);margin:14px auto 0;gap:10px}#pause #pzn{height:44px;padding-top:9px}#stage #pause #pzS{width:112px;min-height:44px;flex:none;font-size:16px}#pzS:disabled{opacity:.5}#pzm{margin:6px 0 0;min-height:1.3em;font-size:15px}
+#pause.ty{align-items:flex-start}#pause.ty h2,#pause.ty .row,#pause.ty .shs,#pause.ty #pzm{display:none}#pause.ty>div{width:100%}#pause.ty .fn{width:min(640px,100%);margin-top:6px}#pause.ty #pzn{height:92px;border-color:#19c3c0}
+@media (max-height:350px){#pause .row+.row{margin-top:6px}#pause .fn{margin-top:6px}#pzm{margin-top:2px}}
 </style>
 </head>
 <body>
@@ -159,7 +161,7 @@ Or paste code from another copy of the game below to load it.</p><textarea id="m
  <div id="hop" hidden></div>
  <div id="ld" hidden role="status"></div>
  <div id="vv"></div>
- <div class="panel" id="pause" hidden><div><h2>Paused</h2><div class="row"><button class="q" id="bS" aria-label="Sound"></button><button class="q" id="pM">Back</button><button class="q" id="pR">Restart</button><button class="q" id="pN">Next Section</button><button id="pG">Resume Run</button></div><div class="row"><button id="pC">Camera</button></div><button class="shs" hidden></button></div></div>
+ <div class="panel" id="pause" hidden><div><h2>Paused</h2><div class="row"><button class="q" id="bS" aria-label="Sound"></button><button class="q" id="pM">Back</button><button class="q" id="pR">Restart</button><button class="q" id="pN">Next Section</button><button id="pG">Resume Run</button></div><div class="row"><button id="pC">Camera</button></div><button class="shs" hidden></button><div class="fq fn"><textarea id="pzn" maxlength="600" rows="1" placeholder="Feedback? Tap to type" aria-label="Feedback"></textarea><button id="pzS" disabled>Submit</button></div><p id="pzm" role="status"></p></div></div>
  <div class="panel" id="camp" hidden><div><b>Camera</b><div class="cmg"></div><div class="row"><button class="cmR">Reset</button><button id="cmD">Done</button></div></div></div>
  <div class="panel" id="ask" hidden><div><h2>Improve the Game</h2><p>Help improve the game and send us stats from your runs. No personal information is collected. You can change this in Options.</p><div class="row"><button class="q" id="akN">Not Now</button><button id="akY">Turn On</button></div></div></div>
  <div id="shv" hidden><p>Press and hold a picture to save it</p><div></div><button>Done</button></div>
@@ -1212,7 +1214,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;if(!(S.rope||R.L.pond
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=96;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
+const VER=97;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;0};
 /* ---------- HAPTICS ----------
@@ -1265,10 +1267,18 @@ const FB=document.querySelector('meta[name="eddy:firebase"]')?.content||'';let p
 if(FB)try{pc=localStorage.eddyCode||'';if(!/^[a-z0-9]{24}$/.test(pc)){pc=[...crypto.getRandomValues(new Uint8Array(24))].map(v=>'abcdefghjkmnpqrstuvwxyz23456789'[v%31]).join('');localStorage.eddyCode=pc}sent=JSON.parse(localStorage.eddySent||'{}')||{}}catch(e){}
 const fv=v=>typeof v==='boolean'?{booleanValue:v}:typeof v==='number'?(Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v}):{stringValue:String(v??'')};
 const upKey=d=>d.end+d.time+d.feelSpeed+d.feelTurn+(d.feelBalance||'')+(d.feelDifficulty||'')+(d.feelTaps||'')+(d.feelFun||'')+(d.feelNote||''),waiting=()=>Object.keys(kept).filter(k=>sent[k]!==upKey(kept[k]));let upAg=false;
-async function upload(){if(upB)upAg=true;if(!FB||!pc||upB||!ownDb||!recOn)return;upB=true;upAg=false;upErr=false;for(const id of waiting()){const d=kept[id],k=upKey(d);if(rec&&rec.id===id&&d.end==='running')continue;
+async function upload(){if(upB)upAg=true;if(!FB||!pc||upB||!ownDb)return;upB=true;upAg=false;upErr=false;for(const id of waiting()){const d=kept[id];if(!recOn&&d.end!=='note')continue;const k=upKey(d);if(rec&&rec.id===id&&d.end==='running')continue;
   try{const put9=d=>fetch(`https://firestore.googleapis.com/v1/projects/${FB}/databases/(default)/documents/players/${pc}/runs/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:Object.fromEntries(Object.entries(d).map(([a,v])=>[a,fv(v)]))})});let q=await put9(d);if(q.status>=400&&q.status<500&&q.status!==429){const thin=t=>{const a=String(t||'').split(';'),n=Math.ceil(a.length/400);return a.filter((_,i)=>i%n===0).join(';')};q=await put9({...d,track:thin(d.track),strokes:thin(d.strokes),events:thin(d.events)});if(q.status>=400&&q.status<500&&q.status!==429){/* a database that only takes the old fields: keep every answer in one of them */const{feelNote:g,...w}=d;q=await put9(g?{...w,feelFun:w.feelFun+'|'+g}:w);if(q.status>=400&&q.status<500&&q.status!==429){const{feelBalance:a,feelDifficulty:b,feelTaps:c,feelFun:e,...o}=w;q=await put9({...o,feelTurn:[d.feelTurn,a,b,c,e,g].join('|')})}}if(q.status>=400&&q.status<500&&q.status!==429){upErr=true;continue}}if(!q.ok)throw 0;sent[id]=k;for(const i in sent)if(!kept[i])delete sent[i];try{localStorage.eddySent=JSON.stringify(sent)}catch(e){}}catch(e){upErr=true;break}}
  upB=false;if(upAg&&!upErr){upAg=false;setTimeout(upload,50)}if(S.mode==='end'&&rec)$('sv').textContent=waiting().includes(rec.id)?'Run Data Will Be Shared Later':'Run Data Shared'}
 addEventListener('online',()=>upload());
+/* the feedback box on the pause screen */
+{const n=$('pzn'),b=$('pzS'),m=$('pzm'),fit=()=>{b.disabled=!n.value.trim()};let id='',was='';
+ const said=()=>{if(id)m.textContent=sent[id]===upKey(kept[id]||{})?'Thanks. Your feedback was sent.':'Saved. It will be sent when you’re online.'};
+ n.oninput=()=>{fit();m.textContent=''};n.onfocus=()=>$('pause').classList.add('ty');n.onblur=()=>{$('pause').classList.remove('ty');n.scrollTop=0;scrollTo(0,0)};
+ b.addEventListener('pointerdown',e=>e.preventDefault());
+ b.onclick=async()=>{const t=n.value.trim().slice(0,600);if(!t)return;n.blur();if(!db){m.textContent='Feedback can’t be sent from this copy.';return}b.disabled=true;m.textContent='Sending…';
+  const at=new Date().toISOString(),k='note-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),doc={ver:VER,rapid:R.L.name,lv:S.lv,at,end:'note',time:f2(S.t),total:f2(S.t+S.pen),penalty:S.pen,gates:S.n,of:R.gates.length,splits:'',gateAt:'',flips:S.flips,swims:S.swims,x:f2(B.x),feelSpeed:'',feelTurn:'',feelBalance:'',feelDifficulty:'',feelTaps:'',feelFun:'',feelNote:t,screen:W+'x'+H,dpr:devicePixelRatio||1,quality:0,frames:0,fps:0,drawMs:0,capped:false,over22ms:0,over40ms:0,tune:'',setting:'',style:'',pondCurrent:'',tuned:false,strokes:'',track:'',events:''};
+  try{await db.doc('runs/'+k).set(doc);n.value='';fit();if(ownDb&&FB){id=k;const t0=performance.now(),w=()=>{if(sent[k]===upKey(kept[k]||{})||performance.now()-t0>8000||performance.now()-t0>800&&upErr&&!upB){if(id===k)said();return}setTimeout(w,200)};w()}else m.textContent=ownDb?'Saved on this device.':'Thanks. Your feedback was sent.'}catch(e){m.textContent='That didn’t save. Try again.';fit()}}}
 async function sendRuns(){const t=Object.entries(kept).map(([id,data])=>JSON.stringify({id,data})).join('\n'),f=new File([t],'eddy-out-runs.txt',{type:'text/plain'});
  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
@@ -3092,7 +3102,7 @@ async function saveShots(){const nm=(R.L.base||R.L.name).replace(/[^A-Za-z0-9]+/
  try{if(navigator.canShare?.({files:fs})){await navigator.share({files:fs});shots=[];shotUI();return}}catch(e){if(e.name==='AbortError')return}
  const w=$('shv');w.children[1].innerHTML='';for(const f of fs){const m=new Image();m.src=URL.createObjectURL(f);m.alt='Screenshot';w.children[1].append(m)}w.hidden=false}
 $('bC').onclick=shoot;for(const e of document.querySelectorAll('.shs'))e.onclick=saveShots;$('shv').lastElementChild.onclick=()=>{$('shv').hidden=true;for(const m of $('shv').querySelectorAll('img'))URL.revokeObjectURL(m.src);shots=[];shotUI()};
-function pause(p){if(p&&S.mode==='run'){S.mode='pause';$('pause').hidden=false;$('pN').hidden=!R.L.free||exT||!!R.L.ced;$('pR').textContent=R.L.free?'Start Over':R.L.daily?(dl.n<TRIES?'Use Next Try':'No Tries Left'):'Restart';$('pR').disabled=!!R.L.daily&&dl.n>=TRIES;recSave('paused');[0,1].forEach(letgo)}else if(!p&&S.mode==='pause'){S.mode='run';$('pause').hidden=true;audio()}}
+function pause(p){if(p&&S.mode==='run'){S.mode='pause';$('pause').hidden=false;$('pzm').textContent='';$('pN').hidden=!R.L.free||exT||!!R.L.ced;$('pR').textContent=R.L.free?'Start Over':R.L.daily?(dl.n<TRIES?'Use Next Try':'No Tries Left'):'Restart';$('pR').disabled=!!R.L.daily&&dl.n>=TRIES;recSave('paused');[0,1].forEach(letgo)}else if(!p&&S.mode==='pause'){S.mode='run';$('pause').hidden=true;audio()}}
 {const b=$('bL'),f=v=>e=>{if(look!==v)ev('look',v?1:0);look=v;b.classList.toggle('on',v)};b.addEventListener('pointerdown',f(true));for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,f(false))}
 $('bP').onclick=()=>pause(1);$('bT').onclick=()=>tuneOpen(true);$('tC').onclick=()=>{if(tunOpen)tuneOpen(false)};
 $('tR').onclick=()=>{tun={};pondFl=0;saveTun();tuneUI()};$('tA').onclick=()=>{tunAll=!tunAll;saveTun();tuneUI()};
@@ -3128,7 +3138,7 @@ st.addEventListener('pointermove',e=>slide(e));function slide(e){const p=inp.fin
  // push the thumb up to back-paddle; bring it back down to stop
  const i=inp.indexOf(p);if(!p.back){p.y0=max(p.y0,y);if(p.y0-y>(performance.now()-p.at>110?18:34)){p.y0=y;if(p.st==='pull'&&p.t<.2){[lastS,lastT]=p.was;if(rec&&rec.st.at(-1)===p.re){rec.st.pop();p.re=null}}press(i,true)}}else{p.y0=min(p.y0,y);if(y-p.y0>18){p.y0=y;recLift(i);p.back=false;p.st=''}}}
 function up(e){inp.forEach((p,i)=>{if(p.id===e.pointerId){letgo(i);p.id=undefined}})}st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
-for(const n of['touchstart','touchmove','gesturestart','contextmenu','dblclick'])st.addEventListener(n,e=>{if(!e.target.closest?.(n==='contextmenu'||n==='dblclick'?'button':'button,#hpS,#oH,#mvt,#fbn,#shv'))e.preventDefault()},{passive:false});
+for(const n of['touchstart','touchmove','gesturestart','contextmenu','dblclick'])st.addEventListener(n,e=>{if(!e.target.closest?.(n==='contextmenu'||n==='dblclick'?'button':'button,#hpS,#oH,#mvt,#fbn,#pzn,#shv'))e.preventDefault()},{passive:false});
 const K={KeyA:[0,0],ArrowLeft:[0,0],KeyD:[1,0],ArrowRight:[1,0],KeyZ:[0,1],KeyC:[1,1]};
 addEventListener('keydown',e=>{if(e.code==='Escape'){pause(S.mode==='run');return}if(e.repeat||S.mode!=='run')return;if(e.code==='KeyS'){look=true;return}if(!B.up&&(K[e.code]||e.code==='Space')){tapRoll();return}const k=K[e.code];if(k){e.preventDefault();inp[k[0]].key=true;press(k[0],!!k[1])}});
 addEventListener('keyup',e=>{if(e.code==='KeyS')look=false;const k=K[e.code];if(k)letgo(k[0])});addEventListener('blur',()=>inp.forEach((p,i)=>{letgo(i);p.id=undefined}));
