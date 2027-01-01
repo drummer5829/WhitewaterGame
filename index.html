@@ -347,11 +347,11 @@ const NEWR=[
   waves:[[72,0,3.2,5],[168,.1,3,5]],tongues:[[188,.46,2.6,7]],holes:[[200.5,-.40,2.3]],ledges:[[66,1.3],[194,4.2,.46,2.8]],diag:[[98,1,0,9],[198,-1,-.12,9]],
   tips:[[1,'A drop, boulders, then the falls'],[54,'Ledge. Boof it'],[176,'Sweet’s Falls. Follow the smooth water on the right. A hole waits on the left'],[196,'Postage Due rock on the left. Go right']]},
  /* ---- the Rio Grande: warm brown water in a slot between limestone walls ---- */
- {name:'Matadero',th:'rio',wall:6,wd:[7.2,.8,1.1,.9],dif:0,amp:.38,cls:'Class II',U:2.55,len:178,w:3.9,seed:251,mx:.8,med:[45,54,66],
+ {name:'Matadero',th:'rio',wall:6,wd:[7.2,.8,1.1,.9],dif:0,amp:.47,cls:'Class II',U:2.9,len:178,w:3.9,seed:251,mx:.8,med:[45,54,66],
   bends:[[10,40,50],[62,42,-80],[118,40,55]],gates:[[20,.2],[42,-.25],[63,-.3],[84,.2],[105,.25],[126,-.1],[147,-.2],[163,0]],
   rocks:[[31,1,2.6,1],[73,-1,2.6,1],[115,.4,1.5,1],[136,1,2.6,1]],
-  waves:[[50,-.2,3,5],[94,.15,3,5]],tongues:[],holes:[],
-  tips:[[1,'The Rio Grande is slow and brown, between tall walls'],[46,'The current runs into the wall on the bend. Turn early'],[106,'One rock in the middle. Go left']]},
+  waves:[[24,.05,3,4],[50,-.2,3.2,7],[94,.15,3.2,7],[130,0,3,5]],tongues:[],holes:[],
+  tips:[[1,'The Rio Grande runs brown between tall walls'],[46,'The current runs into the wall on the bend. Turn early'],[106,'One rock in the middle. Go left']]},
  {name:'San Carlos',th:'rio',wall:6,wd:[7.0,1.0,1.1,.9],dif:.3,amp:.40,cls:'Class II',U:2.6,len:186,w:3.8,seed:257,mx:.8,med:[45,54,67],
   bends:[[8,40,-55],[60,44,90],[122,40,-55]],gates:[[20,-.2],[41,.2],[62,0],[82,-.4],[99,-.55],[116,-.4],[133,.1],[150,-.1],[169,.1]],
   rocks:[[30,-1,2.6,1],[52,.35,1.5,1],[89,.40,2.2,0,1],[93.5,.42,2.7],[99,.42,2.8],[104.5,.42,2.7],[109,.40,2.1,1],[158,-1,2.6,1]],
@@ -584,10 +584,10 @@ CIRC.splice(3,0,{name:'Tampaón',town:'Tanchachín, SLP',place:'Mexico',runs:[85
    from pool to pool, so how a long drop splits into steps is a guess. Gorilla's 18 feet is the published height. Rapid Transit is past the edge of that survey, so it is from the 2017 one ---- */
 LV[91]={name:'Endless',endl:true,cls:'',med:[1,1,1],rev:1,bends:[],gates:[],rocks:[],tips:[]};/* its place is kept: see ENDI */
 const GRN=[
- {name:'Frankenstein',wood:[[62,-1,.24,'tree'],[193,1,.24,'jam']],th:'grn',wall:2.4,wd:[5.3,1.1,.7,1.1],dif:2.4,amp:.60,cls:'Class V',U:4.0,len:245,w:2.6,seed:601,mx:.6,med:[46, 55, 68],
+ {name:'Frankenstein',wood:[[62,-1,.24,'tree'],[193,1,.24,'jam']],th:'grn',wall:2.4,wd:[5.3,1.1,.7,1.1],dif:2.4,amp:.68,cls:'Class V',U:4.0,len:245,w:2.6,seed:601,mx:.6,med:[46, 55, 68],
   bends:[[6,34,-55],[44,34,70],[96,36,-80],[150,36,60],[194,34,-45]],gates:[[17,-.3],[40,.1],[62,-.15],[84,-.3],[112,.25],[136,0],[158,.3],[176,.3],[197,.1],[216,-.1],[232,0]],
   rocks:[[30,.42,1.4,1],[52,-.42,1.5,1,1],[74,.50,1.4,1,1],[100,-.42,1.5,1],[122,-.30,1.6,1],[146,.40,1.5,1],[167,-.42,1.7,1,1],[206,-.45,1.4,1],[237,.50,1.2,1]],
-  diag:[[26,1,-.05,8]],waves:[[46,0,2.7,4],[140,0,2.6,3]],tongues:[[168,.3,1.7,8]],holes:[[187,-.45,1.4],[220,.46,1.3]],ledges:[[21,.8,-.35,1.5],[92,1.3,-.30,1.3],[106,1.1,.28,1.3],[181,1.2,.30,1.4],[203,1.1,0,1.4],[220,1.0,-.15,1.4]],nar:[[30,48,1,1.4],[170,60,1,1.9]],
+  diag:[[26,1,-.05,8],[160,1,-.05,8],[208,-1,.05,7]],waves:[[46,0,2.7,6],[140,0,2.6,5]],tongues:[[168,.3,1.7,8]],holes:[[96.5,-.05,1.2],[187,-.45,1.7],[220,.46,1.3]],ledges:[[21,.8,-.35,1.5],[92,1.3,-.30,1.3],[106,1.1,.28,1.3],[181,1.2,.30,1.4],[203,1.1,0,1.4],[220,1.0,-.15,1.4]],nar:[[30,48,1,1.4],[170,60,1,1.9]],
   tips:[[1,'The Narrows. Bride of Frankenstein. The water pushes at the left wall'],[70,'Frankenstein. Two drops. The first one left, the second one right'],[114,'A pool. Breathe here'],[152,'Seventeen feet down in eighty yards. Start down the right side']]},
  {name:'Boof or Consequences',wood:[[62,-1,.24,'jam'],[184,1,.22,'tree']],th:'grn',wall:2.5,wd:[5.3,1.1,.6,1.1],dif:2.4,amp:.61,cls:'Class V',U:4.03,len:252,w:2.6,seed:607,mx:.6,med:[52, 62, 77],
   bends:[[6,34,55],[46,36,-75],[100,34,45],[150,36,-60],[200,34,55]],gates:[[18,.2],[38,.35],[58,.3],[78,.1],[100,-.05],[122,-.3],[143,-.15],[163,.1],[186,-.1],[206,-.3],[226,0],[240,0]],
@@ -1351,7 +1351,7 @@ function swim(){ev('swim');S.swims++;$('roll').hidden=true;if(!(S.rope||R.L.pond
    One document per run in the artifact's own database, for tuning. Only the owner and editors can write or read it.
    strokes: t,side(0 left 1 right),kind(f forward, s same side again, b back),held s,power,x,y,heading,thumb x%,thumb y%
    track (4 a second): t,x,y,heading,vx,vy,balance,camera offset,eddy index or -1        events: t,type,x,y,value */
-const VER=115;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
+const VER=116;let db=null,ownDb=false,recOn=false,recAsked=true,rec=null;try{recOn=localStorage.eddyRec==='1';recAsked=localStorage.eddyRec!==undefined}catch(e){}
 const f2=v=>+(+v).toFixed(2),deg=a=>Math.round(wrap(a)*57.3);
 const recNew=i=>{rec=db&&recOn?{id:'r'+Date.now().toString(36),lv:i,at:new Date().toISOString(),st:[],tr:[],ev:[],nt:0,ns:20,js:0,fr:0,s22:0,s40:0,fb:{},busy:false,next:null}:null;0};
 /* ---------- HAPTICS ----------
@@ -3244,7 +3244,7 @@ CIRC.filter(c=>c.name!=='Tampaón'&&c.name!=='Green').forEach((c,i)=>{if(!i)retu
 /* these had a second line of gates from v105 to v114. The number stays so best times do too */
 const T7=['Nantahala Falls','Hermit','Granite','Crystal','Lava Falls','Pillow Rock','Sweet’s Falls'];LV.forEach(l=>{if(T7.includes(l.name)||l.segs?.some(g=>T7.includes(g.l.name)))l.rev=(l.rev||1)+6400});
 /* v114: every medal time set the same way, from a simulated paddler checked against real runs. Full rivers: the four runs added up, plus the calm water between them */
-{const M9={29:[42,50,63],30:[44,53,66],31:[42,50,63],32:[51,61,76],10:[43,52,64],11:[47,56,70],12:[48,58,72],13:[50,60,75],33:[38,46,57],34:[38,46,57],35:[39,47,58],36:[41,49,62],85:[46,55,69],86:[54,65,81],87:[42,50,63],88:[44,53,66],0:[44,53,66],1:[47,56,70],2:[49,59,74],5:[44,53,66],17:[40,48,60],18:[47,56,70],19:[44,53,66],20:[44,53,66],8:[50,60,75],7:[44,53,66],6:[38,46,57],9:[43,52,64],37:[47,56,70],38:[42,50,63],39:[45,54,68],40:[45,54,68],21:[40,48,60],22:[39,47,58],23:[42,50,63],24:[41,49,62],41:[40,48,60],42:[38,46,57],43:[39,47,58],44:[43,52,64],70:[42,50,63],71:[43,52,64],72:[38,46,57],73:[40,48,60],28:[46,55,69],26:[41,49,62],25:[49,59,74],27:[45,54,68],92:[43,52,64],93:[45,54,68],94:[38,46,57],95:[46,55,69],66:[37,44,56],67:[35,42,52],68:[32,38,48],69:[31,37,46]},N9=['Hermit','Pillow Rock','Sweet’s Falls','Nantahala Falls'];for(const i in M9)LV[i].med=M9[i];
+{const M9={29:[39,47,59],30:[44,53,66],31:[42,50,63],32:[51,61,76],10:[43,52,64],11:[47,56,70],12:[48,58,72],13:[50,60,75],33:[38,46,57],34:[38,46,57],35:[39,47,58],36:[41,49,62],85:[46,55,69],86:[54,65,81],87:[42,50,63],88:[44,53,66],0:[44,53,66],1:[47,56,70],2:[49,59,74],5:[44,53,66],17:[40,48,60],18:[47,56,70],19:[44,53,66],20:[44,53,66],8:[50,60,75],7:[44,53,66],6:[38,46,57],9:[43,52,64],37:[47,56,70],38:[42,50,63],39:[45,54,68],40:[45,54,68],21:[40,48,60],22:[39,47,58],23:[42,50,63],24:[41,49,62],41:[40,48,60],42:[38,46,57],43:[39,47,58],44:[43,52,64],70:[42,50,63],71:[43,52,64],72:[38,46,57],73:[40,48,60],28:[46,55,69],26:[41,49,62],25:[49,59,74],27:[45,54,68],92:[43,52,64],93:[45,54,68],94:[38,46,57],95:[46,55,69],66:[37,44,56],67:[35,42,52],68:[32,38,48],69:[31,37,46]},N9=['Hermit','Pillow Rock','Sweet’s Falls','Nantahala Falls'];for(const i in M9)LV[i].med=M9[i];
  for(const c of CIRC){const J=LV[c.race];if(J)J.med=[0,1,2].map(t=>[...c.runs,c.fin].reduce((a,i)=>a+LV[i].med[t],0)+[24,30,40][t])}
  LV.forEach((l,i)=>{if(i!==dayI&&(N9.includes(l.name)||l.segs?.some(g=>N9.includes(g.l.name))))l.rev=(l.rev||1)+12800});LV[dayI].rev=-1;dayFresh()}
 let best={};try{best=JSON.parse(localStorage.eddySlalom||'{}')||{};LV.forEach((l,i)=>{if(best[i]&&(best[i].rv||1)!==(l.rev||1))delete best[i]})}catch(e){}
@@ -3386,6 +3386,8 @@ function cedUI(){$('cds').innerHTML=[CEDF,...CED].map(i=>{const l=i===CEDF?{...L
 /* Development, Playtest List: the runs that most need playing, most needed first. Each row is the run, the version that last changed it and what
    to look for. Finishing or swimming it on that version or later marks it Played and moves it down; a higher number here puts it back on top */
 const PTL=[
+ [29,116,'Was too slow and too easy. Now 14% faster, with bigger waves'],
+ [92,116,'Was too stable. Now has more waves and water off the walls. Too much?'],
  [31,115,'New cave, with real depth. Does it show up at the right moment now?'],
  [85,115,'Thicker jungle with hanging vines. Calmer camera, and every run now ends on a bend'],
  [21,115,'Orange gates are gone. Is the one line still fun?'],
